@@ -30,18 +30,30 @@ async function copy(value) {
     window.prompt('Selecione e copie o texto',value);
   }
 }
+const suggestions = ['como funciona o Pix', 'como usar o passado em inglês', 'como uma IA aprende'];
+const topics = [...$('topics').children];
+topics.forEach((button,i) => {
+  button.onclick = () => {
+    $('topic').value = suggestions[i];
+    demo();
+  };
+});
 function demo() {
   const topic = $('topic').value.trim() || '[assunto]';
+  topics.forEach((button,i) => button.setAttribute('aria-pressed', topic === suggestions[i]));
   $('demo').textContent = atividades.find(a => a.id === 'estudo').template.replace('[assunto]', () => topic);
 }
 $('topic').oninput = demo;
 $('quick').onclick = () => { if (!$('topic').value.trim()) { $('topic').focus(); notify('Digite um assunto para começar.'); return; } copy($('demo').textContent); };
 demo();
 
+const searchIndex = atividades.map(a => normalize([a.category,a.title,a.template,a.tags].join(' ')));
+$('clear').onclick = () => { resetView(false); $('search').focus(); };
 function render() {
+  $('clear').hidden = !(onlySaved || category !== 'Todos' || $('search').value.trim());
   const query = normalize($('search').value.trim()).split(/\s+/);
-  const list = atividades.filter(a => {
-    const data = normalize([a.category,a.title,a.template,a.tags].join(' '));
+  const list = atividades.filter((a,i) => {
+    const data = searchIndex[i];
     return (!onlySaved || saved.has(a.id)) && (category === 'Todos' || category === a.category)
       && query.every(word => data.includes(word));
   });
@@ -67,6 +79,12 @@ function render() {
       if (saved.has(a.id)) saved.delete(a.id); else saved.add(a.id);
       try { localStorage.setItem('ia-favoritos', JSON.stringify([...saved])); }
       catch { notify('Favoritos disponíveis apenas nesta sessão.'); }
+      if (!onlySaved) {
+        save.textContent = saved.has(a.id) ? '♥' : '♡';
+        save.setAttribute('aria-pressed',saved.has(a.id));
+        $('saved').textContent = '♡ Salvos (' + saved.size + ')';
+        return;
+      }
       render();
       const buttons = cards.querySelectorAll('.heart');
       (buttons[i] || buttons[i-1] || $('saved')).focus({preventScroll:true});
@@ -77,7 +95,7 @@ function render() {
     open.setAttribute('aria-label','Personalizar o prompt para ' + a.title);
     const quick = el('button','Copiar modelo');
     quick.onclick = () => copy(a.template);
-    const actions = el('div','','row');
+    const actions = el('div','','row actions');
     actions.append(open,quick);
     card.append(top,el('h3',a.title),el('p',a.template),actions);
     cards.append(card);
@@ -91,10 +109,10 @@ function resetView(flag) {
 }
 for (const name of ['Todos',...new Set(atividades.map(a => a.category))]) {
   const button = el('button',name);
-  button.onclick = () => { category = name; onlySaved = false; render(); };
+  button.onclick = () => { category = name; render(); };
   $('filters').append(button);
 }
-$('saved').onclick = () => { resetView(!onlySaved); $('prompts').scrollIntoView(); $('search').focus({preventScroll:true}); };
+$('saved').onclick = () => { resetView(!onlySaved); $('prompts').scrollIntoView(); $('prompts').focus({preventScroll:true}); };
 $('search').oninput = render;
 render();
 
@@ -113,6 +131,9 @@ function route() {
     return input;
   });
   function update() {
+    const filled = fields.filter(field => field.value.trim()).length;
+    $('progress').textContent = filled === fields.length ? 'Pronto para copiar ✓' :
+      fields.length === 1 ? 'Preencha o campo ou use o exemplo.' : filled + ' de ' + fields.length + ' campos preenchidos';
     let index = 0;
     $('preview').textContent = a.template.replace(/\[[^\]]+\]/g, token => fields[index++].value.trim() || token);
     $('status').textContent = '';

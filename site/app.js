@@ -17,7 +17,7 @@ function el(tag, text, cls) {
   return node;
 }
 function notify(message) {
-  if (panel.open) { $('status').textContent = message; return; }
+  if (panel.open) { $('status').textContent = message; $('status').scrollIntoView({block:'nearest'}); return; }
   clearTimeout(timer);
   $('toast').textContent = message;
   timer = setTimeout(() => $('toast').textContent = '', 4000);
@@ -31,11 +31,11 @@ async function copy(value) {
   }
 }
 function demo() {
-  const topic = $('topic').value.trim() || 'como funciona o Pix';
+  const topic = $('topic').value.trim() || '[assunto]';
   $('demo').textContent = atividades.find(a => a.id === 'estudo').template.replace('[assunto]', () => topic);
 }
 $('topic').oninput = demo;
-$('quick').onclick = () => copy($('demo').textContent);
+$('quick').onclick = () => { if (!$('topic').value.trim()) { $('topic').focus(); notify('Digite um assunto para começar.'); return; } copy($('demo').textContent); };
 demo();
 
 function render() {
@@ -123,7 +123,7 @@ function route() {
   };
   $('copy').onclick = () => {
     const empty = fields.find(field => !field.value.trim());
-    if (empty) { empty.focus(); notify('Preencha o campo ou use o exemplo.'); return; }
+    if (empty) { empty.setCustomValidity('Preencha o campo ou use o exemplo.'); empty.reportValidity(); empty.setCustomValidity(''); return; }
     copy($('preview').textContent);
   };
   $('share').onclick = () => copy(location.origin + location.pathname + location.hash);

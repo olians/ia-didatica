@@ -3,81 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IA Didática — Aprenda IA na prática</title>
-<meta name="description" content="Crie prompts para estudar, trabalhar, organizar a rotina e produzir conteúdo. Exemplos em português, sem cadastro.">
-<meta name="theme-color" content="#173cc6">
-<meta property="og:title" content="IA Didática — Aprenda IA na prática">
-<meta property="og:description" content="Escolha uma tarefa, adapte o exemplo e aprenda a conferir o resultado.">
-<link rel="icon" href="assets/simbolo.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="atividades.js"></script>
-<script defer src="app.js"></script>
+<title>IA Didática</title>
+<link rel="canonical" href="https://iadidatica.app/">
+<script src="redirect.js" defer></script>
 </head>
-<body>
-<a href="#conteudo" class="skip">Pular para o conteúdo</a>
-<header><div class="wrap bar">
-<a class="brand" href="#inicio"><img src="assets/simbolo.svg" width="43" height="35" alt="">IA Didática</a>
-<nav><a href="#prompts">Biblioteca</a><a href="#aprender">Aprender</a><a href="#sobre">Sobre</a></nav>
-<button id="saved">♡ Salvos</button>
-</div></header>
-<main id="conteudo">
-<section class="wrap hero" id="inicio">
-<div><span class="label"><i></i> IA PARA INICIANTES</span>
-<h1>Aprenda IA<br>na <em>prática.</em></h1>
-<p>Escolha uma tarefa e monte seu primeiro prompt. Você aprende o que pedir à IA e como conferir a resposta.</p>
-<a class="primary" href="#prompts">Explorar biblioteca <span>↓</span></a>
-<a class="link" href="#aprender">Começar do zero</a></div>
-<div class="stage">
-<div class="sheet">
-<div class="row"><b>Seu primeiro prompt</b><span class="star" aria-hidden="true">✳</span></div>
-<label for="topic">O que você quer entender?</label>
-<input id="topic" value="como funciona o Pix" maxlength="160" placeholder="Ex. Como funciona o Pix">
-<p id="demo"></p>
-<button class="primary" id="quick">Copiar prompt <span>⧉</span></button>
-</div></div>
-</section>
-<section id="prompts"><div class="wrap">
-<span class="label">BIBLIOTECA DE PROMPTS</span>
-<h2>O que você quer fazer?</h2>
-<label class="sr" for="search">Buscar atividades</label>
-<input id="search" type="search" placeholder="Buscar por tema ou tarefa" maxlength="120">
-<div id="filters"></div><p id="count" role="status"></p>
-<div id="cards" class="grid"></div>
-<noscript>Ative o JavaScript para personalizar os prompts. Você também pode seguir a trilha abaixo.</noscript>
-</div></section>
-<section class="wrap" id="aprender">
-<span class="label">TRILHA PARA INICIANTES</span><h2>Do pedido à revisão</h2>
-<p>Um prompt é o pedido que você escreve para a IA. Pratique com um tema que já conhece.</p>
-<div id="lessons">
-<details open><summary>01　Dê contexto ao pedido</summary>
-<p>Compare “Me ensine inglês” com “Tenho 15 minutos por dia e quero aprender a pedir comida em inglês. Simule um diálogo curto em uma lanchonete e espere minha resposta”. O segundo pedido explica a situação, o tempo e o formato.</p>
-<a href="#atividade/prompt">Experimente melhorar um pedido →</a></details>
-<details><summary>02　Conduza a conversa</summary>
-<p>Copie o prompt e cole no assistente de IA que você usa. Se a resposta vier complicada, peça um exemplo do seu cotidiano. Depois, tente explicar a ideia sem olhar. Peça uma pergunta por vez sobre o que ainda ficou confuso.</p>
-<a href="#atividade/quiz">Praticar com perguntas →</a></details>
-<details><summary>03　Confira antes de usar</summary>
-<p>Se a IA disser que um museu abre na segunda, confira o calendário oficial para a data da visita. Um link pode existir e mesmo assim não confirmar a informação. Se houver dúvida, deixe o ponto em aberto.</p>
-<a href="#atividade/verificar">Separar fatos de opiniões →</a></details>
-</div>
-<div class="quiz"><b>Agora é com você</b><p>A IA resumiu uma reunião e incluiu uma entrega para sexta. Como confirmar o prazo?</p>
-<button id="wrong">Pedir que a IA confirme</button> <button id="right">Conferir a ata original</button><p role="status" id="feedback"></p></div>
-</section>
-</main>
-<footer id="sobre"><div class="wrap"><h2>IA Didática</h2>
-<p>Educação em inteligência artificial em português, aberta a todos. Monte os pedidos aqui e use no ChatGPT, Gemini, Claude ou outro assistente.</p>
-<p>Os campos são processados no navegador. Apenas os identificadores dos favoritos ficam salvos neste dispositivo. Evite inserir informações confidenciais.</p>
-<a href="https://github.com/olians/ia-didatica">Projeto no GitHub ↗</a> · <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir uma melhoria ↗</a> · <a href="#inicio">Voltar ao topo ↑</a>
-<p>Materiais de IA Didática sob <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a>. Marca e logotipo reservados.</p></div></footer>
-<dialog id="panel" aria-labelledby="title">
-<div class="row"><span id="category" class="label"></span><button id="close">Fechar ×</button></div>
-<h2 id="title"></h2><p id="why"></p>
-<div id="fields"></div><button id="example">Usar exemplo</button>
-<h3>Seu prompt</h3><p class="preview" id="preview"></p>
-<button class="primary" id="copy">Copiar prompt</button> <button id="share">Copiar link da atividade</button>
-<p id="status" role="status"></p>
-<p>Cole o pedido na IA que você usa. O link compartilha apenas a atividade, sem suas respostas.</p>
-<h3>Como conferir</h3><p id="check"></p>
-<h3>Continue a conversa</h3><p id="next"></p><button id="follow">Copiar próxima pergunta</button>
-</dialog>
-<p id="toast" role="status"></p>
-</body></html>
+<body><a href="../">Abrir IA Didática</a></body>
+</html>

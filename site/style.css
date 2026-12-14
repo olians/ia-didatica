@@ -139,5 +139,4 @@ dialog>.row{position:sticky;top:0;background:white;z-index:1;border-bottom:1px s
 #demo,.preview{overflow-wrap:anywhere}
 @media(max-width:760px){
   .stage:before{inset:8% 7%;transform:rotate(-4deg)}
-  .hero>div:first-child p{max-width:36ch}
 }

@@ -69,3 +69,4 @@ article,figure{break-inside:avoid}
 .printtext{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;margin-bottom:12px}
 }
 .thumb{min-height:0}.cols>*{min-width:0} .thumb span{overflow:hidden;max-height:180px} @media(max-width:390px){nav{display:grid;grid-template-columns:1fr 1fr}}
+header .tools-link { font-size: 15px; min-height: 44px; letter-spacing: normal; color: #2449cf; }

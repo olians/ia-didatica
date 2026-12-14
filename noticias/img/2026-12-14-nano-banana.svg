@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Imagem separada em camadas com uma banana em destaque">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dff7ec"/><stop offset="1" stop-color="#e6edff"/></linearGradient>
+<pattern id="chk" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#fff"/><rect width="14" height="14" fill="#dfe6f5"/><rect x="14" y="14" width="14" height="14" fill="#dfe6f5"/></pattern></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<circle cx="905" cy="35" r="95" fill="#2449d2"/><circle cx="35" cy="515" r="80" fill="#2449d2" opacity=".85"/>
+<rect x="70" y="105" width="300" height="330" rx="30" fill="#122145"/>
+<rect x="92" y="127" width="256" height="286" rx="20" fill="#8ec9ff"/>
+<circle cx="160" cy="185" r="26" fill="#fff"/><circle cx="195" cy="180" r="32" fill="#fff"/><circle cx="292" cy="168" r="22" fill="#fff"/>
+<path d="M92 330l78-95 62 70 48-52 68 77v83H92Z" fill="#12b886"/>
+<path d="M92 380q128-55 256 0v33H92Z" fill="#0b8a63"/>
+<path d="M150 375q95 48 165-28-8 62-70 82-62 18-95-54Z" fill="#ffd43b" stroke="#e8a100" stroke-width="6"/>
+<g stroke="#122145" stroke-width="4" stroke-dasharray="8 9" fill="none"><path d="M385 180h70"/><path d="M385 270h70"/><path d="M385 380h70"/></g>
+<g><rect x="470" y="92" width="330" height="118" rx="18" fill="url(#chk)" transform="rotate(-3 635 150)"/><rect x="492" y="108" width="286" height="86" rx="12" fill="#a5d8ff" transform="rotate(-3 635 150)"/><circle cx="575" cy="140" r="24" fill="#fff"/><circle cx="700" cy="132" r="19" fill="#fff"/></g>
+<g><rect x="470" y="222" width="330" height="118" rx="18" fill="url(#chk)" transform="rotate(-3 635 280)"/><path d="M492 318l90-78 66 58 52-44 78 64Z" fill="#12b886" transform="rotate(-3 635 280)"/></g>
+<g><rect x="470" y="352" width="330" height="118" rx="18" fill="url(#chk)" transform="rotate(-3 635 410)"/><path d="M545 425q110 52 190-32-10 70-80 92-70 20-110-60Z" fill="#ffd43b" stroke="#e8a100" stroke-width="6" transform="rotate(-3 635 410)"/></g>
+<path d="M735 430l14 52 13-20 24 12-38-52Z" fill="#fff" stroke="#122145" stroke-width="5" stroke-linejoin="round"/>
+</svg>

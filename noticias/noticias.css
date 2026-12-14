@@ -32,3 +32,7 @@
 .article .why{background:var(--paper);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:14px 18px}
 .article .source{font-size:14px}
 @media(max-width:760px){.slide{padding:22px}.news-hero,.article{padding-top:36px}}
+
+.slide img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.news-img{margin:0 0 18px}
+.news-img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;border:1px solid var(--line)}

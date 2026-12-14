@@ -72,3 +72,71 @@ dialog h3{margin-top:24px;font-size:20px}
 .skip:not(:focus),.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{padding:6%}}
 @media(max-width:760px){.hero,.grid{grid-template-columns:1fr;gap:22px}section,footer{padding:40px 0}nav{order:3;width:100%;justify-content:space-around;gap:8px}.brand{font-size:21px}.hero>div:first-child p{font-size:17px}.sheet{padding:16px}.sheet b{font-size:17px}.link{margin-left:6px}.bar{padding:12px 0}.primary{padding:12px}.stage{border-radius:18px}#filters button{padding:8px 12px}article{padding:18px}}
+
+/* Navegação e controles */
+[hidden]{display:none!important}
+header{position:sticky;top:0;background:white;z-index:3;box-shadow:0 4px 18px #12214508}
+html{scroll-padding-top:96px}
+nav a,.actions a{display:inline-flex;align-items:center;min-height:44px}
+#prompts:focus{outline:none}
+#topics{display:flex;gap:6px;margin-top:8px}
+#topics button{width:auto;padding:6px 14px;border-radius:24px}
+#clear{background:transparent;color:var(--blue);border:0;text-decoration:underline}
+#count{min-height:22px}
+#search{padding-left:18px;box-shadow:0 3px 10px #12214508}
+article{box-shadow:0 4px 14px #12214506}
+.actions{gap:8px}
+.actions a{padding:0 12px;border-radius:12px;background:#edf1ff;font-size:14px}
+.actions>*{flex:auto;justify-content:center}
+.heart[aria-pressed=true]{background:#ffedf2;color:#ac164a;border-color:#ffcedd}
+dialog{scroll-padding-top:70px}
+dialog>.row{position:sticky;top:0;background:white;z-index:1;border-bottom:1px solid var(--line)}
+#progress{color:var(--blue);font-size:14px;font-weight:650}
+#toast{max-width:90%}
+@media(max-width:760px){
+  html{scroll-padding-top:110px}
+  .bar{gap:2px;padding:8px 0 0}
+  nav{font-size:14px}
+  #saved{padding:6px 9px}
+  .brand{font-size:19px;gap:4px}
+  .brand img{width:34px;height:auto}
+  .hero{grid-template-columns:minmax(0,1fr);padding:28px 0}
+  h1{font-size:clamp(46px,13vw,64px);margin:12px 0}
+  .hero>div:first-child p{font-size:16px;margin-bottom:16px}
+  .hero a{font-size:14px;margin:0;gap:6px}
+  .hero .link{padding:12px 0 12px 6px}
+  .stage{padding:5%}
+  .sheet .row{gap:2px}
+  .sheet label{margin-top:6px}
+  #demo{font-size:14px;padding:10px;margin:10px 0}
+  #filters{gap:6px;margin-bottom:4px}
+  #filters button{padding:6px 10px;font-size:13px}
+  article{gap:10px;padding:16px}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;padding:0 18px calc(20px + env(safe-area-inset-bottom))}
+  dialog button:not(#close),.quiz button{width:100%}
+  dialog h2{font-size:27px}
+}
+@media(max-height:500px),(max-width:315px){
+  header{position:static}
+  html{scroll-padding-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @keyframes enter{from{opacity:0;transform:translateY(12px)}}
+  @keyframes unfold{from{transform:rotate(0)}}
+  @keyframes pop{50%{transform:scale(1.14)}}
+  .stage:before{animation:unfold .65s ease-out}
+  .sheet{animation:enter .4s ease-out}
+  dialog[open],details[open]>p,#toast:not(:empty){animation:enter .2s ease-out}
+  .heart[aria-pressed=true]{animation:pop .22s ease-out}
+  button,.primary,article{transition:transform .18s,background-color .18s,box-shadow .18s}
+  button:active,.primary:active{transform:scale(.97)}
+  @media(hover:hover){
+    article:hover{transform:translateY(-3px);box-shadow:0 10px 22px #12214510}
+    .primary:hover{transform:translateY(-2px)}
+  }
+}
+#demo,.preview{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .stage:before{inset:8% 7%;transform:rotate(-4deg)}
+}

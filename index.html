@@ -25,7 +25,7 @@
 <section class="wrap hero" id="inicio">
 <div><span class="label"><i></i> IA PARA INICIANTES</span>
 <h1>Aprenda IA<br>na <em>prática.</em></h1>
-<p>Escolha uma tarefa e monte seu primeiro prompt. Você aprende o que pedir à IA e como conferir a resposta.</p>
+<p>Monte seu primeiro prompt, teste na IA que você usa e aprenda a conferir a resposta.</p>
 <a class="primary" href="#prompts">Explorar biblioteca <span>↓</span></a>
 <a class="link" href="#aprender">Começar do zero</a></div>
 <div class="stage">
@@ -33,16 +33,18 @@
 <div class="row"><b>Seu primeiro prompt</b><span class="star" aria-hidden="true">✳</span></div>
 <label for="topic">O que você quer entender?</label>
 <input id="topic" value="como funciona o Pix" maxlength="160" placeholder="Ex. Como funciona o Pix">
+<div id="topics" role="group" aria-label="Sugestões de assunto"><button>Pix</button><button>Inglês</button><button>IA</button></div>
 <p id="demo"></p>
 <button class="primary" id="quick">Copiar prompt <span>⧉</span></button>
 </div></div>
 </section>
-<section id="prompts"><div class="wrap">
+<section id="prompts" tabindex="-1"><div class="wrap">
 <span class="label">BIBLIOTECA DE PROMPTS</span>
 <h2>O que você quer fazer?</h2>
 <label class="sr" for="search">Buscar atividades</label>
 <input id="search" type="search" placeholder="Buscar por tema ou tarefa" maxlength="120">
-<div id="filters"></div><p id="count" role="status"></p>
+<div id="filters" role="group" aria-label="Categorias"></div>
+<div class="row"><p id="count" role="status"></p><button hidden id="clear">Limpar filtros</button></div>
 <div id="cards" class="grid"></div>
 <noscript>Ative o JavaScript para personalizar os prompts. Você também pode seguir a trilha abaixo.</noscript>
 </div></section>
@@ -72,7 +74,7 @@
 <dialog id="panel" aria-labelledby="title">
 <div class="row"><span id="category" class="label"></span><button id="close">Fechar ×</button></div>
 <h2 id="title"></h2><p id="why"></p>
-<div id="fields"></div><button id="example">Usar exemplo</button>
+<p id="progress"></p><div id="fields"></div><button id="example">Usar exemplo</button>
 <h3>Seu prompt</h3><p class="preview" id="preview"></p>
 <button class="primary" id="copy">Copiar prompt</button> <button id="share">Copiar link da atividade</button>
 <p id="status" role="status"></p>

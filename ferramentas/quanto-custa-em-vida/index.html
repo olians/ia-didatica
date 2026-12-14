@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto Custa em Vida? Preço em horas de trabalho | IA Didática</title>
+<meta name="description" content="Compare o preço de uma compra com suas horas de trabalho e sua renda mensal. Veja quanto juntaria em um ano, sem juros.">
+<link rel="canonical" href="https://iadidatica.app/ferramentas/quanto-custa-em-vida/">
+<link rel="icon" href="/site/assets/simbolo.svg">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="vida.css">
+<script defer src="vida.js"></script>
+</head>
+<body>
+<header><a href="/"><img src="/site/assets/simbolo.svg" width="36" alt="">IA Didática</a><a href="/#ferramentas">Todas as ferramentas</a></header>
+<main>
+<h1>Quanto Custa em Vida?</h1>
+<p>Compare o preço de uma compra com o seu tempo.</p>
+<section aria-label="Simulador">
+  <div class="panel">
+    <svg viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="34" stroke="#536590"/>
+      <circle id="arc" cx="40" cy="40" r="34" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 40 40)"/>
+      <path d="M40 21V40L53 48" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div id="headline">Informe o preço e a renda para ver o tempo de trabalho.</div>
+  </div>
+  <div id="metrics">
+    <div><strong id="workdays"></strong> de trabalho</div>
+    <div><strong id="share"></strong> da renda mensal</div>
+  </div>
+  <div class="field">
+    <label for="price">Preço (R$)</label>
+    <input id="price" inputmode="decimal" autocomplete="off" placeholder="Ex. 150,00">
+  </div>
+  <input type="range" id="priceRange" aria-label="Ajustar preço em reais" min="0" max="2000" step="0.01" value="0">
+  <div class="switch" role="group" aria-label="Como você recebe?">
+    <button id="month" aria-pressed="true">Por mês</button>
+    <button id="hour" aria-pressed="false">Por hora</button>
+  </div>
+  <div class="field">
+    <label id="incomeLabel" for="income">Renda mensal (R$)</label>
+    <input id="income" inputmode="decimal" autocomplete="off" placeholder="Ex. 4.400">
+  </div>
+  <input type="range" id="incomeRange" aria-label="Ajustar renda mensal em reais" min="0" max="15000" step="0.01" value="0">
+  <fieldset>
+    <legend>Jornada estimada</legend>
+    <div class="schedule">
+      <label>Horas por dia<input id="hours" inputmode="decimal" autocomplete="off" value="8"></label>
+      <label>Dias por mês<input id="days" inputmode="numeric" autocomplete="off" value="22"></label>
+    </div>
+  </fieldset>
+  <div id="comparison" hidden>
+    <p>Guardando esse valor uma vez por mês, em um ano você juntaria <strong id="annual"></strong> sem juros.</p>
+    <b>Você ainda escolheria comprar agora?</b>
+  </div>
+  <button id="clear">Limpar e começar de novo</button>
+  <div class="sr" role="status" aria-atomic="true" id="announcement"></div>
+</section>
+<p class="note">Os resultados são estimativas baseadas na jornada informada. Se você recebe por hora, multiplicamos o valor pelas horas por dia e pelos dias por mês para estimar a renda mensal.</p>
+<p class="note">Seus valores ficam apenas nesta página e não são salvos.</p>
+</main>
+</body>
+</html>

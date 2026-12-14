@@ -1,11 +1,144 @@
 'use strict';
-const prompts=[["estudo","Estudos","Aprenda um assunto difícil","Explique [assunto] para uma pessoa iniciante. Comece com uma analogia do cotidiano, dê dois exemplos e termine com três perguntas para verificar se entendi. Não invente informações."],["email","Trabalho","Escreva um e-mail profissional","Escreva um e-mail para [destinatário] sobre [assunto]. Objetivo: [objetivo]. Use um tom cordial, direto e profissional. Não invente dados."],["reels","Criatividade","Planeje um Reels","Crie um roteiro de vídeo vertical de 30 segundos sobre [tema] para [público]. Inclua gancho, desenvolvimento, conclusão e sugestões visuais."],["rotina","Dia a dia","Organize sua semana","Ajude-me a organizar minha semana considerando [prioridades], [compromissos] e [tempo disponível]. Crie um plano flexível com pausas."],["quiz","Estudos","Teste seus conhecimentos","Seja meu tutor de [tema]. Faça uma pergunta por vez, aguarde minha resposta, explique os acertos e erros e ajuste a dificuldade."],["ideias","Criatividade","Encontre ideias originais","Gere dez ideias de conteúdo sobre [tema] para [público]. Para cada uma, sugira um título, um formato e um diferencial."],["resumo","Trabalho","Resuma um texto","Resuma [texto] em até cinco pontos. Separe fatos, dúvidas e ações sugeridas. Não acrescente informações externas."],["compras","Dia a dia","Compare opções de compra","Compare [opções] considerando [orçamento], [necessidades] e [critérios]. Sinalize informações que precisam de confirmação."],["prompt","Primeiros passos","Melhore seu próprio prompt","Revise meu prompt: [prompt]. Identifique ambiguidades, contexto ausente e restrições necessárias. Sugira uma versão melhorada."],["verificar","Primeiros passos","Confira uma resposta da IA","Analise [texto]. Separe fatos verificáveis, opiniões e suposições. Indique o que deve ser conferido em fontes confiáveis."],["entrevista","Trabalho","Prepare-se para uma entrevista","Simule uma entrevista para [cargo]. Faça uma pergunta de cada vez, espere minha resposta e dê feedback objetivo."],["receita","Dia a dia","Planeje refeições simples","Sugira refeições com [ingredientes], para [número de pessoas], respeitando [restrições alimentares] e [tempo disponível]. Indique quando verificar rótulos."]];
-const $=id=>document.getElementById(id);
-const categories=['Todos',...new Set(prompts.map(p=>p[1]))];
-let category='Todos';
-const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
-function filterRender(){const box=$('filters');box.replaceChildren();for(const c of categories){const b=el('button','filter',c);b.type='button';b.setAttribute('aria-pressed',String(category===c));b.addEventListener('click',()=>{category=c;filterRender();render();[...box.children].find(x=>x.textContent===c)?.focus();});box.append(b);}}
-async function copyPrompt(text,button){try{await navigator.clipboard.writeText(text);button.textContent='Copiado!';$('notice').textContent='Prompt copiado.';setTimeout(()=>button.textContent='Copiar prompt',1800);}catch{$('notice').textContent='Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.';}}
-function render(){const q=normalize($('search').value.trim());const filtered=prompts.filter(p=>(category==='Todos'||p[1]===category)&&normalize(p.join(' ')).includes(q));$('count').textContent=filtered.length+' prompt(s) encontrado(s)';const root=$('cards');root.replaceChildren();if(!filtered.length){root.append(el('p','empty','Nenhum resultado. Tente outra palavra ou categoria.'));return;}for(const p of filtered){const card=el('article','prompt-card');const actions=el('div','actions');const copy=el('button','copy','Copiar prompt');copy.type='button';copy.addEventListener('click',()=>copyPrompt(p[3],copy));actions.append(copy);card.append(el('span','tag',p[1]),el('h3','',p[2]),el('p','prompt-text',p[3]),actions);root.append(card);}}
-$('search').addEventListener('input',render);filterRender();render();
+const $ = id => document.getElementById(id);
+const panel = $('panel');
+const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const saved = new Set();
+try {
+  const ids = JSON.parse(localStorage.getItem('ia-favoritos'));
+  if (Array.isArray(ids)) atividades.filter(a => ids.includes(a.id)).forEach(a => saved.add(a.id));
+} catch {}
+let onlySaved = false;
+let category = 'Todos';
+let timer;
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function notify(message) {
+  if (panel.open) { $('status').textContent = message; $('status').scrollIntoView({block:'nearest'}); return; }
+  clearTimeout(timer);
+  $('toast').textContent = message;
+  timer = setTimeout(() => $('toast').textContent = '', 4000);
+}
+async function copy(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    notify('Copiado! Cole onde quiser.');
+  } catch {
+    window.prompt('Selecione e copie o texto',value);
+  }
+}
+function demo() {
+  const topic = $('topic').value.trim() || '[assunto]';
+  $('demo').textContent = atividades.find(a => a.id === 'estudo').template.replace('[assunto]', () => topic);
+}
+$('topic').oninput = demo;
+$('quick').onclick = () => { if (!$('topic').value.trim()) { $('topic').focus(); notify('Digite um assunto para começar.'); return; } copy($('demo').textContent); };
+demo();
+
+function render() {
+  const query = normalize($('search').value.trim()).split(/\s+/);
+  const list = atividades.filter(a => {
+    const data = normalize([a.category,a.title,a.template,a.tags].join(' '));
+    return (!onlySaved || saved.has(a.id)) && (category === 'Todos' || category === a.category)
+      && query.every(word => data.includes(word));
+  });
+  $('saved').textContent = '♡ Salvos (' + saved.size + ')';
+  $('saved').setAttribute('aria-pressed', onlySaved);
+  for (const button of $('filters').children) button.setAttribute('aria-pressed', button.textContent === category);
+  $('count').textContent = (onlySaved ? 'Salvos · ' : '') + list.length + (list.length === 1 ? ' atividade' : ' atividades');
+  const cards = $('cards');
+  cards.replaceChildren();
+  if (!list.length) {
+    const reset = el('button','Ver todas as atividades');
+    reset.onclick = () => { resetView(false); $('search').focus(); };
+    cards.append(el('p', onlySaved && !saved.size ? 'Use o coração para guardar uma atividade.' : 'Nenhuma atividade encontrada.'),reset);
+  }
+  for (const a of list) {
+    const card = el('article','');
+    const top = el('div','','row');
+    const save = el('button',saved.has(a.id) ? '♥' : '♡','heart');
+    save.setAttribute('aria-label','Favoritar ' + a.title);
+    save.setAttribute('aria-pressed',saved.has(a.id));
+    save.onclick = () => {
+      const i = list.indexOf(a);
+      if (saved.has(a.id)) saved.delete(a.id); else saved.add(a.id);
+      try { localStorage.setItem('ia-favoritos', JSON.stringify([...saved])); }
+      catch { notify('Favoritos disponíveis apenas nesta sessão.'); }
+      render();
+      const buttons = cards.querySelectorAll('.heart');
+      (buttons[i] || buttons[i-1] || $('saved')).focus({preventScroll:true});
+    };
+    top.append(el('span',a.category,'tag'),save);
+    const open = el('a','Personalizar →');
+    open.href = '#atividade/' + a.id;
+    open.setAttribute('aria-label','Personalizar o prompt para ' + a.title);
+    const quick = el('button','Copiar modelo');
+    quick.onclick = () => copy(a.template);
+    const actions = el('div','','row');
+    actions.append(open,quick);
+    card.append(top,el('h3',a.title),el('p',a.template),actions);
+    cards.append(card);
+  }
+}
+function resetView(flag) {
+  onlySaved = flag;
+  category = 'Todos';
+  $('search').value = '';
+  render();
+}
+for (const name of ['Todos',...new Set(atividades.map(a => a.category))]) {
+  const button = el('button',name);
+  button.onclick = () => { category = name; onlySaved = false; render(); };
+  $('filters').append(button);
+}
+$('saved').onclick = () => { resetView(!onlySaved); $('prompts').scrollIntoView(); $('search').focus({preventScroll:true}); };
+$('search').oninput = render;
+render();
+
+function route() {
+  const a = atividades.find(item => location.hash === '#atividade/' + item.id);
+  if (!a) { if (panel.open) panel.close(); return; }
+  for (const key of ['title','category','why','check','next']) $(key).textContent = a[key];
+  $('fields').replaceChildren();
+  const fields = Array.from(a.template.matchAll(/\[([^\]]+)\]/g), ([,name],i) => {
+    const label = el('label',name[0].toUpperCase()+name.slice(1));
+    const input = document.createElement(['texto','prompt'].includes(name) ? 'textarea' : 'input');
+    input.placeholder = a.examples[i];
+    input.oninput = update;
+    label.append(input);
+    $('fields').append(label);
+    return input;
+  });
+  function update() {
+    let index = 0;
+    $('preview').textContent = a.template.replace(/\[[^\]]+\]/g, token => fields[index++].value.trim() || token);
+    $('status').textContent = '';
+  }
+  $('example').onclick = () => {
+    fields.forEach((field,i) => { if (!field.value.trim()) field.value = a.examples[i]; });
+    update();
+  };
+  $('copy').onclick = () => {
+    const empty = fields.find(field => !field.value.trim());
+    if (empty) { empty.setCustomValidity('Preencha o campo ou use o exemplo.'); empty.reportValidity(); empty.setCustomValidity(''); return; }
+    copy($('preview').textContent);
+  };
+  $('share').onclick = () => copy(location.origin + location.pathname + location.hash);
+  $('follow').onclick = () => copy(a.next);
+  update();
+  if (!panel.open) panel.showModal();
+  panel.scrollTop = 0;
+}
+$('close').onclick = () => panel.close();
+panel.onclose = () => {
+  if (location.hash.startsWith('#atividade/')) history.replaceState(null,'',location.pathname + '#prompts');
+  $('fields').replaceChildren();
+  $('preview').textContent = '';
+};
+window.addEventListener('hashchange',route);
+route();
+$('wrong').onclick = () => $('feedback').textContent = 'A IA pode repetir o erro. Qual documento registrou a decisão?';
+$('right').onclick = () => $('feedback').textContent = 'Isso! Procure o trecho que define o prazo. Se a ata não disser, confirme com a equipe.';

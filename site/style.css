@@ -232,3 +232,14 @@ dialog>.row{position:sticky;top:0;background:white;z-index:1;border-bottom:1px s
 @media (max-width: 315px) {
   .quick-tools { grid-template-columns: 1fr; }
 }
+
+/* Mini destaques de notícias na página inicial */
+#noticias{padding:36px 0 8px}
+#news-title{margin:0;font-size:26px;letter-spacing:-.04em}
+.mini-news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.mini-news a{display:grid;align-content:start;gap:7px;padding:18px;border:1px solid var(--line);border-radius:18px;background:white;color:var(--ink);font-weight:450;font-size:14px;line-height:1.4}
+.mini-news a:hover{text-decoration:none;border-color:var(--blue)}
+.mini-news a:hover strong{text-decoration:underline}
+.mini-news strong{font-size:17px;letter-spacing:-.03em}
+.mini-news .tag{justify-self:start}
+@media(max-width:760px){.mini-news{grid-template-columns:1fr}}

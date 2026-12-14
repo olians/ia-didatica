@@ -1,0 +1,31 @@
+main {padding:clamp(16px,3vh,32px) 0}
+section {margin-top:16px}
+form {display:grid;gap:18px}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+legend {font-size:14px;font-weight:650;margin-bottom:6px;padding:0}
+.switch label {flex:1;position:relative;cursor:pointer}
+.switch input {position:absolute;opacity:0;inset:0;height:100%;margin:0;cursor:pointer}
+.switch span {border:1px solid #8798b7;border-radius:10px;text-align:center;padding:12px 0}
+.switch input:checked + span {background:#e7eeff;color:#17399e;box-shadow:inset 0 0 0 2px currentColor}
+.switch input:focus-visible + span {outline:3px solid #a74c00;outline-offset:2px}
+.blue {margin:0;min-height:48px;font-size:16px}
+.actions button {flex:auto}
+#sound {display:block;margin:14px auto 0}
+h2 {margin:0;line-height:1.2;font-size:22px;overflow-wrap:anywhere}
+#first {margin:6px 0;overflow-wrap:anywhere}
+.arena {
+  margin-top:12px;padding:12px;border-radius:16px;color:white;text-align:center;
+  background:radial-gradient(#ffffff26 1px,transparent 1px) 0 0/18px 18px,#203da9;
+}
+.arena svg {height:clamp(88px,18vh,150px);max-width:100%}
+progress {width:86%;height:14px;margin:auto;border:0;border-radius:10px;overflow:hidden;background:#112455}
+progress::-webkit-progress-bar {background:#112455}
+progress::-webkit-progress-value {background:#85f3cc}
+progress::-moz-progress-bar {background:#85f3cc}
+#clock {font-size:clamp(48px,12vw,76px);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+#result {text-align:center;padding:14px 0}
+#stars {color:#2449cf;font-size:42px;letter-spacing:6px;margin-bottom:16px}
+@media(prefers-reduced-motion:no-preference){
+  #stars {animation:celebrate .6s ease-out}
+  @keyframes celebrate {from{transform:scale(.5);opacity:0}65%{transform:scale(1.16)}}
+}

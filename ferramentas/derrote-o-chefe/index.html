@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derrote o Chefe — Cronômetro de foco | IA Didática</title>
+<meta name="description" content="Comece uma tarefa adiada com 5, 10 ou 15 minutos de foco. Veja o chefe perder energia a cada segundo, sem cadastro.">
+<link rel="canonical" href="https://iadidatica.app/ferramentas/derrote-o-chefe/">
+<link rel="icon" href="/site/assets/simbolo.svg">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="chefe.css">
+<script defer src="chefe.js"></script>
+</head>
+<body>
+<header><a href="/"><img src="/site/assets/simbolo.svg" width="36" alt="">IA Didática</a><a href="/#ferramentas">Todas as ferramentas</a></header>
+<main>
+<h1>Derrote o Chefe</h1>
+<p id="intro">Escolha uma tarefa adiada. Para vencer, basta dedicar a ela o tempo do sprint.</p>
+<section>
+  <form id="setup" autocomplete="off">
+    <label>Qual tarefa você quer começar?
+      <input id="task" required maxlength="160" spellcheck="false" placeholder="Ex. Organizar a mesa">
+    </label>
+    <label>Primeiro passo (opcional)
+      <input id="step" maxlength="160" spellcheck="false" placeholder="Ex. Separar os papéis">
+    </label>
+    <fieldset>
+      <legend>Duração do sprint</legend>
+      <div class="switch">
+        <label><input type="radio" name="minutes" value="5"><span>5 min</span></label>
+        <label><input type="radio" name="minutes" value="10" checked><span>10 min</span></label>
+        <label><input type="radio" name="minutes" value="15"><span>15 min</span></label>
+      </div>
+    </fieldset>
+    <button class="blue">Iniciar sprint</button>
+  </form>
+  <div id="play" hidden>
+    <h2 id="goal"></h2>
+    <p id="first"></p>
+    <div class="arena">
+      <svg viewBox="0 0 200 140" aria-hidden="true">
+        <ellipse cx="100" cy="128" rx="62" ry="7" fill="#112968"/>
+        <g stroke="#132652" stroke-width="4" stroke-linejoin="round">
+          <path fill="#ffda72" d="M62 68Q25 56 36 22Q45 43 75 39M138 68Q175 56 164 22Q155 43 125 39"/>
+          <path fill="#76efcb" d="M46 87Q46 34 100 34T154 87Q178 116 141 108Q143 137 114 120H86Q57 137 59 108Q22 116 46 87Z"/>
+          <path fill="#ffda72" d="M80 39 71 12 91 22 100 4 109 22 129 12 120 39Z"/>
+          <path fill="white" d="M62 60 94 70Q92 90 73 84Q61 80 62 60ZM138 60 106 70Q108 90 127 84Q139 80 138 60Z"/>
+          <path fill="white" d="M79 95H121L113 107 107 95H93L87 107Z"/>
+        </g>
+        <g fill="#132652"><circle cx="82" cy="74" r="6"/><circle cx="118" cy="74" r="6"/></g>
+      </svg>
+      <label>Energia do chefe <progress id="energy" max="100" value="100"></progress></label>
+      <div id="clock" role="timer" aria-live="off" aria-label="Tempo restante"></div>
+    </div>
+    <div class="actions"><button id="pause" class="blue">Pausar</button><button id="stop">Encerrar</button></div>
+  </div>
+  <div id="result" hidden>
+    <div id="stars" aria-hidden="true">✦ ★ ✦</div>
+    <h2 id="summary" tabindex="-1"></h2>
+    <p id="message"></p>
+    <div class="actions"><button id="again" class="blue">Fazer mais um sprint</button><button id="other">Escolher outra tarefa</button></div>
+  </div>
+  <button type="button" id="sound" aria-pressed="false">Som desligado</button>
+  <div role="status" id="status"></div>
+</section>
+<p class="note">Os textos ficam só nesta página. Você pode trocar de aba. Se sair ou recarregar, o sprint será encerrado.</p>
+</main>
+<!-- 100% privacy-first analytics -->
+<script async data-hostname="iadidatica.app" src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+</body>
+</html>

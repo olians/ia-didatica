@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto rende? · IA Didática</title>
+<meta name="description" content="Calcule quantas unidades você tem ou quanto precisa comprar para servir todo mundo.">
+<link rel="icon" href="/site/assets/simbolo.svg">
+<link rel="stylesheet" href="../tools.css">
+<script defer src="../tools.js"></script>
+</head>
+<body>
+<header><a href="/"><img src="/site/assets/simbolo.svg" width="36" alt="">IA Didática</a><a href="/#ferramentas">Todas as ferramentas</a></header>
+<main id="quanto-rende">
+<h1>Quanto rende?</h1>
+<p>Calcule quantas unidades você tem ou quanto precisa comprar para servir todo mundo.</p>
+<section><div class="switch"><button aria-pressed="true">Quantas unidades?</button><button aria-pressed="false">Quanto comprar?</button></div>
+<form><div class="pair" id="quantity"><label>Quantidade total<input inputmode="decimal" id="amount" placeholder="800"></label><label>Unidade<select id="unit"><option>g</option><option>kg</option><option>mL</option><option>L</option></select></label></div>
+<div hidden id="party"><label>Pessoas<input id="people" inputmode="numeric" placeholder="10"></label><label>Unidades por pessoa<input inputmode="numeric" id="each" placeholder="4"></label></div>
+<div class="pair"><label id="portion">Peso por unidade<input inputmode="decimal" id="size" placeholder="20"></label><label>Unidade<select id="measure"><option>g</option><option>kg</option><option>mL</option><option>L</option></select></label></div>
+<output aria-live="polite">Preencha os campos para calcular.</output>
+<div class="actions"><button type="button" id="example">Exemplo com coxinhas</button><button type="reset">Limpar</button><button type="button" id="copy" hidden>Copiar resultado</button></div></form>
+<div role="status" id="status"></div></section>
+<p class="note">O cálculo usa unidades inteiras e considera porções iguais.</p>
+</main></body></html>

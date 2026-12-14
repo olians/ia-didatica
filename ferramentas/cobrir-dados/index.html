@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobrir dados de um print · IA Didática</title>
+<meta name="description" content="Arraste o dedo sobre as informações que quer esconder e baixe a cópia em PNG.">
+<link rel="icon" href="/site/assets/simbolo.svg">
+<link rel="stylesheet" href="../tools.css">
+<script defer src="../tools.js"></script>
+</head>
+<body>
+<header><a href="/"><img src="/site/assets/simbolo.svg" width="36" alt="">IA Didática</a><a href="/#ferramentas">Todas as ferramentas</a></header>
+<main id="cobrir-dados">
+<h1>Cobrir dados de um print</h1>
+<p>Arraste o dedo sobre as informações que quer esconder e baixe a cópia em PNG.</p>
+<section><label class="pick">Escolher print<input type="file" accept="image/*" id="files"></label>
+<div hidden id="editor">
+<div class="actions"><button id="undo">Desfazer</button><button id="reset">Limpar tarjas</button><button class="blue" id="export">Baixar PNG</button></div>
+<p id="info"></p>
+<canvas aria-label="Arraste para cobrir uma área da imagem"></canvas>
+<p>Confira se as tarjas cobrem todos os dados antes de compartilhar a cópia.</p></div>
+<div role="status" id="status"></div></section>
+<p class="note">Suas imagens ficam no aparelho. Ao sair desta página, a seleção é descartada.</p>
+</main></body></html>

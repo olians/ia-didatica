@@ -140,3 +140,13 @@ dialog>.row{position:sticky;top:0;background:white;z-index:1;border-bottom:1px s
 @media(max-width:760px){
   .stage:before{inset:8% 7%;transform:rotate(-4deg)}
 }
+
+#ferramentas{padding:20px 0 48px}
+.quick-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.quick-tools a{display:grid;gap:6px;padding:22px;background:white;border:1px solid var(--line);border-radius:18px}
+.quick-tools a:hover{border-color:var(--blue)}
+.quick-tools strong{font-size:19px}
+.quick-tools span{color:var(--ink);font-weight:400}
+@media(max-width:950px){nav{gap:12px}}
+@media(max-width:760px){.quick-tools{grid-template-columns:1fr}nav{font-size:13px;gap:6px}}
+@media(max-width:400px){nav{display:grid;grid-template-columns:auto auto}html{scroll-padding-top:158px}}

@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fd;color:#17264b;font:16px/1.5 system-ui,sans-serif}
+header,main{width:min(720px,92%);margin:auto}
+header,header a,.actions,.switch,li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #d6dfed;padding:18px 0}
+a{color:#2043c1;text-decoration:none;font-weight:650;font-size:14px}
+header a:first-child{font-size:21px;color:#17264b;font-weight:800;letter-spacing:-1px}
+main{padding:5vh 0}
+h1{font-size:clamp(32px,6vw,50px);letter-spacing:-.055em;line-height:1.1;margin:0}
+p{color:#465779}
+section{background:white;border-radius:20px;padding:clamp(12px,3vw,26px);border:1px solid #d9e2f2}
+.note,#info{font-size:14px}
+.pick{position:relative;display:grid;place-items:center;padding:26px;border:2px dashed #94ace9;background:#eef3ff;border-radius:14px;color:#213fbd;font-weight:750}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pick:focus-within,:focus-visible{outline:3px solid #b45800}
+button,select,input{font:inherit;padding:10px;border:1px solid #bac9e6;border-radius:10px;background:white;color:inherit;min-height:44px;min-width:0}
+button{font-weight:650;font-size:14px;cursor:pointer}
+button:disabled{opacity:.45}
+.blue,button[aria-pressed=true]{background:#2449cf;color:white;border-color:#2449cf}
+.switch button{flex:1}
+.actions{margin-top:16px}
+.blue{margin-left:auto}
+#status:not(:empty){margin:14px 0;color:#22409e;font-weight:650;overflow-wrap:anywhere}
+canvas{display:block;max-width:100%;height:auto;margin:auto;touch-action:none;cursor:crosshair;box-shadow:0 0 0 1px #d9e2f2}
+ol{padding:0}
+li{padding:12px 0;border-bottom:1px solid #dde4ef}
+li img{width:64px;height:80px;object-fit:contain;background:#edf1fc}
+li span{flex:1;min-width:70px;overflow-wrap:anywhere;font-size:14px}
+li button{min-width:44px}
+.pair,#party{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px;margin:20px 0}
+#party{grid-template-columns:1fr 1fr}
+label{font-size:14px;font-weight:650;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+input,select{font-size:16px;font-weight:400;width:100%}
+output{display:block;border-radius:14px;padding:20px;background:#17284c;color:#9af4d2;font-size:20px;font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:500px){li span{min-width:calc(100% - 80px)}li button{flex:1}.actions button{flex:auto}.actions{gap:5px}button{padding:8px}}

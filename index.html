@@ -3,22 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IA Didática — Aprenda IA na prática</title>
+<title>IA Didática — Aprenda IA na prática, em português e sem cadastro</title>
 <meta name="description" content="Crie prompts para estudar, trabalhar, organizar a rotina e produzir conteúdo. Exemplos em português, sem cadastro.">
-<link rel="canonical" href="https://iadidatica.app/">
 <meta name="theme-color" content="#173cc6">
-<meta property="og:title" content="IA Didática — Aprenda IA na prática">
-<meta property="og:description" content="Escolha uma tarefa, adapte o exemplo e aprenda a conferir o resultado.">
 <link rel="icon" href="site/assets/simbolo.svg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="IA Didática — Aprenda IA na prática">
-<meta property="og:description" content="Prompts, ferramentas gratuitas e notícias de inteligência artificial em português, para iniciantes.">
-<meta property="og:url" content="https://iadidatica.app/">
-<meta property="og:site_name" content="IA Didática">
 <link rel="alternate" type="application/rss+xml" title="Notícias de IA — IA Didática" href="feed.xml">
-<link rel="stylesheet" href="site/style.css?v=noticias2">
+<link rel="stylesheet" href="site/style.css?v=radar3">
 <script defer src="site/atividades.js"></script>
-<script defer src="site/app.js"></script>
+<script defer src="site/copiar.js"></script>
+<script defer src="site/app.js?v=radar3"></script>
+<link rel="canonical" href="https://iadidatica.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IA Didática">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="IA Didática — Aprenda IA na prática, em português e sem cadastro">
+<meta property="og:description" content="Crie prompts para estudar, trabalhar, organizar a rotina e produzir conteúdo. Exemplos em português, sem cadastro.">
+<meta property="og:url" content="https://iadidatica.app/">
+<meta property="og:image" content="https://iadidatica.app/site/assets/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IA Didática — Aprenda IA na prática">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IA Didática — Aprenda IA na prática, em português e sem cadastro">
+<meta name="twitter:description" content="Crie prompts para estudar, trabalhar, organizar a rotina e produzir conteúdo. Exemplos em português, sem cadastro.">
+<meta name="twitter:image" content="https://iadidatica.app/site/assets/compartilhar.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "IA Didática", "url": "https://iadidatica.app/", "inLanguage": "pt-BR", "description": "Crie prompts para estudar, trabalhar, organizar a rotina e produzir conteúdo. Exemplos em português, sem cadastro."}, {"@type": "Organization", "name": "IA Didática", "url": "https://iadidatica.app/", "logo": "https://iadidatica.app/site/assets/simbolo.svg"}]}</script>
 </head>
 <body>
 <a href="#conteudo" class="skip">Pular para o conteúdo</a>
@@ -35,24 +44,45 @@
 </div></header>
 <main id="conteudo">
 <div id="inicio"></div>
+<section class="wrap hero">
+<div><span class="label"><i></i> IA PARA INICIANTES</span>
+<h1>Aprenda IA<br>na <em>prática.</em></h1>
+<p>Monte seu primeiro prompt, teste na IA que você usa e aprenda a conferir a resposta.</p>
+<a class="primary" href="#prompts">Explorar prompts <span>↓</span></a>
+<a class="link" href="#aprender">Começar do zero</a>
+<a class="tool-jump" href="#ferramentas">Ferramentas rápidas ↓</a></div>
+<div class="stage">
+<div class="sheet">
+<div class="row"><b>Seu primeiro prompt</b><span class="star" aria-hidden="true">✳</span></div>
+<label for="topic">O que você quer entender?</label>
+<input id="topic" value="como funciona o Pix" maxlength="160" placeholder="Ex. Como funciona o Pix">
+<div id="topics" role="group" aria-label="Sugestões de assunto"><button>Pix</button><button>Inglês</button><button>IA</button></div>
+<p id="demo"></p>
+<button class="primary" id="quick">Copiar prompt <span>⧉</span></button>
+</div></div>
+</section>
 <section class="wrap" id="ferramentas" aria-labelledby="quick-title">
 <h2 id="quick-title">Ferramentas rápidas</h2>
+<h3>Criar e preparar materiais</h3>
 <div class="quick-tools">
   <a href="/estudio/">
     <span class="tool-icon film" aria-hidden="true"></span>
     <strong>Estúdio de Reels</strong>
-    <span>Planeje seu vídeo cena por cena.</span>
+    <span>Monte o roteiro do seu vídeo cena por cena.</span>
   </a>
   <a href="/ferramentas/cobrir-dados/">
     <span class="tool-icon mask" aria-hidden="true"></span>
     <strong>Cobrir dados</strong>
-    <span>Oculte informações de um print.</span>
+    <span>Esconda dados pessoais antes de enviar um print.</span>
   </a>
   <a href="/ferramentas/fotos-em-pdf/">
     <span class="tool-icon paper" aria-hidden="true"></span>
     <strong>Fotos em PDF</strong>
-    <span>Junte fotos em um só arquivo.</span>
+    <span>Organize fotos e anotações em um arquivo.</span>
   </a>
+</div>
+<h3>Dia a dia</h3>
+<div class="quick-tools">
   <a href="/ferramentas/quanto-rende/">
     <span class="tool-icon math" aria-hidden="true">÷</span>
     <strong>Quanto rende?</strong>
@@ -70,30 +100,6 @@
   </a>
 </div>
 </section>
-<section class="wrap" id="noticias" aria-labelledby="news-title">
-<div class="row"><h2 id="news-title">Notícias de IA hoje</h2><a href="/noticias/">Ver todas →</a></div>
-<div class="mini-news">
-  <a href="/noticias/2026-12-14.html#gpt-6-3-astra"><img src="/noticias/img/2026-12-14-gpt-astra.svg" alt="Ilustração de assistente de IA ouvindo sons e assistindo a um vídeo" width="960" height="540" loading="lazy"><span class="tag">OPENAI</span><strong>GPT-6.3 Astra ouve e assiste a vídeos</strong><span>Novo modelo do ChatGPT trabalha por horas em tarefas difíceis.</span></a>
-  <a href="/noticias/2026-12-14.html#nano-banana-3"><img src="/noticias/img/2026-12-14-nano-banana.svg" alt="Ilustração de imagem separada em camadas com uma banana em destaque" width="960" height="540" loading="lazy"><span class="tag">GOOGLE</span><strong>Nano Banana 3 edita imagens por camadas</strong><span>Mude só um objeto da foto, direto no Gemini.</span></a>
-  <a href="/noticias/2026-12-14.html#instituto-nacional-ia"><img src="/noticias/img/2026-12-14-instituto-recife.svg" alt="Ilustração de instituto de pesquisa em IA no Recife com palmeiras e rio" width="960" height="540" loading="lazy"><span class="tag">BRASIL</span><strong>Instituto Nacional de IA será no Recife</strong><span>R$ 120 milhões para reunir pesquisadores de todo o país.</span></a>
-</div>
-</section>
-<section class="wrap hero">
-<div><span class="label"><i></i> IA PARA INICIANTES</span>
-<h1>Aprenda IA<br>na <em>prática.</em></h1>
-<p>Monte seu primeiro prompt, teste na IA que você usa e aprenda a conferir a resposta.</p>
-<a class="primary" href="#prompts">Explorar biblioteca <span>↓</span></a>
-<a class="link" href="#aprender">Começar do zero</a></div>
-<div class="stage">
-<div class="sheet">
-<div class="row"><b>Seu primeiro prompt</b><span class="star" aria-hidden="true">✳</span></div>
-<label for="topic">O que você quer entender?</label>
-<input id="topic" value="como funciona o Pix" maxlength="160" placeholder="Ex. Como funciona o Pix">
-<div id="topics" role="group" aria-label="Sugestões de assunto"><button>Pix</button><button>Inglês</button><button>IA</button></div>
-<p id="demo"></p>
-<button class="primary" id="quick">Copiar prompt <span>⧉</span></button>
-</div></div>
-</section>
 <section id="prompts" tabindex="-1"><div class="wrap">
 <span class="label">BIBLIOTECA DE PROMPTS</span>
 <h2>O que você quer fazer?</h2>
@@ -101,9 +107,35 @@
 <input id="search" type="search" placeholder="Buscar por tema ou tarefa" maxlength="120">
 <div id="filters" role="group" aria-label="Categorias"></div>
 <div class="row"><p id="count" role="status"></p><button hidden id="clear">Limpar filtros</button></div>
-<div id="cards" class="grid"></div>
-<noscript>Ative o JavaScript para personalizar os prompts. Você também pode seguir a trilha abaixo.</noscript>
-</div></section>
+<div id="cards" class="grid"><!-- biblioteca -->
+<article><span class="tag">Estudos</span>
+<h3><a href="/prompts/estudo/">Entender um assunto</a></h3><p>Uma analogia aproxima o tema de algo familiar. Peça também o ponto em que a comparação deixa de funcionar.</p></article>
+<article><span class="tag">Trabalho</span>
+<h3><a href="/prompts/email/">Escrever um e-mail</a></h3><p>Dizer qual resposta você espera ajuda a fechar a mensagem com um pedido claro.</p></article>
+<article><span class="tag">Criatividade</span>
+<h3><a href="/prompts/reels/">Criar um roteiro de Reel</a></h3><p>Definir o público muda os exemplos e o vocabulário da narração.</p></article>
+<article><span class="tag">Dia a dia</span>
+<h3><a href="/prompts/rotina/">Organizar a semana</a></h3><p>O tempo disponível impede que a lista de desejos vire uma agenda impossível.</p></article>
+<article><span class="tag">Estudos</span>
+<h3><a href="/prompts/quiz/">Treinar com perguntas</a></h3><p>Uma pergunta por vez dá espaço para você raciocinar antes de ver a resposta.</p></article>
+<article><span class="tag">Criatividade</span>
+<h3><a href="/prompts/ideias/">Encontrar ideias de conteúdo</a></h3><p>Definir um público dá um critério para escolher as ideias.</p></article>
+<article><span class="tag">Trabalho</span>
+<h3><a href="/prompts/resumo/">Resumir um texto</a></h3><p>Separar fatos de pendências ajuda a preservar dúvidas do original.</p></article>
+<article><span class="tag">Dia a dia</span>
+<h3><a href="/prompts/compras/">Comparar compras</a></h3><p>Separar requisitos de preferências ajuda a eliminar opções incompatíveis.</p></article>
+<article><span class="tag">Primeiros passos</span>
+<h3><a href="/prompts/prompt/">Melhorar meu prompt</a></h3><p>Revisar um pedido vago revela quais detalhes mudam a resposta.</p></article>
+<article><span class="tag">Primeiros passos</span>
+<h3><a href="/prompts/verificar/">Conferir uma resposta da IA</a></h3><p>Separar opinião de fato mostra o que pode ser verificado. A análise da IA é apenas o começo.</p></article>
+<article><span class="tag">Trabalho</span>
+<h3><a href="/prompts/entrevista/">Simular uma entrevista</a></h3><p>O cargo orienta as perguntas e a pausa permite ensaiar de verdade.</p></article>
+<article><span class="tag">Dia a dia</span>
+<h3><a href="/prompts/receita/">Planejar refeições</a></h3><p>Informar porções e tempo ajuda a ajustar o preparo à sua rotina.</p></article>
+<!-- fim biblioteca --></div>
+<noscript>Ative o JavaScript para personalizar os prompts. Você pode abrir os modelos abaixo e copiar o texto manualmente.</noscript>
+</div>
+</section>
 <section class="wrap" id="aprender">
 <span class="label">TRILHA PARA INICIANTES</span><h2>Do pedido à revisão</h2>
 <p>Um prompt é o pedido que você escreve para a IA. Pratique com um tema que já conhece.</p>
@@ -120,11 +152,20 @@
 </div>
 <div class="quiz"><b>Agora é com você</b><p>A IA resumiu uma reunião e incluiu uma entrega para sexta. Como confirmar o prazo?</p>
 <button id="wrong">Pedir que a IA confirme</button> <button id="right">Conferir a ata original</button><p role="status" id="feedback"></p></div>
+<div class="next-step"><h3>Próximo passo</h3><a href="#prompts">Praticar com um prompt →</a> <a href="/estudio/">Planejar um Reel →</a></div>
+</section>
+<section class="wrap" id="noticias" aria-labelledby="news-title">
+<div class="row"><h2 id="news-title">Radar de IA</h2><a href="/noticias/">Ver todas →</a></div>
+<div class="mini-news">
+  <a href="/noticias/2026-12-14.html#gpt-6-3-astra"><img src="/noticias/img/2026-12-14-gpt-astra.svg" alt="Ilustração de assistente de IA ouvindo sons e assistindo a um vídeo" width="960" height="540" loading="lazy" decoding="async"><span class="tag">OPENAI</span><strong>GPT-6.3 Astra ouve e assiste a vídeos</strong><time datetime="2026-12-14">14 dez 2026</time><span>Novo modelo do ChatGPT trabalha por horas em tarefas difíceis.</span></a>
+  <a href="/noticias/2026-12-14.html#nano-banana-3"><img src="/noticias/img/2026-12-14-nano-banana.svg" alt="Ilustração de imagem separada em camadas com uma banana em destaque" width="960" height="540" loading="lazy" decoding="async"><span class="tag">GOOGLE</span><strong>Nano Banana 3 edita imagens por camadas</strong><time datetime="2026-12-14">14 dez 2026</time><span>Mude só um objeto da foto, direto no Gemini.</span></a>
+  <a href="/noticias/2026-12-14.html#instituto-nacional-ia"><img src="/noticias/img/2026-12-14-instituto-recife.svg" alt="Ilustração de instituto de pesquisa em IA no Recife com palmeiras e rio" width="960" height="540" loading="lazy" decoding="async"><span class="tag">BRASIL</span><strong>Instituto Nacional de IA será no Recife</strong><time datetime="2026-12-14">14 dez 2026</time><span>R$ 120 milhões para reunir pesquisadores de todo o país.</span></a>
+</div>
 </section>
 </main>
 <footer id="sobre"><div class="wrap"><h2>IA Didática</h2>
 <p>Educação em inteligência artificial em português, aberta a todos. Monte os pedidos aqui e use no ChatGPT, Gemini, Claude ou outro assistente.</p>
-<p>Os campos são processados no navegador. Apenas os identificadores dos favoritos ficam salvos neste dispositivo. Evite inserir informações confidenciais.</p>
+<p>Os campos são processados no navegador. A biblioteca salva apenas seus favoritos neste dispositivo. Usamos Simple Analytics para contar visitas. Evite inserir informações confidenciais.</p>
 <a href="https://github.com/olians/ia-didatica">Projeto no GitHub ↗</a> · <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir uma melhoria ↗</a> · <a href="#inicio">Voltar ao topo ↑</a>
 <p>Materiais de IA Didática sob <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a>. Marca e logotipo reservados.</p></div></footer>
 <dialog id="panel" aria-labelledby="title">

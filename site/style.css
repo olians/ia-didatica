@@ -244,3 +244,27 @@ dialog>.row{position:sticky;top:0;background:white;z-index:1;border-bottom:1px s
 .mini-news strong{font-size:17px;letter-spacing:-.03em}
 .mini-news .tag{justify-self:start}
 @media(max-width:760px){.mini-news{grid-template-columns:1fr}}
+
+#inicio + .hero {padding:clamp(24px,4vw,56px) 0 0}
+.tool-jump {display:flex;width:fit-content;align-items:center;min-height:44px;margin-top:6px}
+#ferramentas {padding-bottom:36px}
+#ferramentas h3 {font-size:18px;margin:20px 0 10px;letter-spacing:-.02em}
+.mini-news time {font-size:13px;color:#465577}
+.assistants,.next-step {display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:10px}
+.assistants p,.next-step h3 {flex-basis:100%;margin:0;font-size:16px}
+.assistants a,.next-step a {display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.assistants {border-top:1px solid var(--line);padding-top:10px}
+.grid h3 a {color:var(--ink);font-size:inherit;font-weight:inherit}
+.lesson {max-width:720px;padding:32px 0 72px;overflow-wrap:anywhere}
+.lesson h1 {font-size:clamp(34px,6vw,58px)}
+.lesson h2 {font-size:26px;margin:30px 0 12px}
+.lesson p {margin-bottom:14px}
+.lesson .primary {margin:0 10px 10px 0}
+.lesson nav {justify-content:start;gap:8px}
+@media(max-width:760px) {
+  #inicio + .hero {gap:12px}
+  .hero .tool-jump {padding:0}
+  .quick-tools a:last-child:nth-child(odd) {grid-column:1 / -1}
+  .assistants {gap:0 12px}
+  .assistants a {font-size:14px}
+}

@@ -22,14 +22,6 @@ function notify(message) {
   $('toast').textContent = message;
   timer = setTimeout(() => $('toast').textContent = '', 4000);
 }
-async function copy(value) {
-  try {
-    await navigator.clipboard.writeText(value);
-    notify('Copiado! Cole onde quiser.');
-  } catch {
-    window.prompt('Selecione e copie o texto',value);
-  }
-}
 const suggestions = ['como funciona o Pix', 'como usar o passado em inglês', 'como uma IA aprende'];
 const topics = [...$('topics').children];
 topics.forEach((button,i) => {
@@ -39,12 +31,13 @@ topics.forEach((button,i) => {
   };
 });
 function demo() {
+  document.querySelector('.sheet .assistants')?.remove();
   const topic = $('topic').value.trim() || '[assunto]';
   topics.forEach((button,i) => button.setAttribute('aria-pressed', topic === suggestions[i]));
   $('demo').textContent = atividades.find(a => a.id === 'estudo').template.replace('[assunto]', () => topic);
 }
 $('topic').oninput = demo;
-$('quick').onclick = () => { if (!$('topic').value.trim()) { $('topic').focus(); notify('Digite um assunto para começar.'); return; } copy($('demo').textContent); };
+$('quick').onclick = () => { if (!$('topic').value.trim()) { $('topic').focus(); notify('Digite um assunto para começar.'); return; } copiarTexto($('demo').textContent, $('quick')); };
 demo();
 
 const searchIndex = atividades.map(a => normalize([a.category,a.title,a.template,a.tags].join(' ')));
@@ -94,10 +87,14 @@ function render() {
     open.href = '#atividade/' + a.id;
     open.setAttribute('aria-label','Personalizar o prompt para ' + a.title);
     const quick = el('button','Copiar modelo');
-    quick.onclick = () => copy(a.template);
+    quick.onclick = () => copiarTexto(a.template, quick);
     const actions = el('div','','row actions');
     actions.append(open,quick);
-    card.append(top,el('h3',a.title),el('p',a.template),actions);
+    const title = el('h3','');
+    const detail = el('a',a.title);
+    detail.href = '/prompts/' + a.id + '/';
+    title.append(detail);
+    card.append(top,title,el('p',a.template),actions);
     cards.append(card);
   }
 }
@@ -136,6 +133,7 @@ function route() {
       fields.length === 1 ? 'Preencha o campo ou use o exemplo.' : filled + ' de ' + fields.length + ' campos preenchidos';
     let index = 0;
     $('preview').textContent = a.template.replace(/\[[^\]]+\]/g, token => fields[index++].value.trim() || token);
+    panel.querySelector('.assistants')?.remove();
     $('status').textContent = '';
   }
   $('example').onclick = () => {
@@ -145,10 +143,12 @@ function route() {
   $('copy').onclick = () => {
     const empty = fields.find(field => !field.value.trim());
     if (empty) { empty.setCustomValidity('Preencha o campo ou use o exemplo.'); empty.reportValidity(); empty.setCustomValidity(''); return; }
-    copy($('preview').textContent);
+    copiarTexto($('preview').textContent, $('copy'));
   };
-  $('share').onclick = () => copy(location.origin + location.pathname + location.hash);
-  $('follow').onclick = () => copy(a.next);
+  $('share').onclick = async () => {
+    if (await copiarTexto(location.origin + '/prompts/' + a.id + '/')) notify('Link da atividade copiado!');
+  };
+  $('follow').onclick = () => copiarTexto(a.next, $('follow'));
   update();
   if (!panel.open) panel.showModal();
   panel.scrollTop = 0;

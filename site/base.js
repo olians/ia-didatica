@@ -14,12 +14,20 @@
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
   const install = document.getElementById('install');
+  if (!install) return;
+  function clearInstall() {
+    install.hidden = true;
+    install.onclick = null;
+  }
+  window.addEventListener('appinstalled', clearInstall);
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     install.hidden = false;
     install.onclick = () => {
-      event.prompt();
-      install.hidden = true;
+      clearInstall();
+      event.prompt().catch(() => {
+        install.insertAdjacentText('afterend', 'Tente instalar pelo menu do navegador.');
+      });
     };
   });
 })();

@@ -1,9 +1,25 @@
-const cacheName = 'ia-didatica-3';
-const essentials = ['/', '/offline/', '/site/style.css?v=radar4', '/site/base.css', '/site/base.js',
-  '/site/copiar.js', '/site/atividades.js?v=40', '/site/app.js?v=radar4', '/site/assets/simbolo.svg'];
+const cacheName = 'ia-didatica-4';
+const siteVersion = 'radar4';
+const activitiesVersion = '40';
+const courseVersion = '2';
+const essentials = [
+  '/', '/offline/', `/site/style.css?v=${siteVersion}`, '/site/base.css',
+  '/site/base.js', '/site/copiar.js', `/site/atividades.js?v=${activitiesVersion}`,
+  `/site/app.js?v=${siteVersion}`, '/site/assets/simbolo.svg'
+];
+const secondary = [
+  '/ferramentas/', '/site/pratica.css', '/site/pratica.js', '/desafio/',
+  '/professores/', '/conferir/', `/site/percurso.js?v=${courseVersion}`,
+  '/manifest.webmanifest', '/site/assets/icone-192.png', '/site/assets/icone-512.png'
+];
 
+// Aguarde o fechamento das abas antigas antes de trocar os arquivos em uso.
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(essentials)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(essentials);
+    await Promise.allSettled(secondary.map(path => cache.add(path)));
+  })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -11,10 +27,6 @@ self.addEventListener('activate', event => {
       if (key.startsWith('ia-didatica-') && key !== cacheName) await caches.delete(key);
     }
     await self.clients.claim();
-    const cache = await caches.open(cacheName);
-    await Promise.allSettled(['/ferramentas/', '/site/pratica.css', '/site/pratica.js', '/desafio/', '/professores/', '/conferir/', '/site/percurso.js?v=2','/site/base.css?v=2',
-      '/manifest.webmanifest','/site/assets/icone-192.png','/site/assets/icone-512.png']
-      .map(path => cache.add(path)));
   })());
 });
 self.addEventListener('fetch', event => {

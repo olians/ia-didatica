@@ -44,3 +44,5 @@ main.wrap .article {
 .article section,.article figure,.article img,.slide,.archive li {min-width:0;max-width:100%;overflow-wrap:anywhere}
 .article figure img {display:block}
 .article figcaption {font-size:14px;color:#465577;margin-top:8px}
+
+.rss-note {margin-top:18px}

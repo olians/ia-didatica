@@ -77,3 +77,21 @@ body header.mast {z-index:3}
   .mast .line small {order:4;width:100%}
 }
 @media print {body header.mast {display:none!important}}
+
+/* O navegador disponibiliza a instalação apenas em páginas elegíveis. */
+.foot #install:not([hidden]) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  margin:8px 0;
+  padding:10px 18px;
+  border:0;
+  border-radius:999px;
+  background:#90f3cc;
+  color:#122145;
+  font:700 16px/1.4 system-ui,sans-serif;
+  cursor:pointer;
+}
+.foot #install:hover {background:#72e4b7}
+.foot #install:focus-visible {outline:3px solid white;outline-offset:3px}

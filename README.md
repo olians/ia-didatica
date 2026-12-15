@@ -2,7 +2,7 @@
 
 [**Abrir a plataforma**](https://iadidatica.app/) · [Contribuir](CONTRIBUTING.md) · [Sugerir uma atividade](https://github.com/olians/ia-didatica/issues/new/choose)
 
-Aprenda a escrever pedidos para IA, experimentar variações e conferir as respostas. O site oferece 12 atividades em português brasileiro, em cinco categorias, sem cadastro ou chave de API.
+Aprenda a escrever pedidos para IA, experimentar variações e conferir as respostas. O site oferece 40 atividades em português brasileiro, em dez categorias, sem cadastro ou chave de API.
 
 ## Experimente em dois minutos
 
@@ -29,3 +29,7 @@ Execute `python -m http.server 8000` na raiz e abra http://localhost:8000/. Não
 Priorizar relatos de iniciantes sobre campos confusos e uso no celular. Ampliar as atividades com exemplos enviados pela comunidade. Criar guias de ferramentas conforme surgirem dúvidas recorrentes.
 
 Código sob [MIT](LICENSE). Materiais sob [CC BY 4.0](CONTEUDO.md). Marca e logotipo reservados.
+
+## Biblioteca por tema
+
+Ao criar uma atividade em `site/atividades.js`, adicione em `temas.py` o objetivo no infinitivo, uma descrição da tarefa e os IDs de atividades relacionadas. Execute `python -B gerar.py` na raiz e confira o índice em `/prompts/`, os exemplos e o sitemap antes de publicar.

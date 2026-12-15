@@ -4,6 +4,8 @@
 
 Aprenda a escrever pedidos para IA, experimentar variações e conferir as respostas. O site oferece 40 atividades em português brasileiro, em dez categorias, sem cadastro ou chave de API.
 
+[Buscar ferramentas](https://iadidatica.app/ferramentas/) · [Imprimir atividades para a turma](https://iadidatica.app/professores/) · [Treinar verificação de respostas](https://iadidatica.app/conferir/#treino)
+
 ## Experimente em dois minutos
 
 1. Abra [Criar um roteiro de Reel](https://iadidatica.app/#atividade/reels) e escolha **Usar exemplo**.

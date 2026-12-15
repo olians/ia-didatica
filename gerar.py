@@ -32,16 +32,23 @@ def metadata(page, path, kind):
     tags.append('<meta name="twitter:card" content="summary_large_image">')
     for key in ('title','description','image'):
         tags.append(f'<meta name="twitter:{key}" content="{properties[key]}">')
-    if kind in ('WebSite', 'LearningResource', 'WebApplication'):
+    if kind in ('WebSite', 'LearningResource', 'WebApplication', 'CollectionPage', 'AboutPage', 'WebPage'):
         item = {'@type': kind, 'name': BRAND if kind == 'WebSite' else unescape(title.split(' | ')[0].split(' — ')[0]),
                 'url': url, 'inLanguage': 'pt-BR', 'description': unescape(description)}
         graph = [item]
+        if kind == 'CollectionPage':
+            urls = re.findall(r'<a href="(/prompts/[^/"]+/)"',page) if path.parts[0]=='prompts' else re.findall(r'<a href="([^"]+)" data-group=', page)
+            if not urls or len(set(urls)) != len(urls):
+                raise ValueError(f'Confira os links de {path}')
+            item['mainEntity'] = {'@type':'ItemList','numberOfItems':len(urls),
+                'itemListElement':[{'@type':'ListItem','position':i,'url':SITE+link}
+                                   for i,link in enumerate(urls,1)]}
         if kind == 'WebSite':
             graph.append({'@type':'Organization', 'name':BRAND, 'url':url, 'logo':SITE+'/site/assets/simbolo.svg'})
         elif kind == 'WebApplication':
             item.update(applicationCategory='UtilitiesApplication', operatingSystem='All',
                         isAccessibleForFree=True, offers={'@type':'Offer','price':0,'priceCurrency':'BRL'})
-        else:
+        elif kind == 'LearningResource' and path.parts[0] == 'prompts':
             crumbs = [('Início',SITE+'/'), ('Prompts',SITE+'/prompts/'), (item['name'],url)]
             graph.append({'@type':'BreadcrumbList','itemListElement':[
                 {'@type':'ListItem','position':i,'name':name,'item':link}
@@ -58,7 +65,7 @@ def layout(path):
     target = re.search(r'<main id="([^"]+)"',text)
     anchor = target.group(1) if target else 'conteudo'
     text = text.replace('<main>', '<main id="conteudo">')
-    links = [('Ferramentas','/#ferramentas'),('Estúdio','/estudio/'),('Prompts','/#prompts'),
+    links = [('Ferramentas','/ferramentas/'),('Estúdio','/estudio/'),('Prompts','/#prompts'),
              ('Professores','/professores/'),('Aprender','/#aprender'),('Desafio','/desafio/'),('Radar','/noticias/')]
     menu = ''.join(f'<a href="{url}">{label}</a>' for label,url in links)
     actions = '<button id="saved">♡ Salvos</button>' if home else ''
@@ -106,7 +113,7 @@ def directory(groups, count):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{count} prompts prontos para ChatGPT e Gemini | IA Didática</title>
+<title>{count} prompts prontos em português | IA Didática</title>
 <meta name="description" content="Escolha um prompt grátis em português para estudar, preparar aulas, criar Reels ou trabalhar. Veja o exemplo preenchido e personalize sem cadastro.">
 <link rel="icon" href="/site/assets/simbolo.svg">
 <link rel="stylesheet" href="/site/style.css?v=radar4">
@@ -204,6 +211,17 @@ def generate():
 '''
         save(path, metadata(page,path,'LearningResource'))
     directory(groups, len(activities))
+    sections = {
+        'ferramentas': 'CollectionPage',
+        'conferir': 'WebApplication',
+        'professores': 'LearningResource',
+        'desafio': 'LearningResource',
+        'sobre': 'AboutPage',
+        'privacidade': 'WebPage',
+    }
+    for folder, kind in sections.items():
+        path = Path(folder) / 'index.html'
+        save(path, metadata(path.read_text(encoding='utf-8'), path, kind))
     for file in Path('.').rglob('*.html'):
         if file != Path('site/index.html') and '<header' in file.read_text(encoding='utf-8'):
             layout(file)
@@ -214,9 +232,9 @@ def generate():
     xml = re.sub(r'  <url><loc>https://iadidatica.app/prompts/[^\n]+\n','',sitemap.read_text(encoding='utf-8'))
     entries = f'  <url><loc>{SITE}/prompts/</loc></url>\n'
     entries += ''.join(f'  <url><loc>{SITE}/prompts/{key}/</loc></url>\n' for key in urls)
-    for folder in ('professores','sobre','privacidade','conferir','desafio'):
+    for folder in sections:
         url = f'{SITE}/{folder}/'
-        if url not in xml:
+        if f"<loc>{url}</loc>" not in xml:
             xml = xml.replace('</urlset>', f'  <url><loc>{url}</loc></url>\n</urlset>')
     save(sitemap, xml.replace('</urlset>', entries+'</urlset>'))
 

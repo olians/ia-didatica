@@ -25,10 +25,19 @@
 <meta name="twitter:description" content="Comece uma tarefa adiada com 5, 10 ou 15 minutos de foco. Veja o chefe perder energia a cada segundo, sem cadastro.">
 <meta name="twitter:image" content="https://iadidatica.app/site/assets/compartilhar.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Derrote o Chefe", "url": "https://iadidatica.app/ferramentas/derrote-o-chefe/", "inLanguage": "pt-BR", "description": "Comece uma tarefa adiada com 5, 10 ou 15 minutos de foco. Veja o chefe perder energia a cada segundo, sem cadastro.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL"}}]}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/site/base.css">
+<script defer src="/site/base.js"></script>
 </head>
 <body>
-<header><a href="/"><img src="/site/assets/simbolo.svg" width="36" height="27" alt="">IA Didática</a><a href="/#ferramentas">Todas as ferramentas</a></header>
-<main>
+<a href="#conteudo" class="jump">Pular para o conteúdo</a>
+<header class="mast"><div class="line">
+<a class="logo" href="/"><img src="/site/assets/simbolo.svg" alt="" width="40" height="30">IA Didática</a>
+<nav class="desktop menu" aria-label="Principal"><a href="/#ferramentas">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav>
+
+<details class="mobile"><summary>Menu</summary><nav class="menu" aria-label="Principal"><a href="/#ferramentas">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav></details>
+</div></header>
+<main id="conteudo">
 <h1>Derrote o Chefe</h1>
 <p id="intro">Escolha uma tarefa adiada. Para vencer, basta dedicar a ela o tempo do sprint.</p>
 <section>
@@ -80,6 +89,15 @@
 </section>
 <p class="note">Os textos ficam só nesta página. Você pode trocar de aba. Se sair ou recarregar, o sprint será encerrado.</p>
 </main>
+<footer class="foot" id="sobre"><div class="line">
+<a href="/">IA Didática</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade e termos</a>
+<a href="/#prompts">Biblioteca</a><a href="/conferir/">Conferir resposta</a>
+<a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
+<a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
+<button hidden id="install">Instalar aplicativo</button>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Usamos Simple Analytics para contar visitas em parte do site.</p>
+<p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
+</div></footer>
 <!-- 100% privacy-first analytics -->
 <script async data-hostname="iadidatica.app" src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </body>

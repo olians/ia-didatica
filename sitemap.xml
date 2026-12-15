@@ -9,6 +9,11 @@
   <url><loc>https://iadidatica.app/ferramentas/quanto-rende/</loc><priority>0.6</priority></url>
   <url><loc>https://iadidatica.app/ferramentas/derrote-o-chefe/</loc><priority>0.6</priority></url>
   <url><loc>https://iadidatica.app/ferramentas/quanto-custa-em-vida/</loc><priority>0.6</priority></url>
+  <url><loc>https://iadidatica.app/professores/</loc></url>
+  <url><loc>https://iadidatica.app/sobre/</loc></url>
+  <url><loc>https://iadidatica.app/privacidade/</loc></url>
+  <url><loc>https://iadidatica.app/conferir/</loc></url>
+  <url><loc>https://iadidatica.app/desafio/</loc></url>
   <url><loc>https://iadidatica.app/prompts/estudo/</loc></url>
   <url><loc>https://iadidatica.app/prompts/email/</loc></url>
   <url><loc>https://iadidatica.app/prompts/reels/</loc></url>
@@ -21,4 +26,32 @@
   <url><loc>https://iadidatica.app/prompts/verificar/</loc></url>
   <url><loc>https://iadidatica.app/prompts/entrevista/</loc></url>
   <url><loc>https://iadidatica.app/prompts/receita/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/aula/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/rubrica/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/adaptar/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/debate/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/experimento/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/saida/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/orcamento/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/atendimento/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/catalogo/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/estoque/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/campanha/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/aviso/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/servico/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/ata/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/acessibilidade/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/consulta/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/revisao/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/cartoes/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/redacao/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/matematica/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/ingles/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/fontes/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/planos/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/legendas/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/gancho/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/entrevistar/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/narracao/</loc></url>
+  <url><loc>https://iadidatica.app/prompts/publicacao/</loc></url>
 </urlset>

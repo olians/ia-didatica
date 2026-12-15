@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const number = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 2});
 const money = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
 let hourly = false;
-let timeout;
+
 
 // Aceita 1.234,56, 1234,56 e o ponto decimal de alguns teclados.
 function read(id) {
@@ -23,8 +23,7 @@ function sync(id) {
 }
 
 function announce(text) {
-  clearTimeout(timeout);
-  timeout = setTimeout(() => $('announcement').textContent = text, 450);
+  $('announcement').textContent = text;
 }
 
 function amount(value) {
@@ -68,7 +67,7 @@ function update() {
   $('share').textContent = amount(percent) + '%';
   $('arc').setAttribute('stroke-dasharray', Math.min(100, percent) + ' 100');
   $('annual').textContent = money.format(price * 12);
-  announce([$('headline').textContent, $('workdays').textContent + ' de trabalho',
+  announce([$('headline').textContent.replace(/\.$/, ''), $('workdays').textContent + ' de trabalho',
     $('share').textContent + ' da renda mensal', $('comparison').querySelector('p').textContent].join('. '));
 }
 

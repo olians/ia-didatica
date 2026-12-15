@@ -40,6 +40,59 @@ $('topic').oninput = demo;
 $('quick').onclick = () => { if (!$('topic').value.trim()) { $('topic').focus(); notify('Digite um assunto para começar.'); return; } copiarTexto($('demo').textContent, $('quick')); };
 demo();
 
+const pageSize = 6;
+if (location.hash === '#backup') $('backup').open = true;
+let limit = pageSize;
+const today = new Date();
+const dayNumber = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000;
+const daily = atividades[dayNumber % atividades.length];
+$('daily').textContent = daily.title + ' →';
+$('daily').href = '/prompts/' + daily.id + '/';
+$('more').onclick = () => {
+  const firstNew = limit;
+  limit += pageSize;
+  render();
+  $('cards').querySelectorAll('h3 a')[firstNew]?.focus();
+};
+$('exportData').onclick = () => {
+  let steps = [];
+  try { steps = JSON.parse(localStorage.getItem('ia-etapas-v1') || '[]'); } catch {}
+  const file = new Blob([JSON.stringify({version:1, favorites:[...saved], steps})], {type:'application/json'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'ia-didatica.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
+$('importData').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+  try {
+    if (file.size > 100000) throw Error();
+    const data = JSON.parse(await file.text());
+    if (data.version !== 1 || !Array.isArray(data.favorites) || !Array.isArray(data.steps) ||
+        !data.favorites.every(id => atividades.some(a => a.id === id)) ||
+        !data.steps.every(id => typeof id === 'string' && /^[1-7]$/.test(id))) throw Error();
+    const previous = localStorage.getItem('ia-etapas-v1');
+    const steps = new Set([...JSON.parse(previous || '[]'), ...data.steps]);
+    const favorites = new Set([...saved, ...data.favorites]);
+    localStorage.setItem('ia-etapas-v1', JSON.stringify([...steps]));
+    try {
+      localStorage.setItem('ia-favoritos', JSON.stringify([...favorites]));
+    } catch (error) {
+      if (previous === null) localStorage.removeItem('ia-etapas-v1');
+      else localStorage.setItem('ia-etapas-v1', previous);
+      throw error;
+    }
+    favorites.forEach(id => saved.add(id));
+    resetView(false);
+    $('backupStatus').textContent = 'Dados reunidos: ' + saved.size + ' favoritos e ' + steps.size + ' missões.';
+  } catch {
+    $('backupStatus').textContent = 'Não foi possível importar. Confira o arquivo da IA Didática e o acesso ao armazenamento local.';
+  }
+};
+
 const searchIndex = atividades.map(a => normalize([a.category,a.title,a.template,a.tags].join(' ')));
 $('clear').onclick = () => { resetView(false); $('search').focus(); };
 function render() {
@@ -52,7 +105,7 @@ function render() {
   });
   $('saved').textContent = '♡ Salvos (' + saved.size + ')';
   $('saved').setAttribute('aria-pressed', onlySaved);
-  for (const button of $('filters').children) button.setAttribute('aria-pressed', button.textContent === category);
+  for (const button of $('filters').children) button.setAttribute('aria-pressed', button.textContent === category && !(onlySaved && category === 'Todos'));
   $('count').textContent = (onlySaved ? 'Salvos · ' : '') + list.length + (list.length === 1 ? ' atividade' : ' atividades');
   const cards = $('cards');
   cards.replaceChildren();
@@ -61,7 +114,8 @@ function render() {
     reset.onclick = () => { resetView(false); $('search').focus(); };
     cards.append(el('p', onlySaved && !saved.size ? 'Use o coração para guardar uma atividade.' : 'Nenhuma atividade encontrada.'),reset);
   }
-  for (const a of list) {
+  $('more').hidden = list.length <= limit;
+  for (const a of list.slice(0, limit)) {
     const card = el('article','');
     const top = el('div','','row');
     const save = el('button',saved.has(a.id) ? '♥' : '♡','heart');
@@ -99,6 +153,7 @@ function render() {
   }
 }
 function resetView(flag) {
+  limit = pageSize;
   onlySaved = flag;
   category = 'Todos';
   $('search').value = '';
@@ -106,11 +161,15 @@ function resetView(flag) {
 }
 for (const name of ['Todos',...new Set(atividades.map(a => a.category))]) {
   const button = el('button',name);
-  button.onclick = () => { category = name; render(); };
+  button.onclick = () => { if (name === 'Todos') onlySaved = false;
+    limit = pageSize;
+    category = name;
+    render(); };
   $('filters').append(button);
 }
 $('saved').onclick = () => { resetView(!onlySaved); $('prompts').scrollIntoView(); $('prompts').focus({preventScroll:true}); };
-$('search').oninput = render;
+$('search').oninput = () => { limit = pageSize; render(); };
+
 render();
 
 function route() {

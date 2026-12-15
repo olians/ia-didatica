@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#173cc6">
 <link rel="icon" href="site/assets/simbolo.svg">
 <link rel="alternate" type="application/rss+xml" title="Notícias de IA — IA Didática" href="feed.xml">
-<link rel="stylesheet" href="site/style.css?v=radar3">
-<script defer src="site/atividades.js"></script>
+<link rel="stylesheet" href="site/style.css?v=radar4">
+<script defer src="site/atividades.js?v=40"></script>
 <script defer src="site/copiar.js"></script>
-<script defer src="site/app.js?v=radar3"></script>
+<script defer src="site/app.js?v=radar4"></script>
 <link rel="canonical" href="https://iadidatica.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IA Didática">
@@ -28,19 +28,17 @@
 <meta name="twitter:description" content="Crie prompts para estudar, trabalhar, organizar a rotina e produzir conteúdo. Exemplos em português, sem cadastro.">
 <meta name="twitter:image" content="https://iadidatica.app/site/assets/compartilhar.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "IA Didática", "url": "https://iadidatica.app/", "inLanguage": "pt-BR", "description": "Crie prompts para estudar, trabalhar, organizar a rotina e produzir conteúdo. Exemplos em português, sem cadastro."}, {"@type": "Organization", "name": "IA Didática", "url": "https://iadidatica.app/", "logo": "https://iadidatica.app/site/assets/simbolo.svg"}]}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/site/base.css">
+<script defer src="/site/base.js"></script>
 </head>
 <body>
-<a href="#conteudo" class="skip">Pular para o conteúdo</a>
-<header><div class="wrap bar">
-<a class="brand" href="#inicio"><img src="site/assets/simbolo.svg" width="43" height="35" alt="">IA Didática</a>
-<nav aria-label="Principal">
-<a href="#ferramentas">Ferramentas</a>
-<a href="/estudio/">Estúdio<span class="full-name">&nbsp;de Reels</span></a>
-<a href="#prompts">Prompts</a>
-<a href="/noticias/">Notícias</a>
-<a href="#aprender">Aprender</a>
-</nav>
+<a href="#conteudo" class="jump">Pular para o conteúdo</a>
+<header class="mast"><div class="line">
+<a class="logo" href="/"><img src="/site/assets/simbolo.svg" alt="" width="40" height="30">IA Didática</a>
+<nav class="desktop menu" aria-label="Principal"><a href="/#ferramentas">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav>
 <button id="saved">♡ Salvos</button>
+<details class="mobile"><summary>Menu</summary><nav class="menu" aria-label="Principal"><a href="/#ferramentas">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav></details>
 </div></header>
 <main id="conteudo">
 <div id="inicio"></div>
@@ -63,6 +61,7 @@
 </section>
 <section class="wrap" id="ferramentas" aria-labelledby="quick-title">
 <h2 id="quick-title">Ferramentas rápidas</h2>
+<div class="pathways"><a href="/professores/">Modo professor →</a><a href="/desafio/">Desafio de 7 dias →</a><a href="/conferir/">Confira esta resposta →</a></div>
 <h3>Criar e preparar materiais</h3>
 <div class="quick-tools">
   <a href="/estudio/">
@@ -81,7 +80,7 @@
     <span>Organize fotos e anotações em um arquivo.</span>
   </a>
 </div>
-<h3>Dia a dia</h3>
+<h3>Utilidades do dia a dia</h3>
 <div class="quick-tools">
   <a href="/ferramentas/quanto-rende/">
     <span class="tool-icon math" aria-hidden="true">÷</span>
@@ -103,6 +102,10 @@
 <section id="prompts" tabindex="-1"><div class="wrap">
 <span class="label">BIBLIOTECA DE PROMPTS</span>
 <h2>O que você quer fazer?</h2>
+<div class="daily"><strong>Prompt do dia</strong><a id="daily" href="/prompts/estudo/">Entender um assunto →</a></div>
+<details id="backup"><summary>Transferir favoritos e progresso</summary>
+<p>Baixe seus favoritos e missões concluídas. Ao importar, eles serão somados aos deste aparelho.</p>
+<button id="exportData">Baixar arquivo</button><label>Importar arquivo JSON<input type="file" id="importData" accept=".json,application/json"></label><p id="backupStatus" role="status"></p></details>
 <label class="sr" for="search">Buscar atividades</label>
 <input id="search" type="search" placeholder="Buscar por tema ou tarefa" maxlength="120">
 <div id="filters" role="group" aria-label="Categorias"></div>
@@ -132,7 +135,64 @@
 <h3><a href="/prompts/entrevista/">Simular uma entrevista</a></h3><p>O cargo orienta as perguntas e a pausa permite ensaiar de verdade.</p></article>
 <article><span class="tag">Dia a dia</span>
 <h3><a href="/prompts/receita/">Planejar refeições</a></h3><p>Informar porções e tempo ajuda a ajustar o preparo à sua rotina.</p></article>
+<article><span class="tag">Professores</span>
+<h3><a href="/prompts/aula/">Planejar uma aula</a></h3><p>Uma divisão de tempo ajuda a reservar espaço para avaliação.</p></article>
+<article><span class="tag">Professores</span>
+<h3><a href="/prompts/rubrica/">Criar critérios de avaliação</a></h3><p>Critérios visíveis tornam a devolutiva mais clara.</p></article>
+<article><span class="tag">Professores</span>
+<h3><a href="/prompts/adaptar/">Adaptar uma atividade</a></h3><p>A turma pode chegar ao mesmo objetivo por caminhos diferentes.</p></article>
+<article><span class="tag">Professores</span>
+<h3><a href="/prompts/debate/">Mediar um debate</a></h3><p>Papéis claros favorecem a participação.</p></article>
+<article><span class="tag">Professores</span>
+<h3><a href="/prompts/experimento/">Investigar em sala</a></h3><p>Uma tabela ajuda a separar previsão de observação.</p></article>
+<article><span class="tag">Professores</span>
+<h3><a href="/prompts/saida/">Preparar um bilhete de saída</a></h3><p>Uma tarefa curta revela onde retomar a explicação.</p></article>
+<article><span class="tag">Pequenos negócios</span>
+<h3><a href="/prompts/orcamento/">Montar um orçamento</a></h3><p>Definir o escopo ajuda a alinhar expectativas.</p></article>
+<article><span class="tag">Pequenos negócios</span>
+<h3><a href="/prompts/atendimento/">Responder a uma reclamação</a></h3><p>Uma resposta concreta mostra como continuar o atendimento.</p></article>
+<article><span class="tag">Pequenos negócios</span>
+<h3><a href="/prompts/catalogo/">Descrever um produto</a></h3><p>Uma ficha objetiva ajuda quem compara produtos.</p></article>
+<article><span class="tag">Pequenos negócios</span>
+<h3><a href="/prompts/estoque/">Organizar o estoque</a></h3><p>Um registro simples permite conferir o saldo.</p></article>
+<article><span class="tag">Pequenos negócios</span>
+<h3><a href="/prompts/campanha/">Planejar uma campanha local</a></h3><p>Um objetivo comum liga as publicações.</p></article>
+<article><span class="tag">Serviço público</span>
+<h3><a href="/prompts/aviso/">Escrever um aviso público</a></h3><p>Um aviso claro permite que a pessoa se programe.</p></article>
+<article><span class="tag">Serviço público</span>
+<h3><a href="/prompts/servico/">Explicar um serviço</a></h3><p>Separar pré-requisitos evita deslocamentos desnecessários.</p></article>
+<article><span class="tag">Serviço público</span>
+<h3><a href="/prompts/ata/">Revisar uma ata</a></h3><p>Decisões precisam de registro verificável.</p></article>
+<article><span class="tag">Serviço público</span>
+<h3><a href="/prompts/acessibilidade/">Descrever uma imagem pública</a></h3><p>A descrição leva informação visual a quem usa leitor de tela.</p></article>
+<article><span class="tag">Serviço público</span>
+<h3><a href="/prompts/consulta/">Organizar uma consulta pública</a></h3><p>Perguntas neutras permitem ouvir opiniões diferentes.</p></article>
+<article><span class="tag">Estudantes</span>
+<h3><a href="/prompts/revisao/">Organizar revisões</a></h3><p>Relembrar sem consultar mostra o que precisa de prática.</p></article>
+<article><span class="tag">Estudantes</span>
+<h3><a href="/prompts/cartoes/">Criar cartões de estudo</a></h3><p>Perguntas curtas facilitam a revisão.</p></article>
+<article><span class="tag">Estudantes</span>
+<h3><a href="/prompts/redacao/">Revisar um parágrafo</a></h3><p>Perguntas de revisão ajudam a perceber argumentos vagos.</p></article>
+<article><span class="tag">Estudantes</span>
+<h3><a href="/prompts/matematica/">Aprender com um erro</a></h3><p>Localizar o primeiro erro permite praticar a etapa certa.</p></article>
+<article><span class="tag">Estudantes</span>
+<h3><a href="/prompts/ingles/">Praticar inglês em diálogo</a></h3><p>Turnos curtos deixam espaço para você responder.</p></article>
+<article><span class="tag">Estudantes</span>
+<h3><a href="/prompts/fontes/">Comparar duas fontes</a></h3><p>Duas fontes podem usar definições diferentes.</p></article>
+<article><span class="tag">Criadores</span>
+<h3><a href="/prompts/planos/">Fazer uma lista de planos</a></h3><p>Agrupar planos reduz deslocamentos na produção.</p></article>
+<article><span class="tag">Criadores</span>
+<h3><a href="/prompts/legendas/">Editar legendas para celular</a></h3><p>Quebras naturais ajudam a acompanhar a fala.</p></article>
+<article><span class="tag">Criadores</span>
+<h3><a href="/prompts/gancho/">Criar uma abertura de vídeo</a></h3><p>A primeira cena pode mostrar a utilidade da dica.</p></article>
+<article><span class="tag">Criadores</span>
+<h3><a href="/prompts/entrevistar/">Preparar perguntas de entrevista</a></h3><p>Uma sequência de perguntas ajuda a construir a narrativa.</p></article>
+<article><span class="tag">Criadores</span>
+<h3><a href="/prompts/narracao/">Ajustar uma narração</a></h3><p>Uma primeira estimativa ajuda a planejar a montagem.</p></article>
+<article><span class="tag">Criadores</span>
+<h3><a href="/prompts/publicacao/">Reaproveitar um conteúdo</a></h3><p>Cada canal pede um ritmo de leitura diferente.</p></article>
 <!-- fim biblioteca --></div>
+<button id="more" hidden>Mostrar mais atividades</button>
 <noscript>Ative o JavaScript para personalizar os prompts. Você pode abrir os modelos abaixo e copiar o texto manualmente.</noscript>
 </div>
 </section>
@@ -152,7 +212,7 @@
 </div>
 <div class="quiz"><b>Agora é com você</b><p>A IA resumiu uma reunião e incluiu uma entrega para sexta. Como confirmar o prazo?</p>
 <button id="wrong">Pedir que a IA confirme</button> <button id="right">Conferir a ata original</button><p role="status" id="feedback"></p></div>
-<div class="next-step"><h3>Próximo passo</h3><a href="#prompts">Praticar com um prompt →</a> <a href="/estudio/">Planejar um Reel →</a></div>
+<div class="next-step"><h3>Próximo passo</h3><a href="/desafio/">Iniciar desafio de 7 dias →</a><a href="/conferir/">Conferir uma resposta →</a><a href="#prompts">Praticar com um prompt →</a> <a href="/estudio/">Planejar um Reel →</a></div>
 </section>
 <section class="wrap" id="noticias" aria-labelledby="news-title">
 <div class="row"><h2 id="news-title">Radar de IA</h2><a href="/noticias/">Ver todas →</a></div>
@@ -163,11 +223,15 @@
 </div>
 </section>
 </main>
-<footer id="sobre"><div class="wrap"><h2>IA Didática</h2>
-<p>Educação em inteligência artificial em português, aberta a todos. Monte os pedidos aqui e use no ChatGPT, Gemini, Claude ou outro assistente.</p>
-<p>Os campos são processados no navegador. A biblioteca salva apenas seus favoritos neste dispositivo. Usamos Simple Analytics para contar visitas. Evite inserir informações confidenciais.</p>
-<a href="https://github.com/olians/ia-didatica">Projeto no GitHub ↗</a> · <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir uma melhoria ↗</a> · <a href="#inicio">Voltar ao topo ↑</a>
-<p>Materiais de IA Didática sob <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a>. Marca e logotipo reservados.</p></div></footer>
+<footer class="foot" id="sobre"><div class="line">
+<a href="/">IA Didática</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade e termos</a>
+<a href="/#prompts">Biblioteca</a><a href="/conferir/">Conferir resposta</a>
+<a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
+<a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
+<button hidden id="install">Instalar aplicativo</button>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Usamos Simple Analytics para contar visitas em parte do site.</p>
+<p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
+</div></footer>
 <dialog id="panel" aria-labelledby="title">
 <div class="row"><span id="category" class="label"></span><button id="close">Fechar ×</button></div>
 <h2 id="title"></h2><p id="why"></p>

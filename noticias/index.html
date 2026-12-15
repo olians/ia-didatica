@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#173cc6">
 <link rel="icon" href="../site/assets/simbolo.svg">
 <link rel="stylesheet" href="../site/style.css">
-<link rel="stylesheet" href="noticias.css">
+<link rel="stylesheet" href="noticias.css?v=2">
 <link rel="alternate" type="application/rss+xml" title="Notícias de IA — IA Didática" href="../feed.xml">
 <script defer src="carrossel.js"></script>
 <script type="application/ld+json">
@@ -29,23 +29,22 @@
 <meta name="twitter:title" content="Radar de IA — Notícias em português | IA Didática">
 <meta name="twitter:description" content="Acompanhe as principais notícias de inteligência artificial: lançamentos do ChatGPT, Gemini e Claude, ferramentas novas e IA no Brasil, explicados em linguagem simples e com fontes confiáveis.">
 <meta name="twitter:image" content="https://iadidatica.app/site/assets/compartilhar.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/site/base.css">
+<script defer src="/site/base.js"></script>
 </head>
 <body>
-<a href="#conteudo" class="skip">Pular para o conteúdo</a>
-<header><div class="wrap bar">
-<a class="brand" href="../"><img src="../site/assets/simbolo.svg" width="43" height="35" alt="">IA Didática</a>
-<nav aria-label="Principal">
-<a href="../#ferramentas">Ferramentas</a>
-<a href="/estudio/">Estúdio<span class="full-name">&nbsp;de Reels</span></a>
-<a href="../#prompts">Prompts</a>
-<a href="./" aria-current="page">Notícias</a>
-<a href="../#aprender">Aprender</a>
-</nav>
+<a href="#conteudo" class="jump">Pular para o conteúdo</a>
+<header class="mast"><div class="line">
+<a class="logo" href="/"><img src="/site/assets/simbolo.svg" alt="" width="40" height="30">IA Didática</a>
+<nav class="desktop menu" aria-label="Principal"><a href="/#ferramentas">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav>
+
+<details class="mobile"><summary>Menu</summary><nav class="menu" aria-label="Principal"><a href="/#ferramentas">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav></details>
 </div></header>
 <main id="conteudo">
 <section class="wrap news-hero">
 <span class="label"><i></i>NOTÍCIAS DE INTELIGÊNCIA ARTIFICIAL</span>
-<h1>Radar de <em>IA</em></h1>
+<h1>Radar de <em>IA</em></h1><a href="/feed.xml">Acompanhar por RSS ↗</a>
 <p class="lead">As principais novidades de inteligência artificial — ChatGPT, Gemini, Claude, ferramentas novas e IA no Brasil — resumidas em linguagem simples, sempre com a fonte para você conferir.</p>
 
 <div class="carousel" aria-roledescription="carrossel" aria-label="Destaques de notícias de IA de 14 de dezembro de 2026">
@@ -100,9 +99,14 @@
 <p style="margin-top:18px">Quer receber as novidades no seu leitor de feeds? Assine o <a href="../feed.xml">RSS de notícias da IA Didática</a>. E para aprender a usar essas ferramentas, explore a <a href="../#prompts">biblioteca de prompts</a> e a <a href="../#aprender">trilha para iniciantes</a>.</p>
 </section>
 </main>
-<footer><div class="wrap"><h2>IA Didática</h2>
-<p>Educação em inteligência artificial em português, aberta a todos. As notícias são resumidas em linguagem simples a partir das fontes citadas em cada texto.</p>
-<p><a href="../">Página inicial</a> · <a href="./">Notícias de IA</a> · <a href="https://github.com/olians/ia-didatica">Projeto no GitHub ↗</a></p>
+<footer class="foot" id="sobre"><div class="line">
+<a href="/">IA Didática</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade e termos</a>
+<a href="/#prompts">Biblioteca</a><a href="/conferir/">Conferir resposta</a>
+<a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
+<a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
+<button hidden id="install">Instalar aplicativo</button>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Usamos Simple Analytics para contar visitas em parte do site.</p>
+<p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 
 <!-- 100% privacy-first analytics -->

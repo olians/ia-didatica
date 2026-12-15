@@ -47,6 +47,48 @@ def metadata(page, path, kind):
     return page.replace('</head>', '\n'.join(tags)+'\n</head>')
 
 
+def layout(path):
+    home = path == Path('index.html')
+    text = path.read_text()
+    target = re.search(r'<main id="([^"]+)"',text)
+    anchor = target.group(1) if target else 'conteudo'
+    text = text.replace('<main>', '<main id="conteudo">')
+    links = [('Ferramentas','/#ferramentas'),('Estúdio','/estudio/'),('Prompts','/#prompts'),
+             ('Professores','/professores/'),('Aprender','/#aprender'),('Desafio','/desafio/'),('Radar','/noticias/')]
+    menu = ''.join(f'<a href="{url}">{label}</a>' for label,url in links)
+    actions = '<button id="saved">♡ Salvos</button>' if home else ''
+    if path == Path('estudio/index.html'):
+        actions = '<small id="saved" role="status"></small>'
+    header = f"""<a href="#{anchor}" class="jump">Pular para o conteúdo</a>
+<header class="mast"><div class="line">
+<a class="logo" href="/"><img src="/site/assets/simbolo.svg" alt="" width="40" height="30">IA Didática</a>
+<nav class="desktop menu" aria-label="Principal">{menu}</nav>
+{actions}
+<details class="mobile"><summary>Menu</summary><nav class="menu" aria-label="Principal">{menu}</nav></details>
+</div></header>"""
+    footer = """<footer class="foot" id="sobre"><div class="line">
+<a href="/">IA Didática</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade e termos</a>
+<a href="/#prompts">Biblioteca</a><a href="/conferir/">Conferir resposta</a>
+<a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
+<a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
+<button hidden id="install">Instalar aplicativo</button>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Usamos Simple Analytics para contar visitas em parte do site.</p>
+<p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
+</div></footer>"""
+    text = re.sub(r'<body>.*?</header>', '<body>\n'+header,text,count=1,flags=re.S)
+    if '<footer' in text:
+        text = re.sub(r'<footer.*?</footer>',footer,text,count=1,flags=re.S)
+    else:
+        text = text.replace('</main>','</main>\n'+footer)
+    if '/site/base.css' not in text:
+        text = text.replace('</head>',"""<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/site/base.css">
+<script defer src="/site/base.js"></script>
+</head>""")
+    path.write_text(text.replace('radar3','radar4'))
+
+
+
 def generate():
     source = Path('site/atividades.js').read_text()
     activities = json.loads(source.partition('=')[2].strip().removesuffix(';'))
@@ -99,12 +141,19 @@ def generate():
 </body></html>
 '''
         path.write_text(metadata(page,path,'LearningResource'))
+    for file in Path('.').rglob('*.html'):
+        if file != Path('site/index.html') and '<header' in file.read_text():
+            layout(file)
     home = Path('index.html')
     block = '<!-- biblioteca -->\n'+'\n'.join(cards)+'\n<!-- fim biblioteca -->'
     home.write_text(re.sub('<!-- biblioteca -->.*?<!-- fim biblioteca -->',lambda _:block,home.read_text(),flags=re.S))
     sitemap = Path('sitemap.xml')
     xml = re.sub(r'  <url><loc>https://iadidatica.app/prompts/[^\n]+\n','',sitemap.read_text())
     entries = ''.join(f'  <url><loc>{SITE}/prompts/{key}/</loc></url>\n' for key in urls)
+    for folder in ('professores','sobre','privacidade','conferir','desafio'):
+        url = f'{SITE}/{folder}/'
+        if url not in xml:
+            xml = xml.replace('</urlset>', f'  <url><loc>{url}</loc></url>\n</urlset>')
     sitemap.write_text(xml.replace('</urlset>', entries+'</urlset>'))
 
 

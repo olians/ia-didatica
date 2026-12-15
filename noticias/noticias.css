@@ -36,3 +36,11 @@
 .slide img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
 .news-img{margin:0 0 18px}
 .news-img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+
+main.wrap .article {
+  width:100%; min-width:0; display:block; overflow-wrap:anywhere;
+  padding:clamp(16px,4vw,40px); margin:28px auto;
+}
+.article section,.article figure,.article img,.slide,.archive li {min-width:0;max-width:100%;overflow-wrap:anywhere}
+.article figure img {display:block}
+.article figcaption {font-size:14px;color:#465577;margin-top:8px}

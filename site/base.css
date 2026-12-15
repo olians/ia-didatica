@@ -1,0 +1,79 @@
+body header.mast, .foot {
+  width:100%; max-width:none; margin:0; padding:0; display:block;
+  color:#122145; background:white; font:16px/1.45 system-ui,sans-serif;
+}
+body header.mast {position:relative;z-index:2;border-bottom:1px solid #dde3f4}
+.mast .line,.foot .line {width:min(1140px,92%);margin:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 0}
+.mast .line a,.foot .line a {display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:650;letter-spacing:normal;text-decoration:none;color:inherit}
+.mast .line a:hover,.foot .line a:hover {text-decoration:underline}
+.mast .line .logo {margin-right:auto;font-size:21px;gap:6px;letter-spacing:-1px;font-weight:850}
+.mast .menu {display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mast .menu a {color:#213e9c}
+.mast details {border:0;padding:0}
+.mast summary {font-size:16px;cursor:pointer;font-weight:700;padding:10px}
+.mast summary::after {content:' ▾'}
+.mast summary::marker {content:''}
+.mast .mobile {display:none}
+.foot {background:#122145;color:white;margin-top:36px;padding:20px 0}
+.foot .line {gap:0 22px}
+.foot .line a {color:#99f2ce}
+.foot p {width:100%;font-size:14px;color:#ecf1ff;margin:6px 0}
+.jump:not(:focus) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.jump:focus {position:absolute;top:0;left:0;background:white;color:#122145;padding:12px;z-index:9}
+html {scroll-padding-top:12px}
+.pathways,.daily {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.pathways a,.daily a {padding:11px 14px;border-radius:12px;background:#e9efff;color:#193da9}
+.daily {padding:14px 18px;background:#dcfaee;border-radius:16px}
+.daily a {background:transparent;padding:6px 0}
+#backup {font-size:15px;padding:10px 0;border:0}
+#backup summary {font-size:15px;color:#2449d2}
+#backup input {max-width:420px}
+#more {margin:20px auto;display:flex}
+#cards article {min-width:0}
+#cards h3 {overflow-wrap:anywhere}
+.mission,.worksheet,#verify,#diploma {margin:18px 0;border:1px solid #cad6ed;border-radius:18px;padding:clamp(14px,4vw,26px);background:white}
+.mission h2,.worksheet h2 {margin-top:0}
+.mission fieldset {border:0;min-width:0;margin:12px 0;padding:0}
+.mission legend {font-weight:700}
+.mission label,#verify label {display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0;font-size:16px;font-weight:500;cursor:pointer}
+.mission input,#verify input {width:20px;height:20px;flex:none;margin:0}
+.mission .result {font-weight:700;color:#184f57}
+progress {width:100%;accent-color:#2449d2}
+#certificate {text-align:center;border:4px double #2449d2;padding:32px;margin:20px 0}
+#certificate strong {display:block;font-size:30px}
+@media(max-width:960px){
+  .mast .line {gap:4px;padding:6px 0}
+  .mast .desktop {display:none}
+  .mast .mobile {display:block}
+  .mast .mobile .menu {position:absolute;left:0;right:0;top:100%;background:white;border-bottom:1px solid #cad6ed;padding:12px 5%;box-shadow:0 18px 24px #12214515;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .mast .line .logo {font-size:18px}
+  .mast .logo img {width:30px;height:auto}
+  .mast .line #saved {font-size:13px;padding:5px}
+}
+@media print {
+  .mast,.foot,.jump,.no-print {display:none!important}
+  body:has(#certificate) main > *:not(#diploma),#diploma > *:not(#certificate) {display:none}
+  #diploma {border:none}
+  .worksheet {break-inside:avoid;page-break-after:always}
+  .worksheet:last-child {page-break-after:auto}
+  .lesson {padding:0;width:100%}
+}
+
+[hidden] {display:none!important}
+#sheetChoice {display:block;width:100%;font:inherit;padding:12px;border-radius:12px;color:inherit;background:white}
+.lines {height:160px;background:repeating-linear-gradient(transparent 0 30px,#ccd4e5 31px 32px)}
+@media print {
+  body:has(#sheetPrint) main > :not(.worksheet) {display:none}
+  .worksheet:not([hidden]):not(:has(~ .worksheet:not([hidden]))) {page-break-after:auto}
+  .lines {print-color-adjust:exact;height:280px}
+}
+
+body header.mast {z-index:3}
+.mast nav.menu {margin:0;padding:0;background:white;position:static}
+.mast .mobile nav.menu {position:absolute;padding:12px 5%}
+@media(max-width:960px) {
+  .mast .line .desktop {display:none}
+  .mast .line #saved:empty {display:none}
+  .mast .line small {order:4;width:100%}
+}
+@media print {body header.mast {display:none!important}}

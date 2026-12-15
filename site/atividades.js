@@ -166,5 +166,369 @@ const atividades = [
     "check": "Revise ingredientes, quantidades e rótulos antes de cozinhar.",
     "next": "Monte uma sequência de preparo para usar uma só panela.",
     "tags": "receita comida almoço cardápio Planeje refeições simples"
+  },
+  {
+    "id": "aula",
+    "title": "Planejar uma aula",
+    "category": "Professores",
+    "examples": [
+      "frações no 5º ano"
+    ],
+    "template": "Monte uma aula de 45 minutos sobre [tema e turma]. Divida o tempo entre uma pergunta inicial, demonstração com objetos da sala, prática em duplas e avaliação de saída.",
+    "why": "Uma divisão de tempo ajuda a reservar espaço para avaliação.",
+    "check": "Some os minutos e teste a atividade com os materiais disponíveis.",
+    "next": "Como reduzir a aula para 30 minutos?",
+    "tags": "Professores frações no 5º ano"
+  },
+  {
+    "id": "rubrica",
+    "title": "Criar critérios de avaliação",
+    "category": "Professores",
+    "examples": [
+      "apresentação sobre o ciclo da água"
+    ],
+    "template": "Para avaliar [trabalho], monte uma tabela com três critérios observáveis e três níveis de desempenho. Exemplifique cada nível sem rotular o estudante.",
+    "why": "Critérios visíveis tornam a devolutiva mais clara.",
+    "check": "Veja se dois avaliadores conseguiriam identificar a mesma evidência.",
+    "next": "Reescreva os critérios para a turma usar em autoavaliação.",
+    "tags": "Professores apresentação sobre o ciclo da água"
+  },
+  {
+    "id": "adaptar",
+    "title": "Adaptar uma atividade",
+    "category": "Professores",
+    "examples": [
+      "interpretar uma notícia no 7º ano"
+    ],
+    "template": "Proponha três maneiras de trabalhar [objetivo] com leitura guiada, apoio visual e produção independente. Preserve a habilidade avaliada e inclua uma instrução por etapa.",
+    "why": "A turma pode chegar ao mesmo objetivo por caminhos diferentes.",
+    "check": "Confira se a adaptação mantém o desafio central.",
+    "next": "Crie uma versão para trabalhar sem internet.",
+    "tags": "Professores interpretar uma notícia no 7º ano"
+  },
+  {
+    "id": "debate",
+    "title": "Mediar um debate",
+    "category": "Professores",
+    "examples": [
+      "uso do celular na escola"
+    ],
+    "template": "Organize um debate de 20 minutos sobre [tema]. Distribua papéis, proponha regras de escuta e perguntas que distingam opinião de evidência. Evite inventar estatísticas.",
+    "why": "Papéis claros favorecem a participação.",
+    "check": "Revise a neutralidade das perguntas e o tempo de fala.",
+    "next": "Sugira uma síntese individual em três linhas.",
+    "tags": "Professores uso do celular na escola"
+  },
+  {
+    "id": "experimento",
+    "title": "Investigar em sala",
+    "category": "Professores",
+    "examples": [
+      "sombras ao longo do dia"
+    ],
+    "template": "Planeje uma investigação escolar sobre [fenômeno] usando observação segura, hipótese e tabela de registros. Indique o que manter constante e como interpretar diferenças.",
+    "why": "Uma tabela ajuda a separar previsão de observação.",
+    "check": "Confira segurança, materiais e se a hipótese pode ser testada.",
+    "next": "O que poderia confundir os resultados?",
+    "tags": "Professores sombras ao longo do dia"
+  },
+  {
+    "id": "saida",
+    "title": "Preparar um bilhete de saída",
+    "category": "Professores",
+    "examples": [
+      "diferença entre fato e opinião"
+    ],
+    "template": "Crie três perguntas de saída sobre [conteúdo], uma de lembrança, uma de aplicação e uma de dúvida aberta. Separe o gabarito comentado para o professor.",
+    "why": "Uma tarefa curta revela onde retomar a explicação.",
+    "check": "Resolva cada item e procure respostas alternativas válidas.",
+    "next": "Como retomar a dificuldade mais comum em cinco minutos?",
+    "tags": "Professores diferença entre fato e opinião"
+  },
+  {
+    "id": "orcamento",
+    "title": "Montar um orçamento",
+    "category": "Pequenos negócios",
+    "examples": [
+      "edição de três vídeos curtos"
+    ],
+    "template": "Para [serviço], crie um orçamento com entregas, etapas, revisões, prazo e campos em branco para preço e validade. Pergunte pelos dados ausentes.",
+    "why": "Definir o escopo ajuda a alinhar expectativas.",
+    "check": "Verifique se os valores e prazos vieram de você.",
+    "next": "Destaque itens que exigem aprovação do cliente.",
+    "tags": "Pequenos negócios edição de três vídeos curtos"
+  },
+  {
+    "id": "atendimento",
+    "title": "Responder a uma reclamação",
+    "category": "Pequenos negócios",
+    "examples": [
+      "pedido entregue com atraso"
+    ],
+    "template": "Escreva duas respostas curtas para [situação]. Reconheça o problema, peça apenas o necessário em canal privado e indique o próximo passo sem prometer compensação.",
+    "why": "Uma resposta concreta mostra como continuar o atendimento.",
+    "check": "Confirme se a solução está ao seu alcance.",
+    "next": "Faça uma versão com até 300 caracteres.",
+    "tags": "Pequenos negócios pedido entregue com atraso"
+  },
+  {
+    "id": "catalogo",
+    "title": "Descrever um produto",
+    "category": "Pequenos negócios",
+    "examples": [
+      "caderno A5 de 80 folhas pautadas"
+    ],
+    "template": "Crie título, três benefícios e descrição de até 60 palavras para [produto e detalhes]. Use só características informadas e liste dúvidas para o vendedor.",
+    "why": "Uma ficha objetiva ajuda quem compara produtos.",
+    "check": "Compare cada afirmação com o produto real.",
+    "next": "Faça uma versão para catálogo no WhatsApp.",
+    "tags": "Pequenos negócios caderno A5 de 80 folhas pautadas"
+  },
+  {
+    "id": "estoque",
+    "title": "Organizar o estoque",
+    "category": "Pequenos negócios",
+    "examples": [
+      "papelaria de bairro"
+    ],
+    "template": "Desenhe uma planilha de estoque para [tipo de negócio]. Inclua entradas, saídas, saldo e um exemplo fictício de duas movimentações. Explique como detectar divergências.",
+    "why": "Um registro simples permite conferir o saldo.",
+    "check": "Refaça a conta do exemplo e compare com a contagem física.",
+    "next": "Inclua uma rotina de revisão semanal.",
+    "tags": "Pequenos negócios papelaria de bairro"
+  },
+  {
+    "id": "campanha",
+    "title": "Planejar uma campanha local",
+    "category": "Pequenos negócios",
+    "examples": [
+      "padaria lançando pão integral"
+    ],
+    "template": "Planeje três publicações de baixo custo para [negócio e objetivo]. Para cada uma, indique foto, texto curto, convite e forma de medir retorno. Não invente ofertas.",
+    "why": "Um objetivo comum liga as publicações.",
+    "check": "Verifique preços, disponibilidade e autorizações de imagem.",
+    "next": "Adapte a ideia para uma única tarde de gravação.",
+    "tags": "Pequenos negócios padaria lançando pão integral"
+  },
+  {
+    "id": "aviso",
+    "title": "Escrever um aviso público",
+    "category": "Serviço público",
+    "examples": [
+      "biblioteca fechada na sexta para manutenção"
+    ],
+    "template": "Transforme [informação pública] em um aviso acessível. Comece pelo impacto ao cidadão. Liste o que muda e o que falta confirmar. Não invente datas, endereços ou canais.",
+    "why": "Um aviso claro permite que a pessoa se programe.",
+    "check": "Compare data, local e serviço com o comunicado oficial.",
+    "next": "Prepare uma versão de rádio de 20 segundos.",
+    "tags": "Serviço público biblioteca fechada na sexta para manutenção"
+  },
+  {
+    "id": "servico",
+    "title": "Explicar um serviço",
+    "category": "Serviço público",
+    "examples": [
+      "empréstimo de livros com documento e cadastro presencial"
+    ],
+    "template": "Converta [regras publicadas] em um passo a passo para o cidadão. Separe documentos, etapas e dúvidas pendentes. Use somente o material fornecido.",
+    "why": "Separar pré-requisitos evita deslocamentos desnecessários.",
+    "check": "Confira os requisitos na página oficial atualizada.",
+    "next": "Quais perguntas ainda exigem resposta do órgão?",
+    "tags": "Serviço público empréstimo de livros com documento e cadastro presencial"
+  },
+  {
+    "id": "ata",
+    "title": "Revisar uma ata",
+    "category": "Serviço público",
+    "examples": [
+      "o grupo decidiu revisar o calendário e não definiu prazo"
+    ],
+    "template": "Extraia de [trecho anonimizado] decisões, propostas e pendências em colunas separadas. Cite o trecho que sustenta cada item. Marque responsáveis ausentes como indefinidos.",
+    "why": "Decisões precisam de registro verificável.",
+    "check": "Confronte cada linha com a ata aprovada.",
+    "next": "Quais itens podem ter sido confundidos com decisões?",
+    "tags": "Serviço público o grupo decidiu revisar o calendário e não definiu prazo"
+  },
+  {
+    "id": "acessibilidade",
+    "title": "Descrever uma imagem pública",
+    "category": "Serviço público",
+    "examples": [
+      "foto de uma rampa ao lado da entrada principal"
+    ],
+    "template": "Crie texto alternativo conciso para [descrição da imagem]. Priorize o que ajuda a compreender a publicação. Evite inferir identidades ou condições pessoais.",
+    "why": "A descrição leva informação visual a quem usa leitor de tela.",
+    "check": "Compare o texto com a imagem e o contexto da publicação.",
+    "next": "Reduza a descrição a uma frase.",
+    "tags": "Serviço público foto de uma rampa ao lado da entrada principal"
+  },
+  {
+    "id": "consulta",
+    "title": "Organizar uma consulta pública",
+    "category": "Serviço público",
+    "examples": [
+      "horários de funcionamento da biblioteca"
+    ],
+    "template": "Crie cinco perguntas neutras para ouvir moradores sobre [tema]. Inclua uma questão aberta e opções que contemplem quem ainda não usa o serviço. Evite dados pessoais.",
+    "why": "Perguntas neutras permitem ouvir opiniões diferentes.",
+    "check": "Procure perguntas que induzam respostas ou juntem dois temas.",
+    "next": "Sugira como resumir as respostas sem identificar participantes.",
+    "tags": "Serviço público horários de funcionamento da biblioteca"
+  },
+  {
+    "id": "revisao",
+    "title": "Organizar revisões",
+    "category": "Estudantes",
+    "examples": [
+      "geografia, dez dias até a prova"
+    ],
+    "template": "Faça um calendário de revisão para [matéria e prazo], com blocos de 20 minutos, recordação sem consulta e retomada dos erros. Reserve um dia de folga.",
+    "why": "Relembrar sem consultar mostra o que precisa de prática.",
+    "check": "Verifique se todos os temas da prova aparecem.",
+    "next": "Redistribua o plano caso eu perca um dia.",
+    "tags": "Estudantes geografia, dez dias até a prova"
+  },
+  {
+    "id": "cartoes",
+    "title": "Criar cartões de estudo",
+    "category": "Estudantes",
+    "examples": [
+      "a fotossíntese utiliza luz, água e gás carbônico"
+    ],
+    "template": "Transforme [anotações] em cartões com uma ideia por pergunta e respostas no verso. Marque lacunas sem completar com informações externas.",
+    "why": "Perguntas curtas facilitam a revisão.",
+    "check": "Confira os versos nas anotações e no livro.",
+    "next": "Misture os cartões e pergunte um de cada vez.",
+    "tags": "Estudantes a fotossíntese utiliza luz, água e gás carbônico"
+  },
+  {
+    "id": "redacao",
+    "title": "Revisar um parágrafo",
+    "category": "Estudantes",
+    "examples": [
+      "A leitura ajuda a aprender porque ensina muitas coisas."
+    ],
+    "template": "Analise [parágrafo] quanto a clareza, argumento e exemplo. Faça três perguntas para eu mesmo revisar. Preserve minha autoria e aguarde minha versão.",
+    "why": "Perguntas de revisão ajudam a perceber argumentos vagos.",
+    "check": "Veja se o texto final mantém sua intenção e voz.",
+    "next": "Compare minhas versões e identifique a melhoria mais concreta.",
+    "tags": "Estudantes A leitura ajuda a aprender porque ensina muitas coisas."
+  },
+  {
+    "id": "matematica",
+    "title": "Aprender com um erro",
+    "category": "Estudantes",
+    "examples": [
+      "20% de 80, respondi 20"
+    ],
+    "template": "Examine [problema e tentativa]. Mostre a primeira etapa que preciso rever, dê uma pista e aguarde minha tentativa antes de resolver.",
+    "why": "Localizar o primeiro erro permite praticar a etapa certa.",
+    "check": "Teste a solução por outro método e confira a unidade.",
+    "next": "Crie outro problema com a mesma dificuldade.",
+    "tags": "Estudantes 20% de 80, respondi 20"
+  },
+  {
+    "id": "ingles",
+    "title": "Praticar inglês em diálogo",
+    "category": "Estudantes",
+    "examples": [
+      "pedir informações na rodoviária"
+    ],
+    "template": "Simule em inglês iniciante a situação [contexto]. Escreva uma fala por vez, aguarde minha resposta e corrija um erro com explicação em português.",
+    "why": "Turnos curtos deixam espaço para você responder.",
+    "check": "Confira o significado das expressões em um dicionário.",
+    "next": "Repita a situação com uma pequena mudança.",
+    "tags": "Estudantes pedir informações na rodoviária"
+  },
+  {
+    "id": "fontes",
+    "title": "Comparar duas fontes",
+    "category": "Estudantes",
+    "examples": [
+      "A diz que o evento começa às 9h e B anuncia abertura às 8h"
+    ],
+    "template": "Compare [dois trechos identificados]. Liste convergências, diferenças e o que verificar no original. Cite palavras exatas e não escolha uma versão sem evidência.",
+    "why": "Duas fontes podem usar definições diferentes.",
+    "check": "Verifique datas, contexto e se as fontes são independentes.",
+    "next": "Formule uma pergunta que resolva a divergência.",
+    "tags": "Estudantes A diz que o evento começa às 9h e B anuncia abertura às 8h"
+  },
+  {
+    "id": "planos",
+    "title": "Fazer uma lista de planos",
+    "category": "Criadores",
+    "examples": [
+      "bastidores de uma feira de artesanato"
+    ],
+    "template": "Para [vídeo], crie uma lista de seis planos com enquadramento, ação, áudio ambiente e duração. Agrupe por local de gravação.",
+    "why": "Agrupar planos reduz deslocamentos na produção.",
+    "check": "Confira se as cenas cobrem a história e se há autorizações.",
+    "next": "Quais três planos são indispensáveis?",
+    "tags": "Criadores bastidores de uma feira de artesanato"
+  },
+  {
+    "id": "legendas",
+    "title": "Editar legendas para celular",
+    "category": "Criadores",
+    "examples": [
+      "Hoje vamos aprender a criar uma horta em uma varanda pequena."
+    ],
+    "template": "Quebre [transcrição] em legendas de até duas linhas com no máximo 35 caracteres por linha. Preserve as palavras e sinalize trechos ambíguos.",
+    "why": "Quebras naturais ajudam a acompanhar a fala.",
+    "check": "Compare com o áudio e confira a leitura no celular.",
+    "next": "Marque onde uma pausa melhoraria a leitura.",
+    "tags": "Criadores Hoje vamos aprender a criar uma horta em uma varanda pequena."
+  },
+  {
+    "id": "gancho",
+    "title": "Criar uma abertura de vídeo",
+    "category": "Criadores",
+    "examples": [
+      "ensinar a cobrir dados em um print"
+    ],
+    "template": "Proponha três aberturas de até cinco segundos para [objetivo]. Combine fala e imagem, sem prometer resultados que o vídeo não entrega.",
+    "why": "A primeira cena pode mostrar a utilidade da dica.",
+    "check": "Leia em voz alta e cronometre cada opção.",
+    "next": "Adapte uma abertura para funcionar sem som.",
+    "tags": "Criadores ensinar a cobrir dados em um print"
+  },
+  {
+    "id": "entrevistar",
+    "title": "Preparar perguntas de entrevista",
+    "category": "Criadores",
+    "examples": [
+      "artesã que ensina cerâmica"
+    ],
+    "template": "Crie seis perguntas abertas para entrevistar [perfil e tema]. Comece com uma lembrança concreta, explore o processo e termine com uma dica prática.",
+    "why": "Uma sequência de perguntas ajuda a construir a narrativa.",
+    "check": "Retire pressupostos e confirme os fatos com a pessoa.",
+    "next": "Sugira duas perguntas de aprofundamento.",
+    "tags": "Criadores artesã que ensina cerâmica"
+  },
+  {
+    "id": "narracao",
+    "title": "Ajustar uma narração",
+    "category": "Criadores",
+    "examples": [
+      "apresentar o museu do bairro em 15 segundos"
+    ],
+    "template": "Escreva uma locução para [objetivo e tempo]. Estime a duração a 130 palavras por minuto, reserve pausas e destaque fatos a confirmar.",
+    "why": "Uma primeira estimativa ajuda a planejar a montagem.",
+    "check": "Grave uma leitura e compare a duração real.",
+    "next": "Corte 20% das palavras preservando a mensagem.",
+    "tags": "Criadores apresentar o museu do bairro em 15 segundos"
+  },
+  {
+    "id": "publicacao",
+    "title": "Reaproveitar um conteúdo",
+    "category": "Criadores",
+    "examples": [
+      "tutorial sobre iluminação com luz de janela"
+    ],
+    "template": "Transforme [conteúdo] em carrossel de quatro telas, roteiro vertical curto e legenda. Mantenha a mesma dica central, adaptando a linguagem a cada formato.",
+    "why": "Cada canal pede um ritmo de leitura diferente.",
+    "check": "Confira se as três versões mantêm os fatos originais.",
+    "next": "Monte uma lista de imagens que posso usar nos três formatos.",
+    "tags": "Criadores tutorial sobre iluminação com luz de janela"
   }
 ];

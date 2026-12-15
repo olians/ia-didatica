@@ -35,8 +35,8 @@ html {scroll-padding-top:12px}
 .mission h2,.worksheet h2 {margin-top:0}
 .mission fieldset {border:0;min-width:0;margin:12px 0;padding:0}
 .mission legend {font-weight:700}
-.mission label,#verify label {display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0;font-size:16px;font-weight:500;cursor:pointer}
-.mission input,#verify input {width:20px;height:20px;flex:none;margin:0}
+.mission label,#verify label:has(input[type=checkbox]) {display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0;font-size:16px;font-weight:500;cursor:pointer}
+.mission input,#verify input[type=checkbox] {width:20px;height:20px;flex:none;margin:0}
 .mission .result {font-weight:700;color:#184f57}
 progress {width:100%;accent-color:#2449d2}
 #certificate {text-align:center;border:4px double #2449d2;padding:32px;margin:20px 0}

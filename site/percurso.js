@@ -33,6 +33,16 @@
   }
   if (lessons.length) {
     draw();
+    byId('restart').onclick = () => {
+      if (!confirm('Reiniciar as sete missões neste navegador? Exporte seu progresso antes se quiser recuperá-lo.')) return;
+      try { localStorage.removeItem(key); } catch {}
+      done.clear();
+      document.querySelectorAll('[data-lesson] input').forEach(input => input.checked = false);
+      byId('student').value = '';
+      byId('recipient').textContent = 'Participante';
+      draw();
+      lessons[0].querySelector('input').focus();
+    };
     byId('student').oninput = event => {
       byId('recipient').textContent = event.target.value.trim() || 'Participante';
     };
@@ -47,7 +57,7 @@
   }
   if (byId('sheetPrint')) byId('sheetPrint').onclick = () => window.print();
   if (byId('verify')) {
-    const checks = [...document.querySelectorAll('#verify input')];
+    const checks = [...document.querySelectorAll('#verify input[type="checkbox"]')];
     const refresh = () => {
       const pending = checks.filter(c => !c.checked).map(c => c.parentElement.textContent.trim());
       byId('pending').textContent = pending.length ? 'Falta conferir: ' + pending.join(' • ') : 'Etapas revisadas. Registre as fontes e as dúvidas que restaram.';

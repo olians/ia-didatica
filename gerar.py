@@ -32,7 +32,7 @@ def metadata(page, path, kind):
     tags.append('<meta name="twitter:card" content="summary_large_image">')
     for key in ('title','description','image'):
         tags.append(f'<meta name="twitter:{key}" content="{properties[key]}">')
-    if kind in ('WebSite', 'LearningResource', 'WebApplication'):
+    if kind in ('WebSite', 'LearningResource', 'WebApplication', 'CollectionPage', 'AboutPage', 'WebPage'):
         item = {'@type': kind, 'name': BRAND if kind == 'WebSite' else unescape(title.split(' | ')[0].split(' — ')[0]),
                 'url': url, 'inLanguage': 'pt-BR', 'description': unescape(description)}
         graph = [item]
@@ -41,7 +41,7 @@ def metadata(page, path, kind):
         elif kind == 'WebApplication':
             item.update(applicationCategory='UtilitiesApplication', operatingSystem='All',
                         isAccessibleForFree=True, offers={'@type':'Offer','price':0,'priceCurrency':'BRL'})
-        else:
+        elif kind == 'LearningResource' and path.parts[0] == 'prompts':
             crumbs = [('Início',SITE+'/'), ('Prompts',SITE+'/prompts/'), (item['name'],url)]
             graph.append({'@type':'BreadcrumbList','itemListElement':[
                 {'@type':'ListItem','position':i,'name':name,'item':link}
@@ -204,6 +204,16 @@ def generate():
 '''
         save(path, metadata(page,path,'LearningResource'))
     directory(groups, len(activities))
+    sections = {
+        'conferir': 'WebApplication',
+        'professores': 'LearningResource',
+        'desafio': 'LearningResource',
+        'sobre': 'AboutPage',
+        'privacidade': 'WebPage',
+    }
+    for folder, kind in sections.items():
+        path = Path(folder) / 'index.html'
+        save(path, metadata(path.read_text(encoding='utf-8'), path, kind))
     for file in Path('.').rglob('*.html'):
         if file != Path('site/index.html') and '<header' in file.read_text(encoding='utf-8'):
             layout(file)

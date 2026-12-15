@@ -1,0 +1,19 @@
+# IA Didática
+
+> Projeto brasileiro de educação aberta para aprender a pedir, testar e conferir respostas de inteligência artificial em português, sem cadastro.
+
+## Aprender e praticar
+
+- [Biblioteca de prompts](https://iadidatica.app/prompts/): modelos de pedidos, exemplos e orientações de revisão.
+- [Materiais para professores](https://iadidatica.app/professores/): atividades para imprimir e usar em sala.
+- [Desafio de sete dias](https://iadidatica.app/desafio/): percurso prático para iniciantes.
+- [Conferir uma resposta](https://iadidatica.app/conferir/): roteiro de verificação guiada pelo leitor.
+- [Roteiro para Reels](https://iadidatica.app/prompts/reels/): atividade para planejar um vídeo curto.
+- [Estúdio de Reels](https://iadidatica.app/estudio/): organização de cenas e tempo de narração.
+
+## Projeto e atualizações
+
+- [Radar de IA](https://iadidatica.app/noticias/): notícias datadas com links para as fontes.
+- [Sobre a IA Didática](https://iadidatica.app/sobre/): autoria e proposta do projeto.
+- [Privacidade e termos](https://iadidatica.app/privacidade/): funcionamento das ferramentas e uso de dados.
+- [Repositório](https://github.com/olians/ia-didatica): código, contribuições e licenças.

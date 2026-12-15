@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Assistente de IA operando um computador por comandos de voz">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3ff"/><stop offset="1" stop-color="#d9f7ea"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd8c3"/><stop offset="1" stop-color="#2449d2"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<circle cx="120" cy="85" r="46" fill="#90f3cc" opacity=".55"/><circle cx="880" cy="70" r="30" fill="#2449d2" opacity=".18"/>
+<circle cx="855" cy="455" r="58" fill="#90f3cc" opacity=".4"/>
+
+<path d="M480 60c90 0 150 45 165 105-55-28-105-38-165-38s-110 10-165 38c15-60 75-105 165-105Z" fill="#2449d2"/>
+<path d="M330 155l95 105M630 155l-95 105M480 128v132" stroke="#122145" stroke-width="7" stroke-linecap="round"/>
+<rect x="255" y="255" width="450" height="200" rx="24" fill="#122145"/>
+<rect x="278" y="278" width="404" height="154" rx="14" fill="url(#scr)"/>
+<rect x="310" y="305" width="150" height="22" rx="11" fill="#fff" opacity=".9"/>
+<rect x="310" y="342" width="230" height="18" rx="9" fill="#90f3cc"/>
+<rect x="310" y="375" width="180" height="18" rx="9" fill="#fff" opacity=".75"/>
+<path d="M585 330l70 95-42-8-24 42-22-10 24-42-38 14Z" fill="#fff" stroke="#122145" stroke-width="7" stroke-linejoin="round"/>
+<path d="M215 455h530l28 38H187Z" fill="#2449d2"/>
+<g fill="none" stroke="#12b886" stroke-width="10" stroke-linecap="round"><path d="M120 260q30 55 0 110"/><path d="M160 235q45 80 0 160"/></g>
+<g fill="none" stroke="#2449d2" stroke-width="10" stroke-linecap="round"><path d="M840 260q-30 55 0 110"/><path d="M800 235q-45 80 0 160"/></g>
+
+</svg>

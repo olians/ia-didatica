@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Celular com widgets personalizados criados por inteligência artificial">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3ff"/><stop offset="1" stop-color="#d9f7ea"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd8c3"/><stop offset="1" stop-color="#2449d2"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<circle cx="120" cy="85" r="46" fill="#90f3cc" opacity=".55"/><circle cx="880" cy="70" r="30" fill="#2449d2" opacity=".18"/>
+<circle cx="855" cy="455" r="58" fill="#90f3cc" opacity=".4"/>
+
+<rect x="330" y="45" width="300" height="455" rx="42" fill="#122145"/>
+<rect x="353" y="82" width="254" height="395" rx="24" fill="#eef3ff"/>
+<circle cx="480" cy="65" r="7" fill="#90f3cc"/>
+<rect x="375" y="105" width="210" height="105" rx="22" fill="#2449d2"/>
+<circle cx="425" cy="145" r="24" fill="#90f3cc"/><path d="M425 130v16l12 8" stroke="#122145" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="465" y="128" width="92" height="18" rx="9" fill="#fff"/><rect x="465" y="158" width="64" height="15" rx="7" fill="#90f3cc"/>
+<rect x="375" y="228" width="98" height="98" rx="22" fill="#fff"/>
+<path d="M424 250l9 24 24 9-24 9-9 24-9-24-24-9 24-9Z" fill="#12b886"/>
+<rect x="487" y="228" width="98" height="98" rx="22" fill="#90f3cc"/>
+<rect x="507" y="252" width="58" height="14" rx="7" fill="#122145"/><rect x="507" y="278" width="42" height="14" rx="7" fill="#2449d2"/><rect x="507" y="304" width="50" height="14" rx="7" fill="#fff"/>
+<rect x="375" y="344" width="210" height="105" rx="22" fill="#fff"/>
+<path d="M400 420l38-42 32 24 48-55" fill="none" stroke="#2449d2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="518" cy="347" r="11" fill="#12b886"/>
+<g fill="#2449d2"><circle cx="190" cy="170" r="34"/><circle cx="770" cy="150" r="26"/></g>
+<g fill="#12b886"><circle cx="210" cy="390" r="24"/><circle cx="760" cy="400" r="38"/></g>
+<path d="M190 150l7 14 14 7-14 7-7 14-7-14-14-7 14-7Z" fill="#fff"/>
+<path d="M760 378l8 15 15 8-15 8-8 15-8-15-15-8 15-8Z" fill="#fff"/>
+
+</svg>

@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://iadidatica.app/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://iadidatica.app/noticias/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://iadidatica.app/noticias/2026-12-15.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://iadidatica.app/noticias/2026-12-14.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://iadidatica.app/estudio/</loc><priority>0.7</priority></url>
   <url><loc>https://iadidatica.app/ferramentas/cobrir-dados/</loc><priority>0.6</priority></url>
@@ -14,7 +15,6 @@
   <url><loc>https://iadidatica.app/privacidade/</loc></url>
   <url><loc>https://iadidatica.app/conferir/</loc></url>
   <url><loc>https://iadidatica.app/desafio/</loc></url>
-  <url><loc>https://iadidatica.app/ferramentas/</loc></url>
   <url><loc>https://iadidatica.app/prompts/</loc></url>
   <url><loc>https://iadidatica.app/prompts/estudo/</loc></url>
   <url><loc>https://iadidatica.app/prompts/email/</loc></url>

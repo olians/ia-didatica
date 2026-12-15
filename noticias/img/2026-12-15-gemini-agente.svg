@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Assistente do Gemini organizando tarefas em uma conversa contínua no celular">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3ff"/><stop offset="1" stop-color="#d9f7ea"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd8c3"/><stop offset="1" stop-color="#2449d2"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<circle cx="120" cy="85" r="46" fill="#90f3cc" opacity=".55"/><circle cx="880" cy="70" r="30" fill="#2449d2" opacity=".18"/>
+<circle cx="855" cy="455" r="58" fill="#90f3cc" opacity=".4"/>
+
+<rect x="360" y="55" width="240" height="440" rx="38" fill="#122145"/>
+<rect x="382" y="92" width="196" height="370" rx="22" fill="#fff"/>
+<circle cx="480" cy="75" r="7" fill="#90f3cc"/>
+<path d="M480 125l14 38 38 14-38 14-14 38-14-38-38-14 38-14Z" fill="#2449d2"/>
+<rect x="408" y="250" width="144" height="42" rx="21" fill="#eef3ff"/>
+<circle cx="435" cy="271" r="13" fill="#12b886"/><path d="M428 271l6 6 11-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="458" y="262" width="72" height="16" rx="8" fill="#2449d2"/>
+<rect x="408" y="310" width="144" height="42" rx="21" fill="#d9f7ea"/>
+<circle cx="435" cy="331" r="13" fill="#2449d2"/><path d="M428 331l6 6 11-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="458" y="322" width="58" height="16" rx="8" fill="#122145"/>
+<rect x="408" y="370" width="100" height="42" rx="21" fill="#2449d2"/>
+<circle cx="525" cy="391" r="17" fill="#90f3cc"/><path d="M518 391h14M526 384l8 7-8 7" stroke="#122145" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g><rect x="150" y="150" width="150" height="110" rx="20" fill="#fff" stroke="#2449d2" stroke-width="7"/><rect x="150" y="150" width="150" height="34" rx="17" fill="#2449d2"/><circle cx="190" cy="225" r="10" fill="#12b886"/><circle cx="225" cy="225" r="10" fill="#90f3cc"/><circle cx="260" cy="225" r="10" fill="#2449d2"/></g>
+<g><rect x="660" y="170" width="160" height="105" rx="20" fill="#fff" stroke="#12b886" stroke-width="7"/><path d="M672 190l68 52 68-52" fill="none" stroke="#2449d2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M300 205h55M605 220h55" stroke="#122145" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+<circle cx="215" cy="385" r="52" fill="#90f3cc"/><path d="M215 355v32l24 16" stroke="#122145" stroke-width="9" fill="none" stroke-linecap="round"/>
+<circle cx="745" cy="390" r="52" fill="#2449d2"/><path d="M720 390l18 18 36-38" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

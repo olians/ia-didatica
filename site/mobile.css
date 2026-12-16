@@ -11,3 +11,14 @@
  #ia-dock [aria-current=location]{background:#eef2ff;color:#294aca;box-shadow:inset 0 3px #65e6bd}
  body:has(input:focus,textarea:focus,[contenteditable]:focus,dialog[open],#work:not([hidden]) #review) #ia-dock{display:none}
 }
+
+footer .ia-social{display:flex;flex-wrap:wrap;gap:10px;width:100%;margin-top:14px}
+body footer .ia-social a,body footer.foot .line .ia-social a{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ box-sizing:border-box;min-height:44px;padding:8px 12px;border-radius:12px;
+ background:#fff;color:#18243d;border:1px solid #dce3f2;
+ font:650 14px/1.25 system-ui,sans-serif;text-decoration:none
+}
+body footer .ia-social a:is(:hover,:focus-visible),body footer.foot .line .ia-social a:is(:hover,:focus-visible){background:#e7fff7;border-color:#65e6bd;text-decoration:underline}
+footer .ia-social a:focus-visible{outline:3px solid #65e6bd;outline-offset:3px}
+@media print{footer .ia-social{display:none}}

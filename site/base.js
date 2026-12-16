@@ -90,3 +90,21 @@
   active();window.addEventListener('hashchange',active);
   document.body.append(bar,more);
 })();
+
+// Local icons keep social networks off the page until the visitor follows a link.
+(() => {
+  const footer = document.querySelector('footer');
+  if (!footer) return;
+  const links = document.createElement('div');
+  links.className = 'ia-social';
+  links.setAttribute('role','group');
+  links.setAttribute('aria-label','IA Didática nas redes sociais');
+  links.innerHTML = `
+    <a href="https://www.youtube.com/@iadidatica_canal" target="_blank" rel="noopener noreferrer" aria-label="YouTube da IA Didática (abre em nova aba)">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="#e60000" d="M23.5 6.6a3 3 0 0 0-2.1-2.1C19.5 4 12 4 12 4s-7.5 0-9.4.5A3 3 0 0 0 .5 6.6C0 8.5 0 12 0 12s0 3.5.5 5.4a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.5 24 12 24 12s0-3.5-.5-5.4Z"/><path fill="white" d="M9.5 8.5v7l6-3.5Z"/></svg>YouTube
+    </a>
+    <a href="https://www.instagram.com/didatica.ia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da IA Didática (abre em nova aba)">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c12069" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.35" fill="#c12069" stroke="none"/></svg>Instagram
+    </a>`;
+  (footer.querySelector('.line, .wrap') || footer).append(links);
+})();

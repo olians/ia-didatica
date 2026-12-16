@@ -1,4 +1,4 @@
-const cacheName = 'ia-didatica-4';
+const cacheName = 'ia-didatica-5';
 const siteVersion = 'radar4';
 const activitiesVersion = '40';
 const courseVersion = '2';
@@ -8,6 +8,8 @@ const essentials = [
   `/site/app.js?v=${siteVersion}`, '/site/assets/simbolo.svg'
 ];
 const secondary = [
+  '/site/destaque-corrige.css', '/ferramentas/corrige-facil/',
+  '/ferramentas/corrige-facil/cartao.css', '/ferramentas/corrige-facil/leitor.js',
   '/ferramentas/', '/site/pratica.css', '/site/pratica.js', '/desafio/',
   '/professores/', '/conferir/', `/site/percurso.js?v=${courseVersion}`,
   '/manifest.webmanifest', '/site/assets/icone-192.png', '/site/assets/icone-512.png'

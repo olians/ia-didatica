@@ -269,3 +269,35 @@ $('back').onclick=()=>{
  if(demo)key=backup;demo=false;reset();records=[];report();$('work').hidden=true;$('setup').hidden=false;setup();window.scrollTo(0,0);
 };
 window.addEventListener('beforeunload',e=>{if(records.length){e.preventDefault();e.returnValue=''}});
+
+// Carrega o player somente a pedido do visitante. A foto e o gabarito ficam intactos.
+(() => {
+ const link = document.getElementById('watchTutorial');
+ const dialog = document.getElementById('tutorial');
+ const slot = document.getElementById('videoSlot');
+ if (!link || !dialog || !dialog.showModal) return;
+ link.setAttribute('aria-haspopup', 'dialog');
+ link.addEventListener('click', event => {
+   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+   event.preventDefault();
+   const player = document.createElement('iframe');
+   player.title = 'Como corrigir provas pelo celular com o Corrige Fácil';
+   player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+   player.allowFullscreen = true;
+   player.referrerPolicy = 'strict-origin-when-cross-origin';
+   player.src = 'https://www.youtube-nocookie.com/embed/eRkh47Qz6Xc?autoplay=1&playsinline=1&rel=0';
+   dialog.showModal();
+   slot.replaceChildren(player);
+ });
+ document.getElementById('closeTutorial').addEventListener('click', () => dialog.close());
+ dialog.addEventListener('click', event => {
+   if (event.target !== dialog) return;
+   const rect = dialog.getBoundingClientRect();
+   if (event.clientX < rect.left || event.clientX > rect.right ||
+       event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+ });
+ dialog.addEventListener('close', () => {
+   slot.replaceChildren();
+   link.focus({preventScroll:true});
+ });
+})();

@@ -1,0 +1,18 @@
+.cf-destaque {
+  display:flex; align-items:center; gap:16px; padding:16px 22px;
+  background:#18243d; color:#fff; border-radius:16px;
+  margin:18px auto 0; text-decoration:none; line-height:1.35;
+}
+.cf-destaque:hover,.cf-destaque:focus-visible {background:#223769;color:#fff;text-decoration:none}
+.cf-destaque svg {width:44px;flex:none;color:#65e6bd}
+.cf-destaque strong {font-size:21px;color:white;letter-spacing:-.03em}
+.cf-destaque small {color:#83f5d4;font-size:12px;font-weight:750;margin-left:8px}
+.cf-destaque span {display:block;color:#edf2ff;font-size:15px;font-weight:400}
+.cf-destaque b {margin-left:auto;background:#65e6bd;color:#14213d;padding:11px 16px;border-radius:24px;white-space:nowrap;font-size:15px}
+@media(max-width:640px){
+ .cf-destaque {gap:8px;padding:14px;flex-wrap:wrap;margin-top:12px}
+ .cf-destaque svg {display:none}
+ .cf-destaque b {margin:0;padding:8px 14px;font-size:14px}
+ .cf-destaque span {font-size:14px}
+}
+@media print{.cf-destaque{display:none}}

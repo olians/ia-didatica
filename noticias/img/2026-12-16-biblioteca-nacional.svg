@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Livros de uma biblioteca ligados a uma rede de inteligência artificial">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3ff"/><stop offset="1" stop-color="#d9f7ea"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<circle cx="115" cy="80" r="48" fill="#90f3cc" opacity=".55"/><circle cx="875" cy="75" r="32" fill="#2449d2" opacity=".18"/>
+<circle cx="855" cy="460" r="60" fill="#90f3cc" opacity=".4"/>
+
+<rect x="210" y="110" width="540" height="330" rx="24" fill="#122145"/>
+<g><rect x="255" y="155" width="52" height="150" rx="8" fill="#2449d2"/><rect x="320" y="140" width="52" height="165" rx="8" fill="#90f3cc"/><rect x="385" y="160" width="52" height="145" rx="8" fill="#fff"/><rect x="565" y="150" width="52" height="155" rx="8" fill="#90f3cc"/><rect x="630" y="140" width="52" height="165" rx="8" fill="#2449d2"/></g>
+<rect x="240" y="305" width="480" height="18" rx="9" fill="#90f3cc"/>
+<g stroke="#90f3cc" stroke-width="7" stroke-linecap="round"><path d="M480 205 L395 370 M480 205 L565 370 M395 370 H565"/></g>
+<circle cx="480" cy="205" r="34" fill="#2449d2" stroke="#fff" stroke-width="8"/><circle cx="395" cy="380" r="24" fill="#fff"/><circle cx="565" cy="380" r="24" fill="#90f3cc"/>
+<path d="M480 185 l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2Z" fill="#fff"/>
+
+</svg>

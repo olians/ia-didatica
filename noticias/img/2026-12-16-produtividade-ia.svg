@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Gráfico subindo ao lado de uma pessoa trabalhando com computador">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3ff"/><stop offset="1" stop-color="#d9f7ea"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<circle cx="115" cy="80" r="48" fill="#90f3cc" opacity=".55"/><circle cx="875" cy="75" r="32" fill="#2449d2" opacity=".18"/>
+<circle cx="855" cy="460" r="60" fill="#90f3cc" opacity=".4"/>
+
+<rect x="170" y="105" width="430" height="320" rx="24" fill="#fff" stroke="#2449d2" stroke-width="8"/>
+<g stroke="#dbe5ff" stroke-width="6"><path d="M220 180 H550 M220 255 H550 M220 330 H550"/></g>
+<path d="M225 365 L330 300 L420 325 L545 185" fill="none" stroke="#12b886" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M495 180 h55 v55" fill="none" stroke="#2449d2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#2449d2"><circle cx="225" cy="365" r="16"/><circle cx="330" cy="300" r="16"/><circle cx="420" cy="325" r="16"/></g>
+<circle cx="735" cy="190" r="52" fill="#2449d2"/><path d="M640 445 c8-95 48-140 95-140 s87 45 95 140Z" fill="#122145"/>
+<rect x="675" y="345" width="130" height="82" rx="12" fill="#90f3cc"/><rect x="692" y="362" width="96" height="14" rx="7" fill="#122145" opacity=".75"/><rect x="692" y="390" width="70" height="14" rx="7" fill="#fff"/>
+
+</svg>

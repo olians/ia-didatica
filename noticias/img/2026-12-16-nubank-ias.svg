@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Celular com conversa de IA e escudo de aprovação para pagamento">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3ff"/><stop offset="1" stop-color="#d9f7ea"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<circle cx="115" cy="80" r="48" fill="#90f3cc" opacity=".55"/><circle cx="875" cy="75" r="32" fill="#2449d2" opacity=".18"/>
+<circle cx="855" cy="460" r="60" fill="#90f3cc" opacity=".4"/>
+
+<rect x="360" y="70" width="240" height="400" rx="36" fill="#122145"/><rect x="385" y="105" width="190" height="330" rx="22" fill="#fff"/>
+<rect x="410" y="140" width="130" height="52" rx="18" fill="#d9f7ea"/><rect x="430" y="215" width="120" height="52" rx="18" fill="#2449d2"/>
+<circle cx="445" cy="166" r="9" fill="#2449d2"/><circle cx="480" cy="166" r="9" fill="#2449d2"/><circle cx="515" cy="166" r="9" fill="#2449d2"/>
+<rect x="415" y="305" width="130" height="20" rx="10" fill="#90f3cc"/><rect x="415" y="345" width="95" height="20" rx="10" fill="#dbe5ff"/>
+<path d="M650 300 l95 35 v80 c0 70-42 112-95 135-53-23-95-65-95-135v-80Z" fill="#2449d2"/>
+<path d="M605 415 l32 32 62-68" fill="none" stroke="#90f3cc" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#2449d2" stroke-width="10" stroke-linecap="round"><path d="M190 190 q35 55 0 110"/><path d="M145 160 q55 85 0 170"/></g>
+
+</svg>

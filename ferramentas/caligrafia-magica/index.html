@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caligrafia Mágica para imprimir grátis | IA Didática</title>
+<meta name="description" content="Transforme nomes e frases em folhas de caligrafia A4 com letra cursiva ou de forma para imprimir.">
+<link rel="icon" href="/site/assets/simbolo.svg">
+<link rel="stylesheet" href="../materiais/folha.css">
+<script defer src="../tools.js?v=2"></script>
+<script defer src="../materiais/caligrafia-magica.js"></script>
+<script defer src="../materiais/folha.js"></script>
+<link rel="canonical" href="https://iadidatica.app/ferramentas/caligrafia-magica/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IA Didática">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Caligrafia Mágica para imprimir grátis | IA Didática">
+<meta property="og:description" content="Transforme nomes e frases em folhas de caligrafia A4 com letra cursiva ou de forma para imprimir.">
+<meta property="og:url" content="https://iadidatica.app/ferramentas/caligrafia-magica/">
+<meta property="og:image" content="https://iadidatica.app/site/assets/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IA Didática — Aprenda IA na prática">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Caligrafia Mágica para imprimir grátis | IA Didática">
+<meta name="twitter:description" content="Transforme nomes e frases em folhas de caligrafia A4 com letra cursiva ou de forma para imprimir.">
+<meta name="twitter:image" content="https://iadidatica.app/site/assets/compartilhar.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Caligrafia Mágica para imprimir grátis | IA Didática", "url": "https://iadidatica.app/ferramentas/caligrafia-magica/", "inLanguage": "pt-BR", "description": "Transforme nomes e frases em folhas de caligrafia A4 com letra cursiva ou de forma para imprimir.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL"}}]}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/site/base.css">
+<script defer src="/site/base.js"></script>
+</head>
+<body>
+<a href="#caligrafia-magica" class="jump">Pular para o conteúdo</a>
+<header class="mast"><div class="line">
+<a class="logo" href="/"><img src="/site/assets/simbolo.svg" alt="" width="40" height="30">IA Didática</a>
+<nav class="desktop menu" aria-label="Principal"><a href="/ferramentas/">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav>
+
+<details class="mobile"><summary>Menu</summary><nav class="menu" aria-label="Principal"><a href="/ferramentas/">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav></details>
+</div></header>
+<main id="caligrafia-magica">
+<a class="back" href="/professores/">← Modo professor</a>
+<h1>Caligrafia Mágica</h1><p class="intro">Transforme nomes e frases em folhas de caligrafia A4 com letra cursiva ou de forma para imprimir.</p>
+<a class="jumpPreview" href="#result">Ver prévia e baixar PDF ↓</a>
+<div class="editor">
+<form id="fields" autocomplete="off" spellcheck="false">
+<fieldset id="inputs">
+<div class="row"><h2>Personalizar</h2><button type="button" id="reset">Usar exemplo</button></div>
+<label>Nomes, palavras ou frases<textarea id="entries" maxlength="12000" rows="4">Ana Clara
+João Pedro
+Luísa Santos</textarea></label><small>Uma entrada por linha, até 100. Frases longas passam para a linha seguinte.</small><label>Organização<select id="layout"><option value="each">Começar cada entrada em nova folha</option><option value="list">Várias entradas por folha</option></select></label>
+<label>Letra<select id="font"><option value="script">Cursiva brasileira</option><option value="print">Bastão</option></select></label>
+<label>Traçado<select id="style"><option value="dots">Pontilhado</option><option value="gray">Cinza claro</option><option value="outline">Contorno vazado</option></select></label>
+<label>Tamanho<select id="size"><option value="84">Médio</option><option value="106">Grande</option><option value="64">Pequeno</option></select></label>
+<label>Repetições por entrada<input id="copies" type="number" value="4" min="1" max="10"></label><label class="check"><input type="checkbox" id="upper">Transformar em maiúsculas</label>
+<label class="check"><input type="checkbox" id="guides" checked>Mostrar pautas de caligrafia</label>
+<label class="check"><input type="checkbox" id="free" checked>Deixar uma linha livre para copiar</label>
+<label>Título<input id="title" maxlength="48" value="Vamos escrever?" placeholder=""></label>
+<label>Escola (opcional)<input id="school" maxlength="70" value="" placeholder="Nome da escola"></label>
+
+</fieldset>
+</form>
+<section id="result" aria-label="Prévia para impressão">
+<div class="row"><h2>Prévia A4</h2>
+<div class="pager"><button id="prev" aria-label="Página anterior">‹</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Próxima página">›</button></div></div>
+<div id="paper"><canvas id="preview" aria-label="Folha para imprimir"></canvas></div>
+<p id="status" role="status"></p>
+<div class="actions"><button class="blue" id="pdf" disabled>Baixar PDF</button></div>
+</section>
+</div>
+<p>Os dados ficam neste navegador. Para imprimir, abra o PDF e selecione papel A4.</p>
+<nav class="more" aria-label="Outros materiais"><a href="/ferramentas/caca-palavras/">Gerador de Caça-Palavras →</a><a href="/ferramentas/diploma-em-massa/">Diploma em Massa →</a><a href="/ferramentas/limpa-xerox/">Limpa Xerox →</a></nav>
+</main>
+<footer class="foot" id="sobre"><div class="line">
+<a href="/">IA Didática</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade e termos</a>
+<a href="/prompts/">Biblioteca de prompts</a><a href="/conferir/">Conferir resposta</a>
+<a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
+<a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
+<button hidden id="install">Instalar aplicativo</button>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Usamos Simple Analytics para contar visitas em parte do site.</p>
+<p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
+</div></footer>
+</body></html>

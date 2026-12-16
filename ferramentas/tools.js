@@ -320,4 +320,4 @@ function yieldCalculator() {
 }
 
 const tools = {'cobrir-dados':cover, 'fotos-em-pdf':photos, 'quanto-rende':yieldCalculator};
-tools[document.querySelector('main').id]();
+tools[document.querySelector('main').id]?.();

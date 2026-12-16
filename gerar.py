@@ -18,14 +18,16 @@ def metadata(page, path, kind):
     url = SITE + '/' + path.as_posix().removesuffix('index.html')
     title = re.search(r'<title>(.*?)</title>', page).group(1)
     description = re.search(r'<meta name="description" content="([^"]+)"', page).group(1)
+    card = Path("site/assets/cards") / (path.parent.name + ".png")
+    image = SITE + "/" + card.as_posix() if card.is_file() and path.parent == Path('conferir') else IMAGE
     page = re.sub(r'<(?:meta (?:property="og:|name="twitter:)|link rel="canonical")[^>]*>\s*', '', page)
     tags = [f'<link rel="canonical" href="{url}">']
     properties = {
         'type': 'article' if kind in ('LearningResource', 'NewsArticle') else 'website',
         'site_name': BRAND, 'locale': 'pt_BR', 'title': title,
-        'description': description, 'url': url, 'image': IMAGE,
+        'description': description, 'url': url, 'image': image,
         'image:width': '1200', 'image:height': '630',
-        'image:alt': 'IA Didática — Aprenda IA na prática'
+        'image:alt': 'IA Didática — Aprenda IA na prática' if image == IMAGE else 'Conferir Resposta • Aprenda a reconhecer erros nas respostas da IA.'
     }
     for key, value in properties.items():
         tags.append(f'<meta property="og:{key}" content="{value}">')
@@ -84,7 +86,7 @@ def layout(path):
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Usamos Simple Analytics para contar visitas em parte do site.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>"""
     text = re.sub(r'<body>.*?</header>', '<body>\n'+header,text,count=1,flags=re.S)
@@ -223,6 +225,10 @@ def generate():
         path = Path(folder) / 'index.html'
         save(path, metadata(path.read_text(encoding='utf-8'), path, kind))
     for file in Path('.').rglob('*.html'):
+        # Preserve páginas com navegação própria e evite duplicar o script comum.
+        source = file.read_text(encoding='utf-8')
+        if '/site/mobile.css' in source and '/site/base.js' in source:
+            continue
         if file != Path('site/index.html') and '<header' in file.read_text(encoding='utf-8'):
             layout(file)
     home = Path('index.html')
@@ -241,3 +247,5 @@ def generate():
 
 if __name__ == '__main__':
     generate()
+    import runpy
+    runpy.run_path('verificar_site.py')

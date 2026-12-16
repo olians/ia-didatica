@@ -9,7 +9,7 @@ let hourly = false;
 function read(id) {
   const text = $(id).value.trim();
   if (!/^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?$|^\d+\.\d{1,2}$/.test(text)) return NaN;
-  const value = Number(/\.\d{1,2}$/.test(text) ? text : text.replaceAll('.', '').replace(',', '.'));
+  const value = Number(/\.\d{1,2}$/.test(text) ? text : text.replace(/\./g, '').replace(',', '.'));
   return value <= Number.MAX_SAFE_INTEGER / 100 ? value : NaN;
 }
 
@@ -62,7 +62,8 @@ function update() {
   const percent = fraction * 100;
   const duration = document.createElement('strong');
   duration.textContent = amount(time) + (number.format(time) === '1' ? ' hora' : ' horas');
-  $('headline').replaceChildren('Esse valor equivale a cerca de ', duration, ' de trabalho.');
+  $('headline').textContent='';
+  $('headline').append('Esse valor equivale a cerca de ', duration, ' de trabalho.');
   $('workdays').textContent = amount(fraction * days) + (number.format(fraction * days) === '1' ? ' dia' : ' dias');
   $('share').textContent = amount(percent) + '%';
   $('arc').setAttribute('stroke-dasharray', Math.min(100, percent) + ' 100');

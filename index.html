@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="/site/base.css">
 <script defer src="/site/base.js"></script>
 <link rel="stylesheet" href="/site/destaque-corrige.css">
+<script defer src="/site/busca.js"></script>
 </head>
 <body>
 <a href="#conteudo" class="jump">Pular para o conteúdo</a>
@@ -97,8 +98,9 @@
 <a class="link" href="/prompts/">Ver todos os prompts por tema →</a>
 <div class="daily"><strong>Prompt do dia</strong><a id="daily" href="/prompts/estudo/">Entender um assunto →</a></div>
 
-<label class="sr" for="search">Buscar atividades</label>
-<input id="search" type="search" placeholder="Buscar por tema ou tarefa" maxlength="120">
+<label class="sr" for="search">Buscar ferramentas e prompts</label>
+<input id="search" type="search" placeholder="Buscar ferramentas e prompts" maxlength="120">
+<div id="matches" class="ia-found" role="status"></div>
 <select id="topicFilter" aria-label="Filtrar por categoria"><option value="Todos">Todas as categorias</option></select>
 <div id="filters" role="group" aria-label="Categorias"></div>
 <div class="row"><p id="count" role="status"></p><button hidden id="clear">Limpar filtros</button></div>
@@ -224,7 +226,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Usamos Simple Analytics para contar visitas em parte do site.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 <dialog id="panel" aria-labelledby="title">
@@ -240,6 +242,4 @@
 </dialog>
 <p id="toast" role="status"></p>
 
-<!-- 100% privacy-first analytics -->
-<script async data-hostname="iadidatica.app" src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </body></html>

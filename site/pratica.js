@@ -60,6 +60,7 @@
       }
       score.textContent = 'Você acertou ' + total + ' de ' + questions.length + '. Confira a explicação em cada frase.';
       score.focus();
+      window.iaEvent?.('quiz_complete');
     };
     form.onreset = form.onchange = () => {
       score.textContent = '';

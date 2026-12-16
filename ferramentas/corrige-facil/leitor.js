@@ -14,7 +14,7 @@ function config(){
  draw();
 }
 function setup(){
- config(); $('keyRows').replaceChildren();
+ config(); $('keyRows').textContent='';
  if($('print').disabled)return;
  for(let i=0;i<n;i++){
  const row=document.createElement('div');row.className='line';row.innerHTML='<strong>'+(i+1)+'</strong>';
@@ -51,7 +51,9 @@ function draw(marks=[]){
  }}
  [...signature()].forEach((v,i)=>{if(v==='1')c.fillRect(190+30*i,1328,20,24)});
 }
-function printCard(){draw();$('printable').src=paper.toDataURL();$('printable').decode().then(()=>window.print())}
+function printCard(){draw();$('printable').src=paper.toDataURL();$('printable').decode().then(()=>{
+ window.iaEvent?.('print_requested');window.print();
+}).catch(()=>alert('Não foi possível preparar o cartão. Tente novamente em outro navegador.'))}
 $('print').onclick=$('reprint').onclick=printCard;
 for(const id of ['qty','valueField'])$(id).oninput=setup;
 $('titleField').oninput=config;
@@ -181,7 +183,7 @@ photo.onclick=event=>{
 };
 $('align').onclick=align;
 function clearEntry(){
- answers=[];$('entry').hidden=true;$('empty').hidden=false;$('checked').checked=false;$('review').replaceChildren();$('save').disabled=true;
+ answers=[];$('entry').hidden=true;$('empty').hidden=false;$('checked').checked=false;$('review').textContent='';$('save').disabled=true;
 }
 function reset(){
  version++;centers=[];otherCode="";$("retry").hidden=true;clearEntry();source=null;adjusting=false;photo.hidden=$('align').hidden=true;
@@ -198,10 +200,14 @@ for(const [button,input] of [['camera','cam'],['choose','upload']]){
  $(button).onclick=()=>$(input).click();
  $(input).onchange=async e=>{
  const file=e.target.files[0];if(!file)return;e.target.value='';
+ if(file.size>30*1024*1024 || (file.type && !file.type.startsWith('image/'))){
+   $('message').textContent='Use uma imagem de até 30 MB. Se necessário, reduza a resolução da câmera.';
+   window.iaEvent?.('image_error');return;
+ }
  reset();const stamp=version,url=URL.createObjectURL(file);
  try{
  const img=new Image();img.src=url;await img.decode();if(stamp===version)loadImage(img);
- }catch{if(stamp===version)$('message').textContent='Não consegui abrir a imagem. Tente JPG ou PNG.'}
+ }catch{if(stamp===version){window.iaEvent?.('image_error');$('message').textContent='Não consegui abrir a imagem. Tente JPG ou PNG.'}}
  finally{URL.revokeObjectURL(url)}
  };
 }
@@ -271,12 +277,12 @@ const sessionKey='ia-correcao';
 function persist(){
  if(demo)return;
  try{
-  if($('remember').checked){
+  if(!$('sharedMode').checked && $('remember').checked){
    sessionStorage.setItem(sessionKey,JSON.stringify({title,n,total,key:key.slice(0,n),records:records.map(({id,a})=>({id,a}))}));
    $('memoryNote').textContent='Cópia nesta aba com gabarito, identificação e respostas registradas. Sem fotos. Desmarque para apagar.';
   }else{
    sessionStorage.removeItem(sessionKey);
-   $('memoryNote').textContent='Opção para uso pessoal. Prefira códigos e exporte antes de sair.';
+   $('memoryNote').textContent=$('sharedMode').checked ? 'Modo compartilhado. Sem cópia para recuperação. Baixe o CSV e use “Encerrar e limpar” ao terminar.' : 'Opção para uso pessoal. Prefira códigos e exporte antes de sair.';
   }
  }catch{
    $('remember').checked=false;
@@ -286,7 +292,7 @@ function persist(){
 $('remember').onchange=persist;
 function report(){
  persist();
- $('results').replaceChildren();$('csv').disabled=!records.length;
+ $('results').textContent='';$('csv').disabled=!records.length;
  $('summary').textContent=records.length?records.length+' cartão(ões) • Média '+fmt(records.reduce((s,r)=>s+r.score,0)/records.length):'Nenhum cartão registrado.';
  records.forEach((r,i)=>{
  const tr=$('results').insertRow();
@@ -299,24 +305,43 @@ function report(){
 $('save').onclick=()=>{
  const id=$('student').value.trim();
  if(records.some(r=>r.id.toUpperCase()===id.toUpperCase()))return alert('Aluno já registrado. Verifique o aluno.');
+ if(!demo)window.iaEvent?.('correction_saved');
  records.push({id,a:answers.slice(),...grade(answers)});report();reset();$('message').textContent='Registro salvo nesta sessão. Próximo cartão!';$('work').scrollIntoView();
 };
 $('csv').onclick=()=>{
  const rows=[['Avaliação','Aluno','Acertos','Erros','Nota','Total',...Array.from({length:n},(_,i)=>'Q'+(i+1))],...records.map(r=>[title,r.id,r.correct,n-r.correct,fmt(r.score),fmt(total),...r.a])];
- const quote=v=>'"'+String(v).replace(/^[\s]*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
+ const quote=v=>'"'+String(v).replace(/^[\s]*[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"';
  const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
- const link=document.createElement('a');link.href=url;link.download='corrige-facil.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ const link=document.createElement('a');link.href=url;link.download='corrige-facil.csv';link.click();if(!demo)window.iaEvent?.("csv_download");setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
 function begin(restoring=false){
  if(!demo&&!restoring&&!$('recovery').hidden&&!confirm('Uma nova avaliação apaga a cópia anterior desta aba. Continuar?'))return;
  if(!demo)$('recovery').hidden=true;
  $('rememberBox').hidden=$('memoryNote').hidden=demo;
+ if(restoring)$('sharedMode').checked=false;
+ $('remember').disabled=$('sharedMode').checked;
+ $('endSession').hidden=demo;
  $('remember').checked=restoring;
  reset();records=[];report();$('work').hidden=false;$('setup').hidden=true;
  $('exam').textContent=(demo?'DEMONSTRAÇÃO • ':'')+title+' • '+n+' questões • '+fmt(total)+' pontos';
  $('work').scrollIntoView();
 }
-$('start').onclick=()=>begin();
+$('start').onclick=()=>{
+ begin();
+ if(!$('work').hidden)window.iaEvent?.('exam_start');
+};
+$('watchTutorial').addEventListener('click',()=>window.iaEvent?.('tutorial_click'));
+$('sharedMode').onchange=()=>{ $('resume').disabled=$('sharedMode').checked; };
+$('endSession').onclick=()=>{
+ if(demo || !confirm('Apagar esta avaliação, o gabarito e os resultados desta aba? Exporte o CSV antes de confirmar. Arquivos baixados continuarão no aparelho.'))return;
+ try { sessionStorage.removeItem(sessionKey); }
+ catch { alert('Não foi possível confirmar a remoção da cópia. Limpe os dados do site antes de sair.'); }
+ records=[];key=[];backup=null;reset();
+ $('results').textContent='';
+ $('titleField').value=$('retryTitle').value='';
+ $('magnified').width=paper.width=1;
+ location.replace('/ferramentas/corrige-facil/');
+};
 try{
  const stored=JSON.parse(sessionStorage.getItem(sessionKey));
  if(stored){
@@ -325,9 +350,9 @@ try{
     if(confirm('Apagar a cópia desta aba?')){sessionStorage.removeItem(sessionKey);$('recovery').hidden=true}
   };
   $('resume').onclick=()=>{
-    if(!Number.isInteger(stored.n)||stored.n<1||stored.n>20||!(stored.total>0&&stored.total<=10000)||
+    if(typeof stored.title!=='string'||stored.title.length>42||typeof stored.total!=='number'||!Number.isInteger(stored.n)||stored.n<1||stored.n>20||!(stored.total>0&&stored.total<=10000)||
       !Array.isArray(stored.key)||stored.key.length!==stored.n||!stored.key.every(x=>/^[A-E]$/.test(x))||
-      !Array.isArray(stored.records)||!stored.records.every(r=>typeof r.id==='string'&&Array.isArray(r.a)&&r.a.length===stored.n&&r.a.every(x=>/^[A-E*-]$/.test(x)))){
+      !Array.isArray(stored.records)||!stored.records.every(r=>r&&typeof r.id==='string'&&r.id.length<=40&&Array.isArray(r.a)&&r.a.length===stored.n&&r.a.every(x=>/^[A-E*-]$/.test(x)))){
       alert('Cópia inválida.');return;
     }
     $('qty').value=stored.n;$('titleField').value=stored.title;$('valueField').value=stored.total;
@@ -338,6 +363,7 @@ try{
  }
 }catch{}
 $('sample').onclick=()=>{
+ window.iaEvent?.('demo_start');
  backup=key;demo=true;key=[...'ABCDEABCDE'];n=10;total=10;title='Exemplo • Ciências';begin();
  draw([... 'ABCDAABC','DE','']);loadImage(paper);$('student').value='Teste 01';update();
 };
@@ -364,7 +390,7 @@ window.addEventListener('beforeunload',e=>{if(records.length){e.preventDefault()
    player.referrerPolicy = 'strict-origin-when-cross-origin';
    player.src = 'https://www.youtube-nocookie.com/embed/eRkh47Qz6Xc?autoplay=1&playsinline=1&rel=0';
    dialog.showModal();
-   slot.replaceChildren(player);
+   slot.textContent='';slot.append(player);
  });
  document.getElementById('closeTutorial').addEventListener('click', () => dialog.close());
  dialog.addEventListener('click', event => {
@@ -374,7 +400,7 @@ window.addEventListener('beforeunload',e=>{if(records.length){e.preventDefault()
        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
  });
  dialog.addEventListener('close', () => {
-   slot.replaceChildren();
+   slot.textContent='';
    link.focus({preventScroll:true});
  });
 })();

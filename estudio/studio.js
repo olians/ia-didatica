@@ -22,7 +22,7 @@ function fromValues(values) {
 }
 let project;
 try { project = JSON.parse(localStorage.getItem(storage)); } catch {}
-project ||= example();
+if (!project) project = example();
 function save(){
   try {
     localStorage.setItem(storage,JSON.stringify(project));
@@ -53,7 +53,7 @@ function timeline(){
 }
 function update(){
   const times=timeline();
-  byId('total').textContent=time(times.at(-1).end);
+  byId('total').textContent=time(times[times.length-1].end);
   byId('count').textContent=times.length===1?'1 cena':times.length+' cenas';
   [...byId('scenes').children].forEach((card,i)=>{
     const scene=project.scenes[i], timing=times[i];
@@ -78,7 +78,7 @@ function render(){
   if(!project.scenes.includes(expanded))expanded=project.scenes[0];
   byId('title').value=project.title;
   byId('pace').value=project.pace;
-  byId('scenes').replaceChildren();
+  byId('scenes').textContent='';
   project.scenes.forEach((scene,i)=>{
     const card=select('template').content.firstElementChild.cloneNode(true);
     card.querySelector('b').textContent='Cena '+(i+1);
@@ -199,7 +199,7 @@ byId('form').onsubmit=event=>{
 
 function storyboard(){
   const board=byId('board'),times=timeline();
-  board.replaceChildren();
+  board.textContent='';
   project.scenes.forEach((scene,i)=>{
     const figure=node('figure','');
     const frame=node('div',scene.tela||scene.visual||'Sem referência');
@@ -207,7 +207,7 @@ function storyboard(){
       const img=node('img','');
       img.src=scene.image;
       img.alt=scene.visual;
-      frame.replaceChildren(img);
+      frame.textContent='';frame.append(img);
     }
     const edit=node('button','Editar cena '+(i+1));
     edit.onclick=()=>{show(0);expanded=null;byId('scenes').children[i].firstElementChild.click();};
@@ -217,7 +217,7 @@ function storyboard(){
 }
 function checklist(){
   const tasks=byId('tasks'),times=timeline();
-  tasks.replaceChildren();
+  tasks.textContent='';
   for(const [key,title] of [['visual','Cenas por locação'],['objetos','Objetos de cena'],['grafico','Imagens e cartelas'],['som','Som e trilha']]){
     const group=node('div','');
     group.append(node('h2',title));
@@ -233,7 +233,7 @@ function checklist(){
       }
       const label=node('label',''),box=node('input','');
       box.type='checkbox';
-      scene.done ||= {};
+      if (!scene.done) scene.done = {};
       box.checked=!!scene.done[key];
       box.onchange=()=>{scene.done[key]=box.checked;save();};
       label.append(box,' Cena '+(i+1)+' · '+time(times[i].start)+' — '+value);
@@ -262,7 +262,7 @@ function download(blob,extension){
 const columns=['cena','inicio','fim','origem_tempo','narracao_ou_fala','texto_na_tela','cena_ou_imagem','orientacao_de_edicao','local','objetos','grafico','som'];
 function quote(value){
   const safe=String(value).replace(/^(?=\s*[=+@'-])/,"'");
-  return '"'+safe.replaceAll('"','""')+'"';
+  return '"'+safe.replace(/"/g,'""')+'"';
 }
 byId('csv').onclick=()=>{
   const times=timeline();
@@ -344,7 +344,8 @@ function draw(){
   function box(x,y,w,h,color){
     ctx.fillStyle=color;
     ctx.beginPath();
-    ctx.roundRect(x,y,w,h,36);
+    if (ctx.roundRect) ctx.roundRect(x,y,w,h,36);
+    else ctx.rect(x,y,w,h);
     ctx.fill();
   }
   function paragraph(text,y,height,size,color){
@@ -353,9 +354,9 @@ function draw(){
       ctx.font='bold '+size+'px sans-serif';
       lines=[''];
       for(const word of text.split(/\s+/)){
-        if(ctx.measureText(lines.at(-1)+' '+word).width>750&&lines.at(-1))lines.push('');
+        if(ctx.measureText(lines[lines.length-1]+' '+word).width>750&&lines[lines.length-1])lines.push('');
         for(const char of word){
-          if(ctx.measureText(lines.at(-1)+char).width>750)lines.push('');
+          if(ctx.measureText(lines[lines.length-1]+char).width>750)lines.push('');
           lines[lines.length-1]+=char;
         }
         lines[lines.length-1]+=' ';

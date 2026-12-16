@@ -256,7 +256,7 @@ async function openFile(file){
     get('source').textContent='Sua atividade';
     restore();
     get('stage').scrollIntoView({block:'nearest'});
-  }catch{statusText('Não consegui ler a foto. Tente outro JPG, PNG ou WebP.');}
+  }catch{window.iaEvent?.('image_error');statusText('Não consegui ler a foto. Tente outro JPG, PNG ou WebP.');}
   finally{loading=false;get('choose').disabled=false;}
 }
 async function save(pdf){
@@ -265,7 +265,7 @@ async function save(pdf){
     const blob=await encode(after,pdf?'image/jpeg':'image/png');
     download(pdf?makePDF([{width,height,blob}]):blob,'limpa-xerox.'+(pdf?'pdf':'png'));
     statusText('Arquivo pronto. Confira seus downloads.');
-  }catch{statusText('Falha ao gerar o arquivo. Tente uma imagem menor.');}
+  }catch{if(pdf)window.iaEvent?.('pdf_error');statusText('Falha ao gerar o arquivo. Tente uma imagem menor.');}
 }
 get('save').onclick=()=>save(true);
 get('png').onclick=()=>save(false);

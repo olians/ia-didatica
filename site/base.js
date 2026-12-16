@@ -44,16 +44,53 @@
   };
   const url = id => (['estudio','conferir'].includes(id)?'/':'/ferramentas/') + id + '/';
   const key = 'ia-recentes';
+  // Compartilhar só o endereço público, sem campos, fragmentos ou campanha.
+  const currentTool = Object.keys(names).find(id => url(id) === path);
+  const footer = document.querySelector('footer');
+  if (currentTool && footer) {
+    const group = document.createElement('div');
+    group.className = 'ia-share';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = navigator.share ? 'Compartilhar ferramenta' : 'Copiar link da ferramenta';
+    const note = document.createElement('span');
+    note.setAttribute('role','status');
+    const link = 'https://iadidatica.app' + path;
+    button.onclick = async () => {
+      window.iaEvent?.('share_click');
+      note.textContent = '';
+      if (navigator.share) {
+        try {
+          await navigator.share({title:names[currentTool] + ' | IA Didática',url:link});
+          window.iaEvent?.('share_complete');
+          return;
+        } catch (err) { if (err.name === 'AbortError') return; }
+      }
+      try {
+        await navigator.clipboard.writeText(link);
+        note.textContent = 'Link copiado!';
+        window.iaEvent?.('share_complete');
+      } catch { window.prompt('Copie o link da ferramenta',link); }
+    };
+    group.append(button,note);
+    (footer.querySelector('.line, .wrap') || footer).prepend(group);
+    if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent) && path.startsWith('/ferramentas/')) {
+      const help = document.createElement('aside');
+      help.className = 'ia-open';
+      help.textContent = 'Problemas com a câmera ou o download? No menu ⋯, abra esta página no Chrome ou Safari antes de começar.';
+      document.querySelector('main')?.prepend(help);
+    }
+  }
   function recent() {
     try {
-      const ids = JSON.parse(localStorage.getItem(key) || '[]').filter(id => typeof id==='string' && Object.hasOwn(names,id));
+      const ids = JSON.parse(localStorage.getItem(key) || '[]').filter(id => typeof id==='string' && Object.prototype.hasOwnProperty.call(names,id));
       const current = Object.keys(names).find(id => url(id)===path);
       if (current) localStorage.setItem(key,JSON.stringify([current,...ids.filter(id=>id!==current)].slice(0,3)));
       const box = document.getElementById('recent-tools');
       if (!box) return;
       box.hidden = !ids.length;
       const links = box.querySelector('div');
-      links.replaceChildren();
+      links.textContent='';
       for (const id of ids.slice(0,3)) {
         const a = document.createElement('a');
         a.href=url(id); a.textContent=names[id]; links.append(a);
@@ -108,3 +145,55 @@
     </a>`;
   (footer.querySelector('.line, .wrap') || footer).append(links);
 })();
+
+// Uma única instalação por página. Os eventos não aceitam texto ou metadados.
+(() => {
+  const pref = 'ia-sem-metricas';
+  const toggle = document.getElementById('ia-metricas');
+  const signal = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  let off = true;
+  try { off = localStorage.getItem(pref) === '1'; } catch {}
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.textContent = signal ? 'Métricas desativadas pelo navegador' :
+      off ? 'Permitir métricas neste navegador' : 'Desativar métricas neste navegador';
+    toggle.disabled = signal;
+    toggle.onclick = () => {
+      try {
+        if (off) localStorage.removeItem(pref);
+        else localStorage.setItem(pref,'1');
+        location.reload();
+      } catch { toggle.textContent = 'O navegador bloqueou a preferência.'; }
+    };
+  }
+  const canonical = document.querySelector('link[rel=canonical]');
+  if (signal || off || !canonical || location.origin !== 'https://iadidatica.app' ||
+      location.pathname.replace(/index\.html$/, '') !== canonical.pathname) return;
+  const allowed = new Set(['demo_start','tutorial_click','exam_start','correction_saved',
+    'csv_download','pdf_download','image_download','print_requested','prompt_copy',
+    'share_click','share_complete','image_error','pdf_error','sprint_complete','quiz_complete']);
+  window.sa_event = window.sa_event || function(name) {
+    const q = window.sa_event.q || (window.sa_event.q = []);
+    if (q.length < 30) q.push([name]);
+  };
+  window.iaEvent = name => {
+    if (!allowed.has(name)) return;
+    try { window.sa_event(name); } catch {}
+  };
+  if (!document.querySelector('script[src*="scripts.simpleanalyticscdn.com"]')) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.dataset.hostname = 'iadidatica.app';
+    script.dataset.strictUtm = 'true';
+    script.src = 'https://scripts.simpleanalyticscdn.com/latest.js';
+    document.head.append(script);
+  }
+})();
+
+// Também funciona em navegadores sem suporte a :has().
+for (const type of ['focusin','focusout']) {
+  document.addEventListener(type, event => {
+    if (event.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,[contenteditable=true]'))
+      document.body.classList.toggle('ia-editing',type === 'focusin');
+  });
+}

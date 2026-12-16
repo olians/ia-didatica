@@ -8,6 +8,7 @@ function download(blob, name) {
   link.href = URL.createObjectURL(blob);
   link.download = name;
   link.click();
+  document.dispatchEvent(new Event('ia-export'));
   window.iaEvent?.(name.endsWith('.pdf') ? 'pdf_download' : 'image_download');
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
 }

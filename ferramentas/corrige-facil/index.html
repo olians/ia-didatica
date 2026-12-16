@@ -57,8 +57,12 @@
 </dialog>
 <div id="setup"><aside hidden id="recovery"><p>Há uma avaliação guardada nesta aba.</p><button id="resume">Retomar avaliação</button> <button id="discard">Apagar cópia</button></aside><button id="sample" class="primary">Testar com exemplo →</button><p>Veja como corrigir um cartão simulado sem imprimir. Seu gabarito fica preservado.</p><div class="grid">
 <article><h2>1. Prepare a avaliação</h2>
-<label><input type="checkbox" autocomplete="off" id="sharedMode"> Estou em um aparelho compartilhado</label>
-<small>Bloqueia a recuperação da nova avaliação nesta aba. Ao terminar, use “Encerrar e limpar”.</small>
+<div class="shared-card">
+<label for="sharedMode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>
+Aparelho compartilhado
+<input type="checkbox" role="switch" autocomplete="off" id="sharedMode" aria-describedby="sharedHelp"></label>
+<small id="sharedHelp">Ative para não guardar uma cópia desta avaliação. Ao terminar, use “Encerrar e limpar”.</small>
+</div>
 <label>Nome da avaliação<input autocomplete="off" id="titleField" maxlength="42" value="Avaliação 1"></label>
 <div class="row"><label>Questões (1 a 20)<input id="qty" type="number" min="1" max="20" value="10"></label><label>Valor total<input id="valueField" type="number" min="0.01" max="10000" step=".01" value="10"></label></div>
 <div class="bar"><b>Gabarito</b><small id="progress"></small></div>

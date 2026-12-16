@@ -48,32 +48,77 @@
   const currentTool = Object.keys(names).find(id => url(id) === path);
   const footer = document.querySelector('footer');
   if (currentTool && footer) {
-    const group = document.createElement('div');
-    group.className = 'ia-share';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = navigator.share ? 'Compartilhar ferramenta' : 'Copiar link da ferramenta';
-    const note = document.createElement('span');
-    note.setAttribute('role','status');
     const link = 'https://iadidatica.app' + path;
-    button.onclick = async () => {
-      window.iaEvent?.('share_click');
-      note.textContent = '';
-      if (navigator.share) {
+    function shareControl() {
+      const group = document.createElement('div');
+      group.className = 'ia-share';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = navigator.share ? 'Compartilhar ferramenta' : 'Copiar link da ferramenta';
+      const note = document.createElement('span');
+      note.setAttribute('role','status');
+      button.onclick = async () => {
+        window.iaEvent?.('share_click');
+        note.textContent = '';
+        if (navigator.share) {
+          try {
+            await navigator.share({title:names[currentTool] + ' | IA Didática',url:link});
+            window.iaEvent?.('share_complete');
+            return;
+          } catch (err) { if (err.name === 'AbortError') return; }
+        }
         try {
-          await navigator.share({title:names[currentTool] + ' | IA Didática',url:link});
+          await navigator.clipboard.writeText(link);
+          note.textContent = 'Link copiado!';
           window.iaEvent?.('share_complete');
-          return;
-        } catch (err) { if (err.name === 'AbortError') return; }
-      }
-      try {
-        await navigator.clipboard.writeText(link);
-        note.textContent = 'Link copiado!';
-        window.iaEvent?.('share_complete');
-      } catch { window.prompt('Copie o link da ferramenta',link); }
+        } catch { window.prompt('Copie o link da ferramenta',link); }
+      };
+      group.append(button,note);
+      return group;
+    }
+    (footer.querySelector('.line, .wrap') || footer).prepend(shareControl());
+
+    // Keep sharing independent of analytics and never pass the generated file.
+    const result = shareControl();
+    result.classList.add('ia-result-share');
+    const place = anchor => {
+      if (anchor && anchor.nextElementSibling !== result) anchor.after(result);
     };
-    group.append(button,note);
-    (footer.querySelector('.line, .wrap') || footer).prepend(group);
+    const watch = (selector,visible,anchor) => {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const refresh = () => {
+        if (visible(el)) place(anchor(el));
+        else result.remove();
+      };
+      new MutationObserver(refresh).observe(el,{attributes:true,childList:true,attributeFilter:['hidden','disabled']});
+      refresh();
+    };
+    switch (currentTool) {
+      case 'corrige-facil':
+        watch('#csv',el=>!el.disabled && !!document.querySelector('#results tr'),el=>el.parentElement);
+        break;
+      case 'quanto-rende':
+        watch('#copy',el=>!el.hidden,el=>el.closest('form'));
+        break;
+      case 'quanto-custa-em-vida':
+        watch('#comparison',el=>!el.hidden,el=>el);
+        break;
+      case 'conferir':
+        watch('#score',el=>!!el.textContent,el=>el);
+        break;
+      case 'derrote-o-chefe':
+        place(document.getElementById('message'));
+        break;
+      case 'estudio':
+        document.addEventListener('ia-export',()=>place(document.querySelector('.banner')));
+        break;
+      default:
+        document.addEventListener('ia-export',()=>{
+          const anchor = document.querySelector('#png, #pdf, #export');
+          place(anchor?.closest('.actions') || anchor);
+        });
+    }
     if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent) && path.startsWith('/ferramentas/')) {
       const help = document.createElement('aside');
       help.className = 'ia-open';
@@ -168,7 +213,7 @@
   }
   const canonical = document.querySelector('link[rel=canonical]');
   if (signal || off || !canonical || location.origin !== 'https://iadidatica.app' ||
-      location.pathname.replace(/index\.html$/, '') !== canonical.pathname) return;
+      location.pathname.replace(/index\.html$/, '') !== new URL(canonical.href).pathname) return;
   const allowed = new Set(['demo_start','tutorial_click','exam_start','correction_saved',
     'csv_download','pdf_download','image_download','print_requested','prompt_copy',
     'share_click','share_complete','image_error','pdf_error','sprint_complete','quiz_complete']);

@@ -257,6 +257,7 @@ function download(blob,extension){
   link.href=URL.createObjectURL(blob);
   link.download=(project.title||'reel')+'.'+extension;
   link.click();
+  document.dispatchEvent(new Event('ia-export'));
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
 const columns=['cena','inicio','fim','origem_tempo','narracao_ou_fala','texto_na_tela','cena_ou_imagem','orientacao_de_edicao','local','objetos','grafico','som'];

@@ -1,4 +1,4 @@
-const cacheName = 'ia-didatica-7';
+const cacheName = 'ia-didatica-8';
 const siteVersion = 'radar4';
 const activitiesVersion = '40';
 const courseVersion = '2';

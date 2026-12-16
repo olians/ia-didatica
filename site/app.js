@@ -111,8 +111,10 @@ function render() {
   $('count').textContent = (onlySaved ? 'Salvos · ' : '') + list.length + (list.length === 1 ? ' atividade' : ' atividades');
   const cards = $('cards');
   cards.textContent='';
-  if (!list.length) {
-    // Os resultados de ferramentas são exibidos antes dos filtros.
+  window.iaSearch?.();
+  const toolsOnly = !list.length && !!$('matches').querySelector('a');
+  if (toolsOnly) $('count').textContent = '';
+  if (!list.length && !toolsOnly) {
     const reset = el('button','Ver todas as atividades');
     reset.onclick = () => { resetView(false); $('search').focus(); };
     const dida = new Image(76,80); dida.src='/site/assets/dida.svg'; dida.alt='';

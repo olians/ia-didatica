@@ -57,3 +57,14 @@ header .home-link:focus-visible{outline:3px solid #3454d1;outline-offset:3px}
  #entry label{scroll-margin-bottom:105px}
 }
 #remember{display:inline;vertical-align:middle;width:22px;min-height:22px;margin:0 5px 0 0}
+
+.shared-card{padding:12px 14px;border:1px solid #d4def7;border-radius:14px;background:#f4f7ff;margin-bottom:18px}
+.shared-card label{margin:0;display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;color:#18243d}
+.shared-card svg{width:22px;flex:none;color:#3454d1}
+.shared-card small{display:block;color:#415275;font-size:14px;line-height:1.45;margin-top:4px}
+#sharedMode{appearance:none;flex:none;cursor:pointer;width:46px;height:26px;min-height:0;margin:0 0 0 auto;padding:3px;background:#64748b;border:0;border-radius:24px}
+#sharedMode::before{content:"";display:block;background:white;width:20px;height:20px;border-radius:50%}
+#sharedMode:checked{background:#3454d1}
+#sharedMode:checked::before{transform:translateX(20px)}
+#sharedMode:focus-visible{outline:3px solid #3454d1;outline-offset:4px}
+@media(forced-colors:active){#sharedMode{appearance:auto}#sharedMode::before{display:none}}

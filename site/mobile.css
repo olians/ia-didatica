@@ -33,3 +33,7 @@ body .ia-found a{display:block;min-height:44px;padding:10px 4px;box-sizing:borde
  body input:not([type=range]):not([type=checkbox]):not([type=radio]),body select,body textarea{font-size:max(16px,1em)}
  body.ia-editing #ia-dock{display:none}
 }
+body main .ia-result-share{margin:12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#18243d;font:500 14px/1.4 system-ui}
+body main .ia-result-share button{width:auto;max-width:100%;min-height:44px;border:1px solid #a6dbcf;background:#e5fbf4;color:#154e47;border-radius:12px;padding:10px 14px;font:650 15px/1.4 system-ui;cursor:pointer}
+body main .ia-result-share button:hover{background:#c6f7e7}
+@media print{body main .ia-result-share{display:none!important}}

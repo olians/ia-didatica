@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corrige Fácil • IA Didática</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#18243d;font:16px/1.5 system-ui,sans-serif}header{background:white;border-bottom:1px solid #dde3ef}main,header div{max-width:1060px;margin:auto;padding:18px 20px}header div,.bar,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header div{font-size:20px;font-weight:800}svg{width:40px}a{color:#2947be;font-weight:650}header a{margin-left:auto;font-size:14px;text-decoration:none}h1{font-size:clamp(38px,6vw,58px);letter-spacing:-.05em;margin:0;line-height:1.15}h1 span{color:#3454d1;text-decoration:underline #65e6bd 6px;text-underline-offset:5px}h2{font-size:22px;margin:0 0 12px;letter-spacing:-.03em}p{color:#495879;margin:10px 0 18px}small,label{font-size:14px;font-weight:650}small{color:#3651b5}button,input,select,.file{font:inherit;color:inherit;padding:10px 13px;border:1px solid #c9d3e7;background:white;border-radius:10px;max-width:100%;min-height:44px}button,.file{cursor:pointer;font-weight:650;font-size:15px;color:#2844b8;background:#eff3ff;border:1px solid transparent}button:hover,.file:hover{border-color:#3454d1}button:disabled{opacity:.5;cursor:default}.primary,button[aria-pressed=true]{background:#304fd0;color:white}input{display:block;width:100%;margin:5px 0 12px}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}article{min-width:0;background:white;border:1px solid #dfe5f1;border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 6px 22px #153e8b06}.row>*{flex:1;min-width:0}.bar{margin:14px 0}.bubble{border-radius:50%;padding:0;width:44px;flex-shrink:0}.line{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid #e8ecf5}.line strong{width:30px}.badge{font-size:13px;background:#d8f9ef;color:#175c50;padding:5px 9px;border-radius:7px;display:inline-block}.warn{background:#fff0d6;color:#774600}canvas{width:100%;display:block;border:1px solid #dde3ef;border-radius:10px}#paper{max-width:270px;margin:auto;box-shadow:0 8px 20px #1d38761a}#photo{cursor:crosshair}#message{padding:12px;border-radius:10px;background:#ebf2ff}#message:empty,[hidden]{display:none!important}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:9px;border-bottom:1px solid #dee5f1}footer{font-size:14px;margin:28px 0;color:#495879}#printable{display:none}
+@media(max-width:760px){.grid{display:block}main{padding:14px}article{padding:14px}.line{gap:3px}.bubble{width:clamp(36px,11.5vw,44px);min-height:40px}.line strong{width:24px}.line select{padding:6px}#review .line{flex-wrap:wrap}header a{font-size:12px}}
+@page{size:A4;margin:12mm}@media print{body{background:white}header,main{display:none}#printable{display:block;width:174mm;margin:auto}}
+</style>
+<header><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 75"><path fill="#3454D1" d="M8 66 25 25Q27 20 33 20H44Q49 20 46 27L30 65Z M35 66 57 16Q63 3 75 15L97 66H78L65 35 52 66Z"/><path fill="#65E6BD" d="M30 15 35 4H49Q55 4 52 10L49 16Z M61 48 76 57 61 66Z"/></svg> IA Didática <a href="https://iadidatica.app/professores/">Área do professor ↗</a></div></header>
+<main>
+<div class="bar"><small>PARA PROFESSORES</small><span class="badge">Versão de teste</span></div>
+<h1>Corrige <span>Fácil</span></h1>
+<p>Prepare o gabarito, fotografe o cartão e confira a nota antes de registrar.</p>
+<div id="setup"><button id="sample" class="primary">Testar com exemplo →</button><p>Veja como corrigir um cartão simulado sem imprimir. Seu gabarito fica preservado.</p><div class="grid">
+<article><h2>1. Prepare a avaliação</h2>
+<label>Nome da avaliação<input id="titleField" maxlength="42" value="Avaliação 1"></label>
+<div class="row"><label>Questões (1 a 20)<input id="qty" type="number" min="1" max="20" value="10"></label><label>Valor total<input id="valueField" type="number" min="0.01" max="10000" step=".01" value="10"></label></div>
+<div class="bar"><b>Gabarito</b><small id="progress"></small></div>
+<div id="keyRows"></div>
+<p>Uma resposta por questão. Todas têm o mesmo peso.</p>
+<button class="primary" id="start">Iniciar correção →</button>
+</article>
+<article><h2>Cartão de respostas</h2><p>Imprima uma folha A4 por aluno. Mantenha os quatro quadrados pretos visíveis.</p>
+<canvas id="paper" width="1000" height="1400"></canvas>
+<div class="bar"><button id="print">Imprimir ou salvar PDF</button></div>
+<small>Use um título diferente para cada versão da prova. Ao reabrir a ferramenta, repita o título, a quantidade, o valor e o gabarito.</small>
+</article></div></div>
+<section id="work" hidden>
+<div class="bar"><b id="exam"></b><button id="back">Voltar à configuração</button><button id="reprint">Imprimir cartão</button></div>
+<div class="grid"><article><h2>2. Leia o cartão</h2>
+<p>Use o cartão desta avaliação, na vertical, sobre fundo claro. Enquadre a folha inteira com luz uniforme.</p>
+<div class="bar"><button id="camera" class="primary">Fotografar</button><button id="choose">Abrir imagem</button><button id="manual">Digitar respostas</button></div>
+<input hidden type="file" accept="image/*" capture="environment" id="cam"><input hidden type="file" accept="image/*" id="upload">
+<div role="status" id="message"></div><canvas hidden id="photo"></canvas>
+<div class="bar"><button hidden id="align">Ajustar os 4 cantos</button></div>
+<p id="guide"></p></article>
+<article><h2>3. Confira a leitura</h2>
+<div id="empty">As respostas aparecerão aqui após a leitura.</div>
+<div id="entry" hidden><label>Código do aluno<input id="student" maxlength="40" placeholder="Ex. 7B-04" autocomplete="off"></label>
+<p>Compare com o original. Resolva as dúvidas escolhendo uma letra, em branco ou dupla. Brancas e duplas valem zero.</p>
+<div id="review"></div><h2 id="score" aria-live="polite"></h2>
+<label><input type="checkbox" id="checked" style="display:inline;width:20px;min-height:18px;vertical-align:middle"> Conferi o cartão e o gabarito.</label>
+<div class="bar"><button id="save" class="primary" disabled>Registrar e continuar</button></div></div></article></div>
+<article><h2>Resultados da turma</h2><p id="summary"></p><div class="scroll"><table><thead><tr><th>Código</th><th>Acertos</th><th>Erros</th><th>Nota</th><th>Respostas</th><th></th></tr></thead><tbody id="results"></tbody></table></div><p id="stats"></p><button id="csv">Baixar CSV</button></article>
+</section>
+<footer>Processamento local • Fotos e notas ficam apenas nesta sessão. Exporte o CSV antes de sair. Prefira códigos aos nomes dos alunos. Confira a leitura no papel antes de lançar as notas.</footer>
+</main><img id="printable" alt="Cartão de respostas">
+<script>
+'use strict';
+const $=id=>document.getElementById(id), letters='ABCDE', paper=$('paper'), photo=$('photo');
+const ctx=paper.getContext('2d'), pc=photo.getContext('2d',{willReadFrequently:true});
+let key=[],answers=[],records=[],n,total,title,demo=false,backup,source,points=[],adjusting=false,version=0;
+const fmt=x=>x.toFixed(2).replace('.',',');
+function config(){
+ n=+$('qty').value; total=+$('valueField').value; title=$('titleField').value.trim()||'Avaliação';
+ const valid=$('qty').checkValidity()&&n>=1&&$('valueField').checkValidity()&&total>0;
+ $('start').disabled=!valid||Array.from({length:valid?n:0},(_,i)=>key[i]).includes(undefined);
+ $('print').disabled=!valid; $('paper').hidden=!valid;
+ if(!valid){$('progress').textContent='Revise os valores';return}
+ $('progress').textContent=key.slice(0,n).filter(Boolean).length+' de '+n;
+ draw();
+}
+function setup(){
+ config(); $('keyRows').replaceChildren();
+ if($('print').disabled)return;
+ for(let i=0;i<n;i++){
+ const row=document.createElement('div');row.className='line';row.innerHTML='<strong>'+(i+1)+'</strong>';
+ for(const a of letters){
+ const b=document.createElement('button');b.className='bubble';b.textContent=a;b.setAttribute('aria-label','Questão '+(i+1)+', '+a);
+ b.setAttribute('aria-pressed',key[i]===a);
+ b.onclick=()=>{key[i]=a;for(const el of row.querySelectorAll('button'))el.setAttribute('aria-pressed',el===b);config()};
+ row.append(b)}
+ $('keyRows').append(row)}
+}
+const corners=[[60,60],[940,60],[940,1340],[60,1340]];
+const pos=(i,j)=>[245+135*j,365+i*47];
+// A 16-bit print identifier helps reject foreign or upside-down cards.
+function signature(){
+ let h=417;
+ for(const c of title+'|'+n+'|'+total)h=(h*31+c.charCodeAt(0))&65535;
+ return '101'+h.toString(2).padStart(16,'0')+'00';
+}
+function draw(marks=[]){
+ const c=ctx;c.fillStyle='white';c.fillRect(0,0,1000,1400);c.fillStyle='black';
+ for(const [x,y] of corners)c.fillRect(x-25,y-25,50,50);
+ function text(s,x,y,size,bold=false,w=850){c.font=(bold?'bold ':'')+size+'px Arial';c.fillText(s,x,y,w)}
+ text('IA DIDÁTICA    /    CORRIGE FÁCIL',120,70,24,true);
+ text(n+' questões   •   '+fmt(total)+' pts',650,70,21,false,250);
+ text(title,85,145,38,true,830);text('Código: ____________________    Turma: ______________',85,208,29);
+ text('Pinte todo o círculo com caneta preta ou azul escura. Marque só uma opção.',85,260,23);
+ for(let j=0;j<5;j++)text(letters[j],pos(0,j)[0]-10,320,27,true);
+ c.lineWidth=2;c.strokeStyle='#222';
+ for(let i=0;i<n;i++){
+ text(String(i+1).padStart(2,'0'),103,pos(i,0)[1]+8,24,true);
+ for(let j=0;j<5;j++){
+ let [x,y]=pos(i,j);c.beginPath();c.arc(x,y,16,0,Math.PI*2);c.stroke();
+ if(marks[i]?.includes(letters[j]))c.fill();
+ }}
+ [...signature()].forEach((v,i)=>{if(v==='1')c.fillRect(190+30*i,1328,20,24)});
+}
+function printCard(){draw();$('printable').src=paper.toDataURL();$('printable').decode().then(()=>window.print())}
+$('print').onclick=$('reprint').onclick=printCard;
+for(const id of ['qty','valueField'])$(id).oninput=setup;
+$('titleField').oninput=config;
+setup();
+// Map the printed rectangle to a perspective quadrilateral.
+function project([[x0,y0],[x1,y1],[x2,y2],[x3,y3]]){
+ const a=x1-x2,b=x3-x2,c=x0-x1+x2-x3,d=y1-y2,e=y3-y2,f=y0-y1+y2-y3;
+ const det=a*e-b*d,g=(c*e-b*f)/det,h=(a*f-c*d)/det;
+ return (x,y)=>{
+ const u=(x-60)/880,v=(y-60)/1280,z=1+g*u+h*v;
+ return [(x0+((1+g)*x1-x0)*u+((1+h)*x3-x0)*v)/z,(y0+((1+g)*y1-y0)*u+((1+h)*y3-y0)*v)/z];
+ };
+}
+function analyze(){
+ const {width:w,height:h,data}=source;
+ const gray=new Uint8Array(w*h),seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
+ for(let i=0;i<w*h;i++)gray[i]=(data[4*i]+2*data[4*i+1]+data[4*i+2])/4;
+ source.gray=gray;
+ const candidates=[];
+ // Locate solid, approximately square components at several exposures.
+ for(const cutoff of [85,135,180]){
+ seen.fill(0);
+ for(let i=0;i<w*h;i++){
+ if(seen[i]||gray[i]>=cutoff)continue;
+ let k=0,end=1,l=w,r=0,t=h,b=0,sx=0,sy=0;queue[0]=i;seen[i]=1;
+ while(k<end){
+ const p=queue[k++],x=p%w,y=(p/w)|0;
+ sx+=x;sy+=y;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+ for(const q of [p-1,p+1,p-w,p+w])if(!seen[q]&&gray[q]<cutoff){seen[q]=1;queue[end++]=q}
+ }
+ const dx=r-l+1,dy=b-t+1;
+ if(dx>w*.018&&dx<w*.105&&dy/h>.013&&dy/h<.082&&dx/dy>.64&&dx/dy<1.56&&end>dx*dy*.60)
+ candidates.push([sx/end,sy/end,end]);
+ }
+ const pts=corners.map(([x,y])=>candidates.filter(([u,v])=>(x<500?u<w*.4:u>w*.6)&&(y<700?v<h*.33:v>h*.67)).sort((a,b)=>b[2]-a[2])[0]);
+ if(pts.every(Boolean)&&read(pts))return;
+ }
+ align();
+}
+function paint(){
+ pc.putImageData(source,0,0);
+ pc.lineWidth=photo.width/230;pc.strokeStyle='#198cff';
+ for(const [x,y] of points){pc.beginPath();pc.arc(x,y,photo.width*.033,0,7);pc.stroke()}
+}
+function align(){
+ clearEntry();adjusting=true;points=[];paint();
+ $('message').textContent='Toque no centro dos quadrados pretos, começando no alto à esquerda e seguindo em sentido horário.';
+ $('guide').textContent='1 de 4 • Superior esquerdo';
+}
+function read(pts){
+ const xy=project(pts),{gray,width:w,height:h}=source;
+ function mean(x,y,r){
+ let sum=0,count=0;
+ for(let a=-r;a<=r;a+=2)for(let b=-r;b<=r;b+=2){
+ if(a*a+b*b>r*r)continue;
+ let [u,v]=xy(x+a,y+b);u=Math.round(u);v=Math.round(v);
+ if(!(u>=0&&u<w&&v>=0&&v<h))return NaN;
+ sum+=gray[v*w+u];count++;
+ }
+ return sum/count;
+ }
+ if(![...signature()].every((bit,i)=>{
+ const x=200+30*i,white=mean(x,1309,6),dark=mean(x,1340,6);
+ return white>75&&(bit==='1'?dark<white*.59:dark>white*.8);
+ }))return false;
+ const picks=[],status=[];
+ for(let i=0;i<n;i++){
+ let hits='',weak=false;
+ for(let j=0;j<5;j++){
+ const [x,y]=pos(i,j),white=(mean(x-34,y,7)+mean(x+34,y,7))/2;
+ const darkness=1-mean(x,y,10)/white;
+ if(!Number.isFinite(darkness)||white<85) return false;
+ if(darkness>.5)hits+=letters[j];else if(darkness>.14)weak=true;
+ }
+ picks.push(!weak&&hits.length===1?hits:'?');
+ status.push(weak?'Marca fraca':hits.length>1?'Dupla '+hits:hits.length?'':'Em branco?');
+ }
+ points=pts;adjusting=false;paint();
+ for(let i=0;i<n;i++)if(picks[i]!=='?'){
+ const [x,y]=xy(...pos(i,letters.indexOf(picks[i])));
+ pc.beginPath();pc.arc(x,y,w*.021,0,7);pc.stroke();
+ }
+ $('guide').textContent='Os anéis azuis indicam as alternativas lidas. Confira o alinhamento.';
+ $('message').textContent='Leitura preliminar • '+picks.filter(x=>x==='?').length+' de '+n+' para resolver.';
+ entry(picks,status);return true;
+}
+photo.onclick=event=>{
+ if(!adjusting)return;
+ const rect=photo.getBoundingClientRect();
+ points.push([(event.clientX-rect.left)*photo.width/rect.width,(event.clientY-rect.top)*photo.height/rect.height]);paint();
+ if(points.length===4){
+ if(!read(points)){align();$('message').textContent='Código não reconhecido. Confira a prova, a orientação e a nitidez. Tente os cantos de novo ou digite as respostas.'}
+ }else $('guide').textContent=(points.length+1)+' de 4 • '+['','Superior direito','Inferior direito','Inferior esquerdo'][points.length];
+};
+$('align').onclick=align;
+function clearEntry(){
+ answers=[];$('entry').hidden=true;$('empty').hidden=false;$('checked').checked=false;$('review').replaceChildren();$('save').disabled=true;
+}
+function reset(){
+ version++;clearEntry();source=null;adjusting=false;photo.hidden=$('align').hidden=true;
+ photo.width=1;$('message').textContent=$('guide').textContent=$('student').value='';
+}
+function loadImage(img){
+ const scale=Math.min(1,1600/Math.max(img.width,img.height));
+ photo.width=img.width*scale;photo.height=img.height*scale;
+ pc.fillStyle='#fff';pc.fillRect(0,0,photo.width,photo.height);pc.drawImage(img,0,0,photo.width,photo.height);
+ source=pc.getImageData(0,0,photo.width,photo.height);
+ photo.hidden=$('align').hidden=false;analyze();
+}
+for(const [button,input] of [['camera','cam'],['choose','upload']]){
+ $(button).onclick=()=>$(input).click();
+ $(input).onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ reset();const stamp=version,url=URL.createObjectURL(file);
+ try{
+ const img=new Image();img.src=url;await img.decode();if(stamp===version)loadImage(img);
+ }catch{if(stamp===version)$('message').textContent='Não consegui abrir a imagem. Tente JPG ou PNG.'}
+ finally{URL.revokeObjectURL(url)}
+ };
+}
+$('manual').onclick=()=>{reset();entry(Array(n).fill('?'),[])};
+function entry(picks,status){
+ clearEntry();answers=picks;$('entry').hidden=false;$('empty').hidden=true;
+ picks.forEach((a,i)=>{
+ const row=document.createElement('div');row.className='line';
+ row.innerHTML='<strong>'+(i+1)+'</strong><select aria-label="Questão '+(i+1)+'"></select><small>Gabarito '+key[i]+'</small><span class="badge"></span>';
+ const sel=row.querySelector('select');
+ for(const value of ['?',...letters,'-','*'])sel.add(new Option(({'?':status[i]||'Escolher','-':'Branco','*':'Dupla'})[value]||value,value));
+ sel.value=a;sel.onchange=()=>{answers[i]=sel.value;$('checked').checked=false;update()};
+ $('review').append(row);
+ });
+ update();
+}
+function grade(a){
+ const correct=a.reduce((s,x,i)=>s+Number(key[i]===x),0);
+ return {correct,score:Math.round((total*100)*correct/n+1e-8)/100};
+}
+function update(){
+ const missing=answers.filter(a=>a==='?').length;
+ $('review').querySelectorAll('span').forEach((el,i)=>{
+ const a=answers[i];el.textContent=a==='?'?'Revisar':a===key[i]?'Acerto':'Zero';el.className='badge'+(a===key[i]?'':' warn');
+ });
+ const g=grade(answers);
+ $('score').textContent=missing?missing+' pendente(s)':g.correct+'/'+n+' acertos • Nota '+fmt(g.score);
+ $('save').disabled=!!missing||!$('checked').checked||!$('student').value.trim()||answers.length!==n;
+}
+$('student').oninput=$('checked').onchange=update;
+function report(){
+ $('results').replaceChildren();$('csv').disabled=!records.length;
+ $('summary').textContent=records.length?records.length+' cartão(ões) • Média '+fmt(records.reduce((s,r)=>s+r.score,0)/records.length):'Nenhum cartão registrado.';
+ records.forEach((r,i)=>{
+ const tr=$('results').insertRow();
+ for(const v of [r.id,r.correct,n-r.correct,fmt(r.score),r.a.join(' ')])tr.insertCell().textContent=v;
+ const remove=document.createElement('button');remove.textContent='Excluir';remove.onclick=()=>{if(confirm('Excluir o registro de '+r.id+'?')){records.splice(i,1);report()}};
+ tr.insertCell().append(remove);
+ });
+ $('stats').textContent=records.length?'Acertos por questão • '+key.slice(0,n).map((a,i)=>'Q'+(i+1)+' '+Math.round(100*records.filter(r=>r.a[i]===a).length/records.length)+'%').join(' · '):'';
+}
+$('save').onclick=()=>{
+ const id=$('student').value.trim();
+ if(records.some(r=>r.id.toUpperCase()===id.toUpperCase()))return alert('Código já registrado. Verifique o aluno.');
+ records.push({id,a:answers.slice(),...grade(answers)});report();reset();$('message').textContent='Registro salvo nesta sessão. Próximo cartão!';$('work').scrollIntoView();
+};
+$('csv').onclick=()=>{
+ const rows=[['Avaliação','Código','Acertos','Erros','Nota','Total',...Array.from({length:n},(_,i)=>'Q'+(i+1))],...records.map(r=>[title,r.id,r.correct,n-r.correct,fmt(r.score),fmt(total),...r.a])];
+ const quote=v=>'"'+String(v).replace(/^[\s]*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
+ const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='corrige-facil.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+function begin(){
+ reset();records=[];report();$('work').hidden=false;$('setup').hidden=true;
+ $('exam').textContent=(demo?'DEMONSTRAÇÃO • ':'')+title+' • '+n+' questões • '+fmt(total)+' pontos';
+ $('work').scrollIntoView();
+}
+$('start').onclick=begin;
+$('sample').onclick=()=>{
+ backup=key;demo=true;key=[...'ABCDEABCDE'];n=10;total=10;title='Exemplo • Ciências';begin();
+ draw([... 'ABCDAABC','DE','']);loadImage(paper);$('student').value='Teste 01';update();
+};
+$('back').onclick=()=>{
+ if((records.length||answers.length)&&!confirm('Voltar apaga a leitura e os resultados desta sessão. Já exportou o que precisa?'))return;
+ if(demo)key=backup;demo=false;reset();records=[];report();$('work').hidden=true;$('setup').hidden=false;setup();window.scrollTo(0,0);
+};
+window.addEventListener('beforeunload',e=>{if(records.length){e.preventDefault();e.returnValue=''}});
+</script></html>

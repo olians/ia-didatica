@@ -58,6 +58,7 @@ function update(){
   [...byId('scenes').children].forEach((card,i)=>{
     const scene=project.scenes[i], timing=times[i];
     card.querySelector('.time').textContent=timing.label;
+    card.setOpen(scene===expanded);
     const notes=['Estimativa de fala · '+timing.estimate+' s'];
     if(scene.tempo && scene.tempo<timing.estimate) notes.push('Fala pode ultrapassar a cena');
     if(scene.tela.length>50) notes.push('Texto longo para leitura');
@@ -72,7 +73,9 @@ async function readImage(file){
   try { image.src=url; await image.decode(); return image; }
   finally { URL.revokeObjectURL(url); }
 }
+let expanded;
 function render(){
+  if(!project.scenes.includes(expanded))expanded=project.scenes[0];
   byId('title').value=project.title;
   byId('pace').value=project.pace;
   byId('scenes').replaceChildren();
@@ -129,6 +132,28 @@ function render(){
       };
       if(key==='tempo')field.onchange=()=>field.value=scene.tempo||'';
     });
+    const toggle=document.createElement('button');
+    toggle.className='sceneToggle';
+    function setOpen(open){
+      card.classList.toggle('folded',!open);
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.textContent='Cena '+(i+1)+' · '+card.querySelector('.time').textContent+(open?'  −':'  +');
+    }
+    toggle.onclick=()=>{
+      expanded=expanded===scene?null:scene;
+      [...byId('scenes').children].forEach((item,j)=>item.setOpen(project.scenes[j]===expanded));
+      card.scrollIntoView({block:'start'});
+    };
+    card.setOpen=setOpen;
+    const steps=document.createElement('div');
+    steps.className='sceneSteps';
+    for(const [label,j] of [['← Anterior',i-1],['Próxima →',i+1]]){
+      if(!project.scenes[j])continue;
+      const jump=document.createElement('button');jump.textContent=label;
+      jump.onclick=()=>{const target=byId('scenes').children[j].firstElementChild;target.click();target.focus({preventScroll:true})};
+      steps.append(jump);
+    }
+    card.prepend(toggle);card.append(steps);
     byId('scenes').append(card);
   });
   update();
@@ -147,7 +172,7 @@ tabs.forEach((button,i)=>button.onclick=()=>show(i));
 byId('title').oninput=e=>{project.title=e.target.value;save();};
 byId('pace').onchange=e=>{project.pace=Number(e.target.value);update();if(!byId('board').hidden)storyboard();if(!byId('tasks').hidden)checklist();};
 byId('add').onclick=()=>{
-  project.scenes.push(fromValues([]));
+  expanded=fromValues([]);project.scenes.push(expanded);
   render();
   byId('scenes').lastChild.querySelector('textarea').focus();
 };
@@ -185,7 +210,7 @@ function storyboard(){
       frame.replaceChildren(img);
     }
     const edit=node('button','Editar cena '+(i+1));
-    edit.onclick=()=>{show(0);byId('scenes').children[i].scrollIntoView({block:'center'});};
+    edit.onclick=()=>{show(0);expanded=null;byId('scenes').children[i].firstElementChild.click();};
     figure.append(frame,node('b',times[i].label),node('p',scene.visual),node('p',scene.tela),edit);
     board.append(figure);
   });

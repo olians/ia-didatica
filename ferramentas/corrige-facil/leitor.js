@@ -84,7 +84,7 @@ $('again').onclick=()=>{
  title=name;total=+value.value;
  $('titleField').value=title;$('valueField').value=total;
  $('exam').textContent=title+' • '+n+' questões • '+fmt(total)+' pontos';
- clearEntry();analyze();
+ persist();clearEntry();analyze();
 };
 function analyze(){
  otherCode='';centers=[]; $('retry').hidden=true;
@@ -206,7 +206,40 @@ for(const [button,input] of [['camera','cam'],['choose','upload']]){
  };
 }
 $('manual').onclick=()=>{reset();entry(Array(n).fill('?'),[])};
+// Sample the original image along the printed row, including perspective.
+function strip(i){
+ const map=project(points), canvas=document.createElement('canvas');
+ canvas.width=660;canvas.height=44;canvas.className='strip';
+ canvas.setAttribute('aria-label','Marcas da questão '+(i+1)+' de A até E');
+ const c=canvas.getContext('2d'), pixels=c.createImageData(660,44);
+ for(let y=0;y<44;y++)for(let x=0;x<660;x++){
+   const [u,v]=map(185+x,pos(i,0)[1]+y-22);
+   const k=(Math.round(v)*source.width+Math.round(u))*4;
+   pixels.data.set(source.data.subarray(k,k+4),(y*660+x)*4);
+ }
+ c.putImageData(pixels,0,0);
+ return canvas;
+}
+let lastDoubt=-1;
+$('doubt').onclick=()=>{
+ for(let step=1;step<=n;step++){
+   const i=(lastDoubt+step)%n;
+   if(answers[i]!=='?')continue;
+   lastDoubt=i;
+   const row=$('review').children[i];
+   row.querySelector('select').focus({preventScroll:true});
+   row.scrollIntoView({block:'center'});break;
+ }
+};
+$('seeCard').onclick=()=>{
+ const canvas=$('magnified');
+ canvas.width=photo.width;canvas.height=photo.height;
+ canvas.getContext('2d').drawImage(photo,0,0);
+ $('cardView').showModal();
+};
+$('cardView').onclose=()=>{$('magnified').width=1};
 function entry(picks,status){
+ lastDoubt=-1;$('seeCard').hidden=!source;
  clearEntry();answers=picks;$('entry').hidden=false;$('empty').hidden=true;
  picks.forEach((a,i)=>{
  const row=document.createElement('div');row.className='line';
@@ -214,6 +247,7 @@ function entry(picks,status){
  const sel=row.querySelector('select');
  for(const value of ['?',...letters,'-','*'])sel.add(new Option(({'?':status[i]||'Escolher','-':'Branco','*':'Dupla'})[value]||value,value));
  sel.value=a;sel.onchange=()=>{answers[i]=sel.value;$('checked').checked=false;update()};
+ if(source && a==='?')row.append(strip(i));
  $('review').append(row);
  });
  update();
@@ -224,6 +258,7 @@ function grade(a){
 }
 function update(){
  const missing=answers.filter(a=>a==='?').length;
+ $('doubt').hidden=!missing||!source; $('reviewTools').hidden=!source;
  $('review').querySelectorAll('span').forEach((el,i)=>{
  const a=answers[i];el.textContent=a==='?'?'Revisar':a===key[i]?'Acerto':'Zero';el.className='badge'+(a===key[i]?'':' warn');
  });
@@ -232,7 +267,25 @@ function update(){
  $('save').disabled=!!missing||!$('checked').checked||!$('student').value.trim()||answers.length!==n;
 }
 $('student').oninput=$('checked').onchange=update;
+const sessionKey='ia-correcao';
+function persist(){
+ if(demo)return;
+ try{
+  if($('remember').checked){
+   sessionStorage.setItem(sessionKey,JSON.stringify({title,n,total,key:key.slice(0,n),records:records.map(({id,a})=>({id,a}))}));
+   $('memoryNote').textContent='Cópia nesta aba com gabarito, identificação e respostas registradas. Sem fotos. Desmarque para apagar.';
+  }else{
+   sessionStorage.removeItem(sessionKey);
+   $('memoryNote').textContent='Opção para uso pessoal. Prefira códigos e exporte antes de sair.';
+  }
+ }catch{
+   $('remember').checked=false;
+   $('memoryNote').textContent='Não foi possível atualizar a cópia. Exporte o CSV e limpe os dados do site ao terminar.';
+ }
+}
+$('remember').onchange=persist;
 function report(){
+ persist();
  $('results').replaceChildren();$('csv').disabled=!records.length;
  $('summary').textContent=records.length?records.length+' cartão(ões) • Média '+fmt(records.reduce((s,r)=>s+r.score,0)/records.length):'Nenhum cartão registrado.';
  records.forEach((r,i)=>{
@@ -254,19 +307,43 @@ $('csv').onclick=()=>{
  const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
  const link=document.createElement('a');link.href=url;link.download='corrige-facil.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
-function begin(){
+function begin(restoring=false){
+ if(!demo&&!restoring&&!$('recovery').hidden&&!confirm('Uma nova avaliação apaga a cópia anterior desta aba. Continuar?'))return;
+ if(!demo)$('recovery').hidden=true;
+ $('rememberBox').hidden=$('memoryNote').hidden=demo;
+ $('remember').checked=restoring;
  reset();records=[];report();$('work').hidden=false;$('setup').hidden=true;
  $('exam').textContent=(demo?'DEMONSTRAÇÃO • ':'')+title+' • '+n+' questões • '+fmt(total)+' pontos';
  $('work').scrollIntoView();
 }
-$('start').onclick=begin;
+$('start').onclick=()=>begin();
+try{
+ const stored=JSON.parse(sessionStorage.getItem(sessionKey));
+ if(stored){
+  $('recovery').hidden=false;
+  $('discard').onclick=()=>{
+    if(confirm('Apagar a cópia desta aba?')){sessionStorage.removeItem(sessionKey);$('recovery').hidden=true}
+  };
+  $('resume').onclick=()=>{
+    if(!Number.isInteger(stored.n)||stored.n<1||stored.n>20||!(stored.total>0&&stored.total<=10000)||
+      !Array.isArray(stored.key)||stored.key.length!==stored.n||!stored.key.every(x=>/^[A-E]$/.test(x))||
+      !Array.isArray(stored.records)||!stored.records.every(r=>typeof r.id==='string'&&Array.isArray(r.a)&&r.a.length===stored.n&&r.a.every(x=>/^[A-E*-]$/.test(x)))){
+      alert('Cópia inválida.');return;
+    }
+    $('qty').value=stored.n;$('titleField').value=stored.title;$('valueField').value=stored.total;
+    key=stored.key;setup();if($('start').disabled)return;
+    begin(true);records=stored.records.map(({id,a})=>({id,a,...grade(a)}));report();
+    $('message').textContent='Avaliação recuperada. Confira os resultados da turma.';
+  };
+ }
+}catch{}
 $('sample').onclick=()=>{
  backup=key;demo=true;key=[...'ABCDEABCDE'];n=10;total=10;title='Exemplo • Ciências';begin();
  draw([... 'ABCDAABC','DE','']);loadImage(paper);$('student').value='Teste 01';update();
 };
 $('back').onclick=()=>{
  if((records.length||answers.length)&&!confirm('Voltar apaga a leitura e os resultados desta sessão. Já exportou o que precisa?'))return;
- if(demo)key=backup;demo=false;reset();records=[];report();$('work').hidden=true;$('setup').hidden=false;setup();window.scrollTo(0,0);
+ if(demo)key=backup; $('remember').checked=false;reset();records=[];report();demo=false;$('work').hidden=true;$('setup').hidden=false;setup();window.scrollTo(0,0);
 };
 window.addEventListener('beforeunload',e=>{if(records.length){e.preventDefault();e.returnValue=''}});
 

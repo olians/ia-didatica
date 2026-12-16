@@ -16,3 +16,9 @@
  .cf-destaque span {font-size:14px}
 }
 @media print{.cf-destaque{display:none}}
+@media(max-width:640px){
+ .cf-destaque{display:grid;grid-template-columns:1fr auto;padding:12px}
+ .cf-destaque strong{font-size:18px}
+ .cf-destaque span{font-size:13px}
+ .cf-destaque b{padding:12px 9px}
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="880" viewBox="0 0 840 880" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Dida — Curioso</title><desc id="descricao">Mascote IA Didática. Formas vetoriais editáveis, sem imagens incorporadas.</desc>
+<g id="expressao-02-curioso" transform="translate(40 40)"><g id="02-curioso-dida">
+  <g id="02-curioso-acento" fill="#66E5BC">
+    <path d="M167 143 C205 115 251 93 299 80 C318 74 336 88 341 108 C347 129 335 144 317 149 C270 162 228 183 209 200 C193 213 171 209 159 194 C147 179 150 156 167 143 Z"/>
+  </g>
+  <g id="02-curioso-sombra-interna" fill="#19253E">
+    <path d="M160 769 C222 786 274 752 290 693 C304 636 317 608 345 581 C374 551 419 548 453 573 C489 600 498 639 510 690 C524 749 570 787 640 769 L656 696 C633 610 585 510 508 470 C441 435 360 435 291 470 C216 510 168 610 144 696 Z"/>
+  </g>
+  <g id="02-curioso-corpo" fill="#F5F7FB">
+    <path d="M400 185 C508 185 575 231 616 315 C657 401 692 539 710 642 C727 740 674 771 638 769 C581 769 559 726 547 669 C525 563 485 497 400 497 C315 497 275 563 253 669 C241 726 219 769 162 769 C126 771 73 740 90 642 C108 539 143 401 184 315 C225 231 292 185 400 185 Z"/>
+  </g>
+  <g id="02-curioso-play" fill="#66E5BC">
+    <path d="M358 640 C358 626 371 619 383 626 L450 665 C462 672 462 685 450 692 L383 730 C371 737 358 730 358 716 Z"/>
+  </g>
+  <g id="02-curioso-rosto" fill="#19253E"><circle id="02-curioso-olho-esquerdo" cx="305" cy="372" r="31"/><path id="02-curioso-olho-direito" d="M469 363 C465 351 469 339 477 331 C486 322 501 321 511 327 C522 333 528 346 525 359 C524 365 521 369 515 368 C500 365 486 367 477 370 C472 372 470 368 469 363 Z"/><path id="02-curioso-boca" d="M395 407 C407 393 425 389 438 394" fill="none" stroke="#19253E" stroke-width="14" stroke-linecap="round"/></g>
+</g></g>
+</svg>

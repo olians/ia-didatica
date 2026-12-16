@@ -70,3 +70,12 @@ article,figure{break-inside:avoid}
 }
 .thumb{min-height:0}.cols>*{min-width:0} .thumb span{overflow:hidden;max-height:180px} @media(max-width:390px){nav{display:grid;grid-template-columns:1fr 1fr}}
 header .tools-link { font-size: 15px; min-height: 44px; letter-spacing: normal; color: #2449cf; }
+.sceneToggle,.sceneSteps{display:none}
+@media screen and (max-width:760px){
+ #scenes article{scroll-margin-top:116px;margin-bottom:8px;padding:8px}
+ #scenes .sceneToggle{display:block;text-align:left;width:100%;background:#eef2ff;color:#2845b4}
+ #scenes .sceneSteps{display:flex;justify-content:space-between;gap:6px;margin-top:12px}
+ #scenes .folded>:not(.sceneToggle){display:none}
+ #scenes article>.row:first-of-type{margin:10px 0}
+ #scenes article>.row:first-of-type b,#scenes .time{display:none}
+}

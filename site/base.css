@@ -1,3 +1,4 @@
+@import url("/site/mobile.css");
 body header.mast, .foot {
   width:100%; max-width:none; margin:0; padding:0; display:block;
   color:#122145; background:white; font:16px/1.45 system-ui,sans-serif;

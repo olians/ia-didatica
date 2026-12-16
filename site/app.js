@@ -7,6 +7,7 @@ try {
   const ids = JSON.parse(localStorage.getItem('ia-favoritos'));
   if (Array.isArray(ids)) atividades.filter(a => ids.includes(a.id)).forEach(a => saved.add(a.id));
 } catch {}
+const drafts = new Map();
 let onlySaved = false;
 let category = 'Todos';
 let timer;
@@ -96,6 +97,7 @@ $('importData').onchange = async event => {
 const searchIndex = atividades.map(a => normalize([a.category,a.title,a.template,a.tags].join(' ')));
 $('clear').onclick = () => { resetView(false); $('search').focus(); };
 function render() {
+  $('topicFilter').value = category;
   $('clear').hidden = !(onlySaved || category !== 'Todos' || $('search').value.trim());
   const query = normalize($('search').value.trim()).split(/\s+/);
   const list = atividades.filter((a,i) => {
@@ -112,7 +114,9 @@ function render() {
   if (!list.length) {
     const reset = el('button','Ver todas as atividades');
     reset.onclick = () => { resetView(false); $('search').focus(); };
-    cards.append(el('p', onlySaved && !saved.size ? 'Use o coração para guardar uma atividade.' : 'Nenhuma atividade encontrada.'),reset);
+    const dida = new Image(76,80); dida.src='/site/assets/dida.svg'; dida.alt='';
+    const hint=el('div','', 'empty-hint'); hint.append(dida,el('p', onlySaved && !saved.size ? 'Use o coração para guardar uma atividade.' : 'Tente uma palavra mais curta ou outra categoria.'));
+    cards.append(hint,reset);
   }
   $('more').hidden = list.length <= limit;
   for (const a of list.slice(0, limit)) {
@@ -166,13 +170,26 @@ for (const name of ['Todos',...new Set(atividades.map(a => a.category))]) {
     category = name;
     render(); };
   $('filters').append(button);
+  if(name!=='Todos') $('topicFilter').add(new Option(name,name));
 }
-$('saved').onclick = () => { resetView(!onlySaved); $('prompts').scrollIntoView(); $('prompts').focus({preventScroll:true}); };
+$('topicFilter').onchange = () => {
+  category=$('topicFilter').value; limit=pageSize; render();
+};
+function showSaved(value) {
+  resetView(value); $('prompts').scrollIntoView(); $('prompts').focus({preventScroll:true});
+}
+$('saved').onclick=()=>{
+  const hash=onlySaved?'#prompts':'#salvos';
+  history.replaceState(null,'',hash);showSaved(hash==='#salvos');
+  window.dispatchEvent(new Event('hashchange'));
+};
 $('search').oninput = () => { limit = pageSize; render(); };
 
 render();
 
 function route() {
+  if(location.hash==='#salvos')showSaved(true);
+  if(location.hash==='#prompts' && onlySaved)showSaved(false);
   const a = atividades.find(item => location.hash === '#atividade/' + item.id);
   if (!a) { if (panel.open) panel.close(); return; }
   for (const key of ['title','category','why','check','next']) $(key).textContent = a[key];
@@ -180,6 +197,7 @@ function route() {
   const fields = Array.from(a.template.matchAll(/\[([^\]]+)\]/g), ([,name],i) => {
     const label = el('label',name[0].toUpperCase()+name.slice(1));
     const input = document.createElement(['texto','prompt'].includes(name) ? 'textarea' : 'input');
+    input.value=drafts.get(a.id)?.[i] || '';
     input.placeholder = a.examples[i];
     input.oninput = update;
     label.append(input);
@@ -187,6 +205,7 @@ function route() {
     return input;
   });
   function update() {
+    drafts.set(a.id,fields.map(field=>field.value));
     const filled = fields.filter(field => field.value.trim()).length;
     $('progress').textContent = filled === fields.length ? 'Pronto para copiar ✓' :
       fields.length === 1 ? 'Preencha o campo ou use o exemplo.' : filled + ' de ' + fields.length + ' campos preenchidos';

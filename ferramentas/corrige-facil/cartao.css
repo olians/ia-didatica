@@ -39,3 +39,21 @@ html:has(#tutorial[open]){overflow:hidden}
 header .home-link{display:inline-flex;align-items:center;gap:10px;margin:0;color:inherit;font:inherit;min-height:44px;line-height:1.2;border-radius:6px}
 header .home-link:focus-visible{outline:3px solid #3454d1;outline-offset:3px}
 @media(max-width:430px){header div{padding:12px 14px;font-size:18px}header .home-link{gap:6px}header .home-link svg{width:32px}}
+#review .line{flex-wrap:wrap;scroll-margin:120px 0}
+#review .strip{width:100%;height:auto;border-radius:5px}
+#cardView{padding:12px;width:min(94vw,800px);max-width:95vw;border:0;border-radius:18px}
+#cardView::backdrop{background:#14243da8}
+#cardView div{overflow:auto;max-height:70dvh}
+#cardView canvas{min-width:600px}
+#reviewTools,#gradeBar{background:white;padding:8px 0;gap:6px}
+#score{font-size:16px;margin:0}
+#memoryNote{font-size:14px}
+#recovery{padding:12px;background:#ebf1ff;border-radius:14px;margin-bottom:12px}
+@media screen and (max-width:760px){
+ #reviewTools,#gradeBar{position:sticky;z-index:2;justify-content:space-between;box-shadow:0 0 0 4px white}
+ #reviewTools{top:0}
+ #gradeBar{bottom:0;border-top:1px solid #dde4f3;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+ #gradeBar button,#reviewTools button{font-size:14px;padding:9px}
+ #entry label{scroll-margin-bottom:105px}
+}
+#remember{display:inline;vertical-align:middle;width:22px;min-height:22px;margin:0 5px 0 0}

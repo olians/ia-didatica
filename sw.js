@@ -1,10 +1,10 @@
-const cacheName = 'ia-didatica-5';
+const cacheName = 'ia-didatica-6';
 const siteVersion = 'radar4';
 const activitiesVersion = '40';
 const courseVersion = '2';
 const essentials = [
   '/', '/offline/', `/site/style.css?v=${siteVersion}`, '/site/base.css',
-  '/site/base.js', '/site/copiar.js', `/site/atividades.js?v=${activitiesVersion}`,
+  '/site/base.js', '/site/mobile.css', '/site/assets/dida.svg', '/site/copiar.js', `/site/atividades.js?v=${activitiesVersion}`,
   `/site/app.js?v=${siteVersion}`, '/site/assets/simbolo.svg'
 ];
 const secondary = [

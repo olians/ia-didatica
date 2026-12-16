@@ -42,6 +42,7 @@
 <details class="mobile"><summary>Menu</summary><nav class="menu" aria-label="Principal"><a href="/ferramentas/">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav></details>
 </div></header>
 <main id="conteudo">
+<aside class="wrap" id="recent-tools" hidden><b>Usadas recentemente</b><button>Limpar</button><div></div></aside>
 <div class="wrap"><a href="/ferramentas/corrige-facil/" class="cf-destaque">
 <svg aria-hidden="true" viewBox="0 0 44 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="3" width="34" height="42" rx="5"/><path d="M13 13h17M13 22h8M13 31l5 5 13-13"/></svg>
 <span><strong>Corrige Fácil</strong><small>BETA</small><span>Corrija provas por foto e exporte as notas da turma. Sem cadastro.</span></span>
@@ -65,27 +66,8 @@
 </div></div>
 </section>
 <section class="wrap" id="ferramentas" aria-labelledby="quick-title">
-<div class="row"><h2 id="quick-title">Ferramentas rápidas</h2><a href="/ferramentas/">Buscar ferramentas →</a></div>
+<div class="row"><h2 id="quick-title">Ferramentas rápidas</h2><a href="/ferramentas/">Ver todas as ferramentas →</a></div>
 <div class="pathways"><a href="/professores/">Modo professor →</a><a href="/desafio/">Desafio de 7 dias →</a><a href="/conferir/">Confira esta resposta →</a></div>
-<h3>Atividades e diplomas para imprimir</h3>
-<div class="quick-tools">
-<a href="/ferramentas/caca-palavras/">
-    <span class="tool-icon" aria-hidden="true">AB</span>
-    <strong>Gerador de Caça-Palavras</strong>
-    <span>Crie grades com suas palavras e baixe o gabarito separado.</span>
-  </a>
-<a href="/ferramentas/diploma-em-massa/">
-    <span class="tool-icon" aria-hidden="true">✧</span>
-    <strong>Diploma em Massa</strong>
-    <span>Cole a lista da turma e gere um diploma por aluno.</span>
-  </a>
-<a href="/ferramentas/caligrafia-magica/">
-    <span class="tool-icon" aria-hidden="true">Aa</span>
-    <strong>Caligrafia Mágica</strong>
-    <span>Monte folhas com nomes, letras pontilhadas e linhas de treino.</span>
-  </a>
-</div>
-<h3>Criar e preparar materiais</h3>
 <div class="quick-tools">
   <a href="/ferramentas/limpa-xerox/">
     <span class="tool-icon" aria-hidden="true">✦</span>
@@ -108,35 +90,16 @@
     <span>Organize fotos e anotações em um arquivo.</span>
   </a>
 </div>
-<h3>Utilidades do dia a dia</h3>
-<div class="quick-tools">
-  <a href="/ferramentas/quanto-rende/">
-    <span class="tool-icon math" aria-hidden="true">÷</span>
-    <strong>Quanto rende?</strong>
-    <span>Calcule porções e quantidades.</span>
-  </a>
-  <a href="/ferramentas/derrote-o-chefe/">
-    <span class="tool-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 8 4-4M18 8l3-3"/></svg></span>
-    <strong>Derrote o Chefe</strong>
-    <span>Comece uma tarefa com um sprint de foco.</span>
-  </a>
-  <a href="/ferramentas/quanto-custa-em-vida/">
-    <span class="tool-icon math" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 3h16M4 21h16M6 3v4l5 5-5 5v4M18 3v4l-5 5 5 5v4M9 18h6"/></svg></span>
-    <strong>Quanto Custa em Vida?</strong>
-    <span>Veja o preço de uma compra em horas de trabalho.</span>
-  </a>
-</div>
 </section>
 <section id="prompts" tabindex="-1"><div class="wrap">
 <span class="label">BIBLIOTECA DE PROMPTS</span>
 <h2>O que você quer fazer?</h2>
 <a class="link" href="/prompts/">Ver todos os prompts por tema →</a>
 <div class="daily"><strong>Prompt do dia</strong><a id="daily" href="/prompts/estudo/">Entender um assunto →</a></div>
-<details id="backup"><summary>Transferir favoritos e progresso</summary>
-<p>Baixe seus favoritos e missões concluídas. Ao importar, eles serão somados aos deste aparelho.</p>
-<button id="exportData">Baixar arquivo</button><label>Importar arquivo JSON<input type="file" id="importData" accept=".json,application/json"></label><p id="backupStatus" role="status"></p></details>
+
 <label class="sr" for="search">Buscar atividades</label>
 <input id="search" type="search" placeholder="Buscar por tema ou tarefa" maxlength="120">
+<select id="topicFilter" aria-label="Filtrar por categoria"><option value="Todos">Todas as categorias</option></select>
 <div id="filters" role="group" aria-label="Categorias"></div>
 <div class="row"><p id="count" role="status"></p><button hidden id="clear">Limpar filtros</button></div>
 <div id="cards" class="grid"><!-- biblioteca -->
@@ -222,6 +185,9 @@
 <h3><a href="/prompts/publicacao/">Reaproveitar um conteúdo</a></h3><p>Cada canal pede um ritmo de leitura diferente.</p></article>
 <!-- fim biblioteca --></div>
 <button id="more" hidden>Mostrar mais atividades</button>
+<details id="backup"><summary>Transferir favoritos e progresso</summary>
+<p>Baixe seus favoritos e missões concluídas. Ao importar, eles serão somados aos deste aparelho.</p>
+<button id="exportData">Baixar arquivo</button><label>Importar arquivo JSON<input type="file" id="importData" accept=".json,application/json"></label><p id="backupStatus" role="status"></p></details>
 <noscript>Ative o JavaScript para personalizar os prompts. Você pode abrir os modelos abaixo e copiar o texto manualmente.</noscript>
 </div>
 </section>

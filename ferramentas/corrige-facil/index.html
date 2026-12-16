@@ -31,7 +31,7 @@
 </script>
 <link rel="canonical" href="https://iadidatica.app/ferramentas/corrige-facil/">
 <link rel="icon" href="/site/assets/simbolo.svg">
-<link rel="stylesheet" href="cartao.css">
+<link rel="stylesheet" href="cartao.css"><link rel="stylesheet" href="/site/mobile.css"><script defer src="/site/base.js"></script>
 <header><div><a class="home-link" href="/" aria-label="IA Didática — Página inicial"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 75"><path fill="#3454D1" d="M8 66 25 25Q27 20 33 20H44Q49 20 46 27L30 65Z M35 66 57 16Q63 3 75 15L97 66H78L65 35 52 66Z"/><path fill="#65E6BD" d="M30 15 35 4H49Q55 4 52 10L49 16Z M61 48 76 57 61 66Z"/></svg> IA Didática</a> <a href="https://iadidatica.app/professores/">Área do professor ↗</a></div></header>
 <main>
 <div class="bar"><small>PARA PROFESSORES</small><span class="badge">Beta 0.3</span></div>
@@ -47,7 +47,7 @@
   <div id="videoSlot"></div>
   <a href="https://www.youtube.com/shorts/eRkh47Qz6Xc" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
 </dialog>
-<div id="setup"><button id="sample" class="primary">Testar com exemplo →</button><p>Veja como corrigir um cartão simulado sem imprimir. Seu gabarito fica preservado.</p><div class="grid">
+<div id="setup"><aside hidden id="recovery"><p>Há uma avaliação guardada nesta aba.</p><button id="resume">Retomar avaliação</button> <button id="discard">Apagar cópia</button></aside><button id="sample" class="primary">Testar com exemplo →</button><p>Veja como corrigir um cartão simulado sem imprimir. Seu gabarito fica preservado.</p><div class="grid">
 <article><h2>1. Prepare a avaliação</h2>
 <label>Nome da avaliação<input id="titleField" maxlength="42" value="Avaliação 1"></label>
 <div class="row"><label>Questões (1 a 20)<input id="qty" type="number" min="1" max="20" value="10"></label><label>Valor total<input id="valueField" type="number" min="0.01" max="10000" step=".01" value="10"></label></div>
@@ -62,7 +62,7 @@
 <small>Use um título diferente para cada versão da prova. Ao reabrir a ferramenta, repita o título, a quantidade, o valor e o gabarito.</small>
 </article></div></div>
 <section id="work" hidden>
-<div class="bar"><b id="exam"></b><button id="back">Voltar à configuração</button><button id="reprint">Imprimir cartão</button></div>
+<label id="rememberBox"><input type="checkbox" id="remember" autocomplete="off"> Recuperar nesta aba após recarregar</label><p id="memoryNote" role="status"></p><div class="bar"><b id="exam"></b><button id="back">Voltar à configuração</button><button id="reprint">Imprimir cartão</button></div>
 <div class="grid"><article><h2>2. Leia o cartão</h2>
 <p>Use o cartão desta avaliação, na vertical, sobre fundo claro. Enquadre a folha inteira com luz uniforme.</p>
 <div class="bar"><button id="camera" class="primary">Fotografar</button><button id="choose">Abrir imagem</button><button id="manual">Digitar respostas</button></div>
@@ -78,11 +78,13 @@
 <div id="empty">As respostas aparecerão aqui após a leitura.</div>
 <div id="entry" hidden><label>Nome ou número do aluno<input id="student" maxlength="40" placeholder="Ex. 7B-04" autocomplete="off"></label>
 <p>Compare com o original. Resolva as dúvidas escolhendo uma letra, em branco ou dupla. Brancas e duplas valem zero.</p>
-<div id="review"></div><h2 id="score" aria-live="polite"></h2>
+<div id="reviewTools" class="bar"><button id="seeCard">Ver cartão</button><button id="doubt">Próxima dúvida</button></div>
+<dialog id="cardView" aria-label="Cartão ampliado"><form method="dialog"><button>Fechar ×</button></form><div><canvas id="magnified"></canvas></div></dialog>
+<div id="review"></div>
 <label><input type="checkbox" id="checked"> Conferi o cartão e o gabarito.</label>
-<div class="bar"><button id="save" class="primary" disabled>Registrar e continuar</button></div></div></article></div>
+<div class="bar" id="gradeBar"><h2 id="score" aria-live="polite"></h2><button id="save" class="primary" disabled>Registrar e continuar</button></div></div></article></div>
 <article><h2>Resultados da turma</h2><p id="summary"></p><div class="scroll"><table><thead><tr><th>Aluno</th><th>Acertos</th><th>Erros</th><th>Nota</th><th>Respostas</th><th></th></tr></thead><tbody id="results"></tbody></table></div><p id="stats"></p><button id="csv">Baixar CSV</button></article>
 </section>
-<footer>Processamento local • Fotos e notas ficam apenas nesta sessão. Exporte o CSV antes de sair. Prefira códigos aos nomes dos alunos. Confira a leitura no papel antes de lançar as notas.</footer>
+<footer>Processamento local • Fotos ficam na memória da página. A recuperação opcional guarda gabarito, identificação e respostas registradas nesta aba. Exporte o CSV antes de sair. Prefira códigos aos nomes dos alunos. Confira a leitura no papel antes de lançar as notas.</footer>
 </main><img id="printable" alt="Cartão de respostas">
 <script src="leitor.js"></script></html>

@@ -1,6 +1,24 @@
 'use strict';
 // Mapa inverso do retângulo de saída para o quadrilátero original.
-function rectify(src, points) {
+// Recorta cada área apagada nos limites da folha antes de projetá-la.
+function clip(poly, corners){
+  for(let i=0;i<4;i++){
+    const [x,y]=corners[i], [u,v]=corners[(i+1)%4];
+    const side=([a,b])=>(u-x)*(b-y)-(v-y)*(a-x);
+    const next=[];
+    poly.forEach((a,j)=>{
+      const b=poly[(j+1)%poly.length], start=side(a), end=side(b);
+      if(start>=0) next.push(a);
+      if((start>=0)!==(end>=0)){
+        const t=start/(start-end);
+        next.push(a.map((n,k)=>n+t*(b[k]-n)));
+      }
+    });
+    poly=next;
+  }
+  return poly;
+}
+function rectify(src, points, masks) {
   const [a,b,c,d] = points.map(([x,y]) => [x*(src.width-1),y*(src.height-1)]);
   const dist = (p,q) => Math.hypot(p[0]-q[0],p[1]-q[1]);
   const w = Math.min(3000, Math.round(Math.max(dist(a,b),dist(c,d)))+1);
@@ -11,6 +29,18 @@ function rectify(src, points) {
   const det = x1*y2-x2*y1;
   if (!det || w<8 || h<8) throw Error();
   const g=(dx*y2-x2*dy)/det, k=(x1*dy-dx*y1)/det;
+  // Inverte a mesma transformação para manter as seleções alinhadas.
+  const bx=b[0]-a[0], by=b[1]-a[1], ex=d[0]-a[0], ey=d[1]-a[1];
+  const area=bx*ey-by*ex;
+  function project([u,v]){
+    const x=u*(src.width-1)-a[0], y=v*(src.height-1)-a[1];
+    const s=(x*ey-y*ex)/area/(1+g), t=(bx*y-by*x)/area/(1+k);
+    const z=1-g*s-k*t;
+    return [s/z,t/z];
+  }
+  const transform=list=>list.map(poly=>clip(poly,points).map(project)).filter(poly=>poly.length>=3);
+  masks.done=transform(masks.done);
+  masks.redo=transform(masks.redo);
   const result=new ImageData(w,h), data=src.data, stride=4*src.width;
   for(let y=0;y<h;y++) for(let x=0;x<w;x++){
     const u=x/(w-1), v=y/(h-1), z=1+g*u+k*v;
@@ -84,11 +114,11 @@ function clean({w,h,gray,bg},{white,sharp,noise,eco}){
 }
 
 let prepared;
-onmessage=({data:{image,points,options,id}})=>{
+onmessage=({data:{image,points,options,id,masks}})=>{
   try{
-    const page=points ? rectify(image,points) : null;
+    const page=points ? rectify(image,points,masks) : null;
     if(image) prepared=prepare(page||image);
     const result=clean(prepared,options);
-    postMessage({id,page,result},page?[page.data.buffer,result.data.buffer]:[result.data.buffer]);
+    postMessage({id,page,result,masks},page?[page.data.buffer,result.data.buffer]:[result.data.buffer]);
   }catch{postMessage({id,error:true});}
 };

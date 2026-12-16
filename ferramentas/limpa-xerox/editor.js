@@ -4,6 +4,102 @@ const before=get('before'), after=get('after'), sheet=get('sheet');
 const ctx=before.getContext('2d',{willReadFrequently:true});
 const original=document.createElement('canvas');
 let worker, serial=0, timer, corners, loading=false, demo=true;
+let masks={done:[],redo:[]}, cleanPage, drag=null, box=null;
+const eraser=get('eraser'), selection=get('selection');
+function renderPage(){
+  const out=after.getContext('2d');
+  out.putImageData(cleanPage,0,0);
+  out.fillStyle='#fff';
+  for(const polygon of masks.done){
+    out.beginPath();
+    polygon.forEach(([x,y])=>out.lineTo(x*after.width,y*after.height));
+    out.closePath();
+    out.fill();
+  }
+  const n=masks.done.length;
+  get('undo').disabled=!n;
+  get('redo').disabled=!masks.redo.length;
+  get('eraseCount').textContent=n===1?'1 área apagada':n+' áreas apagadas';
+  get('erase').textContent=n?'Apagar áreas ('+n+')':'Apagar áreas';
+}
+function eraseMode(active){
+  drag=box=null;
+  selection.hidden=true;
+  sheet.classList.toggle('erasing',active);
+  for(const id of ['compare','split','legend','controls']) get(id).hidden=active;
+  eraser.hidden=get('erasePanel').hidden=!active;
+  if(active){
+    eraser.focus({preventScroll:true});
+    get('stage').scrollIntoView({block:'nearest'});
+  }else if(masks.done.length){
+    bar.value=0;
+    bar.oninput();
+    statusText('Áreas apagadas no PDF e no PNG. Deslize para comparar.');
+  }
+}
+get('erase').onclick=()=>eraseMode(true);
+get('finish').onclick=()=>eraseMode(false);
+function historyStep(from,to){
+  if(!from.length) return;
+  to.push(from.pop());
+  renderPage();
+}
+get('undo').onclick=()=>historyStep(masks.done,masks.redo);
+get('redo').onclick=()=>historyStep(masks.redo,masks.done);
+function showBox(x,y,w,h){
+  box={x,y,w,h};
+  Object.assign(selection.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});
+  selection.hidden=false;
+}
+function commitBox(){
+  if(!box) return;
+  const {x,y,w,h}=box;
+  if(w*eraser.clientWidth>=2 && h*eraser.clientHeight>=2){
+    masks.done.push([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
+    masks.redo=[];
+    renderPage();
+  }
+  box=null;
+  selection.hidden=true;
+}
+function position(e){
+  const r=eraser.getBoundingClientRect();
+  return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(n=>Math.min(1,Math.max(0,n)));
+}
+eraser.onpointerdown=e=>{
+  if(!e.isPrimary || e.button!==0) return;
+  eraser.setPointerCapture(e.pointerId);
+  const [x,y]=position(e);
+  drag={x,y,id:e.pointerId};
+  showBox(x,y,0,0);
+};
+eraser.onpointermove=e=>{
+  if(drag?.id!==e.pointerId) return;
+  const [x,y]=position(e);
+  showBox(Math.min(x,drag.x),Math.min(y,drag.y),Math.abs(x-drag.x),Math.abs(y-drag.y));
+};
+eraser.onpointerup=e=>{
+  if(drag?.id!==e.pointerId) return;
+  eraser.onpointermove(e);
+  drag=null;
+  commitBox();
+};
+eraser.onlostpointercapture=eraser.onpointercancel=e=>{
+  if(drag?.id===e.pointerId){drag=box=null;selection.hidden=true;}
+};
+eraser.onkeydown=e=>{
+  if(e.key==='Escape'){eraseMode(false);return;}
+  if(drag) return;
+  if(e.key==='Enter'){commitBox();return;}
+  const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!dir) return;
+  e.preventDefault();
+  const {x,y,w,h}=box||{x:.4,y:.45,w:.2,h:.1};
+  const [dx,dy]=dir.map(n=>n*.01);
+  if(e.shiftKey) showBox(x,y,Math.max(.01,Math.min(1-x,w+dx)),Math.max(.01,Math.min(1-y,h+dy)));
+  else showBox(Math.max(0,Math.min(1-w,x+dx)),Math.max(0,Math.min(1-h,y+dy)),w,h);
+};
+
 const handles=['superior esquerdo','superior direito','inferior direito','inferior esquerdo'].map((name,i)=>{
   const el=document.createElement('button');
   el.className='handle';
@@ -62,7 +158,7 @@ bar.oninput=()=>{
   bar.setAttribute('aria-valuetext',bar.value+'% antes, '+(100-bar.value)+'% depois');
 };
 function busy(flag){
-  for(const id of ['save','png','apply','rotate','rectify','cancel']) get(id).disabled=flag;
+  for(const id of ['save','png','erase','apply','rotate','rectify','cancel']) get(id).disabled=flag;
 }
 function process(fresh=false,points=null){
   clearTimeout(timer);
@@ -71,7 +167,7 @@ function process(fresh=false,points=null){
   statusText('Limpando a folha…');
   if(fresh){
     worker?.terminate();
-    worker=new Worker('processar.js');
+    worker=new Worker('processar.js?v=2');
     worker.onerror=()=>{
       get('cancel').disabled=false;
       statusText('Não foi possível processar. Tente recarregar a página.');
@@ -86,13 +182,15 @@ function process(fresh=false,points=null){
       }
       const {page,result}=data;
       if(page){
+        masks=data.masks;
         before.width=page.width;before.height=page.height;
         ctx.putImageData(page,0,0);
         crop(false);
         resize();
       }
       after.width=result.width;after.height=result.height;
-      after.getContext('2d').putImageData(result,0,0);
+      cleanPage=result;
+      renderPage();
       after.hidden=false;
       busy(false);
       statusText('Pronto para imprimir em A4.');
@@ -107,7 +205,7 @@ function process(fresh=false,points=null){
   }
   const send=()=>{
     const image=fresh?ctx.getImageData(0,0,before.width,before.height):null;
-    worker.postMessage({id,image,points,options},image?[image.data.buffer]:[]);
+    worker.postMessage({id,image,points,options,masks:points?masks:null},image?[image.data.buffer]:[]);
   };
   if(fresh) send();
   else timer=setTimeout(send,100);
@@ -115,6 +213,8 @@ function process(fresh=false,points=null){
 get('settings').oninput=()=>process();
 get('defaults').onclick=()=>{get('settings').reset();process();};
 get('rotate').onclick=()=>{
+  const rotate=list=>list.map(poly=>poly.map(([x,y])=>[1-y,x]));
+  masks={done:rotate(masks.done),redo:rotate(masks.redo)};
   const copy=document.createElement('canvas');
   copy.width=before.width;copy.height=before.height;
   copy.getContext('2d').drawImage(before,0,0);
@@ -123,6 +223,9 @@ get('rotate').onclick=()=>{
   process(true);
 };
 function restore(){
+  masks={done:[],redo:[]};
+  cleanPage=null;
+  eraseMode(false);
   crop(false);
   before.width=original.width;before.height=original.height;
   ctx.drawImage(original,0,0);

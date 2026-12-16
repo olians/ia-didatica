@@ -52,3 +52,12 @@ section,aside{padding:14px}
 #choose{position:relative}
 #reset{font-size:12px}
 }
+
+#erase{margin-top:10px;background:#edf2ff}
+#eraser{position:absolute;inset:0;cursor:crosshair;touch-action:pinch-zoom;user-select:none}
+#selection{position:absolute;background:#ffffffad;outline:2px dashed #2449d2;pointer-events:none}
+#erasePanel p{margin:8px 0 12px}
+#erasePanel summary{font-size:13px;margin-top:8px}
+#erasePanel button{padding:8px 10px}
+#erasePanel button:disabled{cursor:default}
+#sheet.erasing #after{clip-path:none}

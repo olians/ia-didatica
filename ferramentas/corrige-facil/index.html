@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Corrige Fácil | Como corrigir provas pelo celular grátis | IA Didática</title>
 <meta name="description" content="Crie o gabarito, imprima o cartão de respostas e corrija provas por foto. Confira as notas e exporte a planilha da turma. Veja o tutorial de 48 segundos.">
 <meta property="og:title" content="Corrige Fácil | Como corrigir provas pelo celular grátis">
 <meta property="og:description" content="Crie o gabarito, imprima o cartão de respostas e corrija provas por foto. Confira as notas e exporte a planilha da turma. Veja o tutorial de 48 segundos.">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://i.ytimg.com/vi/eRkh47Qz6Xc/hqdefault.jpg">
+<meta property="og:image" content="https://iadidatica.app/site/assets/cards/corrige-facil.png">
 <meta property="og:url" content="https://iadidatica.app/ferramentas/corrige-facil/">
 <script type="application/ld+json">
 {
@@ -32,6 +32,14 @@
 <link rel="canonical" href="https://iadidatica.app/ferramentas/corrige-facil/">
 <link rel="icon" href="/site/assets/simbolo.svg">
 <link rel="stylesheet" href="cartao.css"><link rel="stylesheet" href="/site/mobile.css"><script defer src="/site/base.js"></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corrige Fácil • Corrija provas por foto e exporte as notas da turma.">
+<meta name="twitter:title" content="Corrige Fácil | Como corrigir provas pelo celular grátis">
+<meta name="twitter:description" content="Crie o gabarito, imprima o cartão de respostas e corrija provas por foto. Confira as notas e exporte a planilha da turma. Veja o tutorial de 48 segundos.">
+<meta name="twitter:image" content="https://iadidatica.app/site/assets/cards/corrige-facil.png">
+</head><body>
 <header><div><a class="home-link" href="/" aria-label="IA Didática — Página inicial"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 75"><path fill="#3454D1" d="M8 66 25 25Q27 20 33 20H44Q49 20 46 27L30 65Z M35 66 57 16Q63 3 75 15L97 66H78L65 35 52 66Z"/><path fill="#65E6BD" d="M30 15 35 4H49Q55 4 52 10L49 16Z M61 48 76 57 61 66Z"/></svg> IA Didática</a> <a href="https://iadidatica.app/professores/">Área do professor ↗</a></div></header>
 <main>
 <div class="bar"><small>PARA PROFESSORES</small><span class="badge">Beta 0.3</span></div>
@@ -49,7 +57,9 @@
 </dialog>
 <div id="setup"><aside hidden id="recovery"><p>Há uma avaliação guardada nesta aba.</p><button id="resume">Retomar avaliação</button> <button id="discard">Apagar cópia</button></aside><button id="sample" class="primary">Testar com exemplo →</button><p>Veja como corrigir um cartão simulado sem imprimir. Seu gabarito fica preservado.</p><div class="grid">
 <article><h2>1. Prepare a avaliação</h2>
-<label>Nome da avaliação<input id="titleField" maxlength="42" value="Avaliação 1"></label>
+<label><input type="checkbox" autocomplete="off" id="sharedMode"> Estou em um aparelho compartilhado</label>
+<small>Bloqueia a recuperação da nova avaliação nesta aba. Ao terminar, use “Encerrar e limpar”.</small>
+<label>Nome da avaliação<input autocomplete="off" id="titleField" maxlength="42" value="Avaliação 1"></label>
 <div class="row"><label>Questões (1 a 20)<input id="qty" type="number" min="1" max="20" value="10"></label><label>Valor total<input id="valueField" type="number" min="0.01" max="10000" step=".01" value="10"></label></div>
 <div class="bar"><b>Gabarito</b><small id="progress"></small></div>
 <div id="keyRows"></div>
@@ -83,8 +93,8 @@
 <div id="review"></div>
 <label><input type="checkbox" id="checked"> Conferi o cartão e o gabarito.</label>
 <div class="bar" id="gradeBar"><h2 id="score" aria-live="polite"></h2><button id="save" class="primary" disabled>Registrar e continuar</button></div></div></article></div>
-<article><h2>Resultados da turma</h2><p id="summary"></p><div class="scroll"><table><thead><tr><th>Aluno</th><th>Acertos</th><th>Erros</th><th>Nota</th><th>Respostas</th><th></th></tr></thead><tbody id="results"></tbody></table></div><p id="stats"></p><button id="csv">Baixar CSV</button></article>
+<article><h2>Resultados da turma</h2><p id="summary"></p><div class="scroll"><table><thead><tr><th>Aluno</th><th>Acertos</th><th>Erros</th><th>Nota</th><th>Respostas</th><th></th></tr></thead><tbody id="results"></tbody></table></div><p id="stats"></p><div class="bar"><button id="csv">Baixar CSV</button><button id="endSession" hidden>Encerrar e limpar</button></div></article>
 </section>
-<footer>Processamento local • Fotos ficam na memória da página. A recuperação opcional guarda gabarito, identificação e respostas registradas nesta aba. Exporte o CSV antes de sair. Prefira códigos aos nomes dos alunos. Confira a leitura no papel antes de lançar as notas.</footer>
+<footer><a href="/privacidade/#metricas">Privacidade e métricas</a> · Processamento local • Fotos ficam na memória da página. A recuperação opcional guarda gabarito, identificação e respostas registradas nesta aba. Exporte o CSV antes de sair. Prefira códigos aos nomes dos alunos. Confira a leitura no papel antes de lançar as notas.</footer>
 </main><img id="printable" alt="Cartão de respostas">
-<script src="leitor.js"></script></html>
+<script src="leitor.js?v=4"></script></body></html>

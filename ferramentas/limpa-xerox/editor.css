@@ -20,10 +20,10 @@ button:disabled{opacity:.5;cursor:wait}
 #png,small{margin-top:8px}
 small,#legend{display:flex;color:#506080;font-size:13px}
 #reset,.plain{border:none;padding:4px}
-#stage{background:#e8edfa radial-gradient(#ccd6ee 1px,transparent 1px) 0 0/14px 14px;border-radius:14px;padding:22px;margin:10px 0;display:grid;place-items:center}
+#stage{grid-template-columns:minmax(0,1fr);background:#e8edfa radial-gradient(#ccd6ee 1px,transparent 1px) 0 0/14px 14px;border-radius:14px;padding:22px;margin:10px 0;display:grid;place-items:center}
 #sheet{position:relative;box-shadow:0 4px 16px #17285326;--pos:50%;max-width:100%;min-width:0}
 canvas{display:block;width:100%}
-#after,#compare,#outline,#corners{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#after,#compare,#outline,#corners{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;margin:0}
 #after{clip-path:inset(0 0 0 var(--pos))}
 #split{position:absolute;left:var(--pos);top:0;bottom:0;width:3px;transform:translateX(-50%);background:#254bdd}
 #split span,.handle{position:absolute;border-radius:50%;background:#2449d2;border:3px solid white;box-shadow:0 2px 8px #14296044;transform:translate(-50%,-50%);color:white}
@@ -54,7 +54,7 @@ section,aside{padding:14px}
 }
 
 #erase{margin-top:10px;background:#edf2ff}
-#eraser{position:absolute;inset:0;cursor:crosshair;touch-action:pinch-zoom;user-select:none}
+#eraser{position:absolute;top:0;left:0;right:0;bottom:0;cursor:crosshair;touch-action:pinch-zoom;user-select:none}
 #selection{position:absolute;background:#ffffffad;outline:2px dashed #2449d2;pointer-events:none}
 #erasePanel p{margin:8px 0 12px}
 #erasePanel summary{font-size:13px;margin-top:8px}

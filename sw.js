@@ -1,15 +1,15 @@
-const cacheName = 'ia-didatica-6';
+const cacheName = 'ia-didatica-7';
 const siteVersion = 'radar4';
 const activitiesVersion = '40';
 const courseVersion = '2';
 const essentials = [
   '/', '/offline/', `/site/style.css?v=${siteVersion}`, '/site/base.css',
-  '/site/base.js', '/site/mobile.css', '/site/assets/dida.svg', '/site/copiar.js', `/site/atividades.js?v=${activitiesVersion}`,
+  '/site/base.js', '/site/busca.js', '/site/mobile.css', '/site/assets/dida.svg', '/site/copiar.js', `/site/atividades.js?v=${activitiesVersion}`,
   `/site/app.js?v=${siteVersion}`, '/site/assets/simbolo.svg'
 ];
 const secondary = [
   '/site/destaque-corrige.css', '/ferramentas/corrige-facil/',
-  '/ferramentas/corrige-facil/cartao.css', '/ferramentas/corrige-facil/leitor.js',
+  '/ferramentas/corrige-facil/cartao.css', '/ferramentas/corrige-facil/leitor.js?v=4',
   '/ferramentas/', '/site/pratica.css', '/site/pratica.js', '/desafio/',
   '/professores/', '/conferir/', `/site/percurso.js?v=${courseVersion}`,
   '/manifest.webmanifest', '/site/assets/icone-192.png', '/site/assets/icone-512.png'
@@ -20,7 +20,10 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     await cache.addAll(essentials);
-    await Promise.allSettled(secondary.map(path => cache.add(path)));
+    const connection = self.navigator.connection;
+    if (!connection?.saveData && !['slow-2g','2g'].includes(connection?.effectiveType)) {
+      await Promise.allSettled(secondary.map(path => cache.add(path)));
+    }
   })());
 });
 self.addEventListener('activate', event => {
@@ -37,7 +40,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET' || url.origin !== self.location.origin ||
       ['/robots.txt', '/sitemap.xml', '/llms.txt', '/feed.xml'].includes(url.pathname) ||
       (url.search && !/^\?v=[a-z0-9]+$/i.test(url.search)) ||
-      !['document','script','style','image','manifest'].includes(req.destination)) return;
+      !['document','script','style','image','manifest','worker'].includes(req.destination)) return;
   const network = fetch(req);
   event.waitUntil(network.then(async response => {
     if (response.ok && !response.redirected && response.status === 200) {

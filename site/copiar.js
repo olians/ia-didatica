@@ -32,6 +32,7 @@ async function copiarTexto(value, button) {
   links.hidden = false;
   links.firstChild.textContent = '';
   const copied = await copiarTexto(value);
+  if (copied) window.iaEvent?.('prompt_copy');
   links.firstChild.textContent = copied ? 'Copiado! Abra uma IA e cole o texto.' : 'Depois de copiar, cole o texto na IA que preferir.';
   links.scrollIntoView({block:'nearest'});
 }

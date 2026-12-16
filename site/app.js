@@ -110,12 +110,13 @@ function render() {
   for (const button of $('filters').children) button.setAttribute('aria-pressed', button.textContent === category && !(onlySaved && category === 'Todos'));
   $('count').textContent = (onlySaved ? 'Salvos · ' : '') + list.length + (list.length === 1 ? ' atividade' : ' atividades');
   const cards = $('cards');
-  cards.replaceChildren();
+  cards.textContent='';
   if (!list.length) {
+    // Os resultados de ferramentas são exibidos antes dos filtros.
     const reset = el('button','Ver todas as atividades');
     reset.onclick = () => { resetView(false); $('search').focus(); };
     const dida = new Image(76,80); dida.src='/site/assets/dida.svg'; dida.alt='';
-    const hint=el('div','', 'empty-hint'); hint.append(dida,el('p', onlySaved && !saved.size ? 'Use o coração para guardar uma atividade.' : 'Tente uma palavra mais curta ou outra categoria.'));
+    const hint=el('div','', 'empty-hint'); hint.append(dida,el('p', onlySaved && !saved.size ? 'Use o coração para guardar uma atividade.' : 'Nenhum prompt com esses filtros. Experimente outro tema.'));
     cards.append(hint,reset);
   }
   $('more').hidden = list.length <= limit;
@@ -193,7 +194,7 @@ function route() {
   const a = atividades.find(item => location.hash === '#atividade/' + item.id);
   if (!a) { if (panel.open) panel.close(); return; }
   for (const key of ['title','category','why','check','next']) $(key).textContent = a[key];
-  $('fields').replaceChildren();
+  $('fields').textContent='';
   const fields = Array.from(a.template.matchAll(/\[([^\]]+)\]/g), ([,name],i) => {
     const label = el('label',name[0].toUpperCase()+name.slice(1));
     const input = document.createElement(['texto','prompt'].includes(name) ? 'textarea' : 'input');
@@ -234,7 +235,7 @@ function route() {
 $('close').onclick = () => panel.close();
 panel.onclose = () => {
   if (location.hash.startsWith('#atividade/')) history.replaceState(null,'',location.pathname + '#prompts');
-  $('fields').replaceChildren();
+  $('fields').textContent='';
   $('preview').textContent = '';
 };
 window.addEventListener('hashchange',route);

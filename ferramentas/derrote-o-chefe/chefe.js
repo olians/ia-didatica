@@ -26,7 +26,7 @@ $('sound').onclick = () => {
       $('sound').disabled = true;
       return;
     }
-    audio ??= new AudioContext();
+    if (!audio) audio = new AudioContext();
     audio.resume();
   }
   sound = !sound;
@@ -40,6 +40,7 @@ function format(seconds) {
 }
 
 function finish(won) {
+  if (won) window.iaEvent?.('sprint_complete');
   clearInterval(interval);
   state = 'result';
   $('play').hidden = true;

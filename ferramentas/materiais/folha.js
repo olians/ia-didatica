@@ -140,6 +140,7 @@ function wrapWords(str,font,width){
       download(makePDF(images),document.querySelector('main').id+(solution?'-gabaritos':'')+'.pdf');
       status('PDF pronto. Confira seus downloads.');
     }catch{
+      window.iaEvent?.('pdf_error');
       status('Falha ao gerar o PDF. Experimente uma lista menor.',true);
     }finally{
       temp.width=temp.height=0;

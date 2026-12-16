@@ -8,6 +8,7 @@ function download(blob, name) {
   link.href = URL.createObjectURL(blob);
   link.download = name;
   link.click();
+  window.iaEvent?.(name.endsWith('.pdf') ? 'pdf_download' : 'image_download');
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
 }
 
@@ -173,7 +174,7 @@ function photos() {
     statusText('');
     get('editor').hidden = !pages.length;
     get('info').textContent = pages.length + (pages.length === 1 ? ' página' : ' páginas');
-    list.replaceChildren();
+    list.textContent='';
     pages.forEach((page, i) => {
       const row = document.createElement('li');
       const label = document.createElement('span');

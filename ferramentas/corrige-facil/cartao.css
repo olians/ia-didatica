@@ -35,3 +35,7 @@ html:has(#tutorial[open]){overflow:hidden}
  #videoSlot{height:calc(100vh - 116px);height:calc(100dvh - 116px);width:100%;aspect-ratio:auto}
 }
 @media print{#tutorial,#tutorial::backdrop{display:none!important}}
+
+header .home-link{display:inline-flex;align-items:center;gap:10px;margin:0;color:inherit;font:inherit;min-height:44px;line-height:1.2;border-radius:6px}
+header .home-link:focus-visible{outline:3px solid #3454d1;outline-offset:3px}
+@media(max-width:430px){header div{padding:12px 14px;font-size:18px}header .home-link{gap:6px}header .home-link svg{width:32px}}

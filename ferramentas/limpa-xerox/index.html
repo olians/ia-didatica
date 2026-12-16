@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limpa Xerox | Limpar foto de atividade e imprimir em PDF A4 | IA Didática</title>
+<meta name="description" content="Remova sombras, ajuste a perspectiva e deixe o fundo branco para imprimir atividades em PDF A4. Grátis, sem enviar a foto para um servidor.">
+<link rel="icon" href="/site/assets/simbolo.svg">
+<link rel="stylesheet" href="editor.css">
+<script defer src="../tools.js?v=2"></script>
+<script defer src="editor.js"></script>
+<link rel="canonical" href="https://iadidatica.app/ferramentas/limpa-xerox/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IA Didática">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Limpa Xerox | Limpar foto de atividade e imprimir em PDF A4 | IA Didática">
+<meta property="og:description" content="Remova sombras, ajuste a perspectiva e deixe o fundo branco para imprimir atividades em PDF A4. Grátis, sem enviar a foto para um servidor.">
+<meta property="og:url" content="https://iadidatica.app/ferramentas/limpa-xerox/">
+<meta property="og:image" content="https://iadidatica.app/site/assets/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IA Didática — Aprenda IA na prática">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Limpa Xerox | Limpar foto de atividade e imprimir em PDF A4 | IA Didática">
+<meta name="twitter:description" content="Remova sombras, ajuste a perspectiva e deixe o fundo branco para imprimir atividades em PDF A4. Grátis, sem enviar a foto para um servidor.">
+<meta name="twitter:image" content="https://iadidatica.app/site/assets/compartilhar.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Limpa Xerox | Limpar foto de atividade e imprimir em PDF A4 | IA Didática", "url": "https://iadidatica.app/ferramentas/limpa-xerox/", "inLanguage": "pt-BR", "description": "Remova sombras, ajuste a perspectiva e deixe o fundo branco para imprimir atividades em PDF A4. Grátis, sem enviar a foto para um servidor.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL"}}]}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/site/base.css">
+<script defer src="/site/base.js"></script>
+</head>
+<body>
+<a href="#limpa-xerox" class="jump">Pular para o conteúdo</a>
+<header class="mast"><div class="line">
+<a class="logo" href="/"><img src="/site/assets/simbolo.svg" alt="" width="40" height="30">IA Didática</a>
+<nav class="desktop menu" aria-label="Principal"><a href="/ferramentas/">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav>
+
+<details class="mobile"><summary>Menu</summary><nav class="menu" aria-label="Principal"><a href="/ferramentas/">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav></details>
+</div></header>
+<main id="limpa-xerox">
+<a class="back" href="/ferramentas/">← Ferramentas</a>
+<h1>Limpa Xerox</h1>
+<p>Transforme a foto de uma atividade em uma folha pronta para imprimir.</p>
+<div class="layout">
+<section aria-label="Comparação">
+<div class="row"><strong id="source">Atividade de exemplo</strong><button id="reset">Restaurar exemplo</button></div>
+<div id="stage">
+<div id="sheet">
+<canvas id="before"></canvas><canvas id="after"></canvas>
+<div id="split"><span>↔</span></div>
+<input type="range" id="compare" aria-label="Comparar antes e depois" value="50">
+<svg id="outline" hidden viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon/></svg>
+<div id="corners" hidden></div>
+</div>
+</div>
+<div id="legend"><b>Antes</b>Deslize para comparar<b>Depois</b></div>
+<div id="crop" hidden>
+<p>Arraste os quatro pontos até os cantos da folha. Com o teclado, use as setas.</p>
+<div class="row"><button id="cancel">Cancelar</button><button class="blue" id="apply">Aplicar perspectiva</button></div>
+</div>
+</section>
+<aside>
+<button class="blue wide" id="choose">＋ Escolher imagem</button>
+<input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden>
+<small>JPG, PNG ou WebP · Você também pode arrastar ou colar a foto aqui.</small>
+<p id="status" role="status"></p>
+<div id="controls">
+<div class="row"><button id="rotate">↻ Girar</button><button id="rectify">Ajustar perspectiva</button></div>
+<h2>Ajustes de impressão</h2>
+<form id="settings">
+<label>Fundo branco <output></output><input type="range" id="white" value="55"></label>
+<label>Nitidez das letras <output></output><input type="range" id="sharp" value="40"></label>
+<label>Redução de manchas <output></output><input type="range" id="noise" value="35"></label>
+<label class="check"><input id="eco" type="checkbox"> Economizar tinta</label>
+<button type="button" class="plain" id="defaults">Redefinir ajustes</button>
+</form>
+<button class="blue wide" id="save" disabled>↓ Baixar PDF A4</button>
+<button class="wide" id="png" disabled>Baixar imagem PNG</button>
+</div>
+</aside></div>
+<p><strong>Sua foto fica neste navegador.</strong> O processamento é local e em preto e branco.</p>
+<details><summary>Como preservar traços claros e desenhos?</summary><p>Diminua o fundo branco e a redução de manchas se o lápis ou as linhas finas sumirem. Para economizar tinta, o modo econômico clareia as áreas escuras. Confira o resultado antes de imprimir. Fotos desfocadas ou com reflexos podem precisar de uma nova captura.</p></details>
+<p>Para juntar várias páginas, baixe cada PNG e use <a href="/ferramentas/fotos-em-pdf/">Fotos em PDF</a>.</p>
+</main>
+<footer class="foot" id="sobre"><div class="line">
+<a href="/">IA Didática</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade e termos</a>
+<a href="/prompts/">Biblioteca de prompts</a><a href="/conferir/">Conferir resposta</a>
+<a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
+<a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
+<button hidden id="install">Instalar aplicativo</button>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Usamos Simple Analytics para contar visitas em parte do site.</p>
+<p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
+</div></footer>
+</body></html>

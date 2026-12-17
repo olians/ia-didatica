@@ -59,3 +59,11 @@ Código sob [MIT](LICENSE). Materiais sob [CC BY 4.0](CONTEUDO.md). Marca e logo
 - [Recibo de Transparência](https://iadidatica.app/ferramentas/recibo/) organiza uma declaração pessoal editável para copiar ou imprimir em PDF.
 
 As três ferramentas processam o conteúdo no navegador. Veja [como contribuir e testar](CONTRIBUTING.md).
+
+### Laboratório e desafio
+
+O [Laboratório de IA](https://iadidatica.app/laboratorio/) demonstra segmentação com vocabulário limitado, amostragem com pesos fictícios elevados a 1/T e janela de três mensagens. As simulações não reproduzem um modelo comercial. A trilha combina experiência, objetivo e tempo. Prepare o pacote de professores para acessar o laboratório offline. Algumas atividades vinculadas exigem acesso separado.
+
+O [desafio](https://iadidatica.app/desafio/) preserva as conclusões anteriores pelo número do dia. Textos são opcionais para quem já concluiu a missão. O armazenamento persistente dos registros é optativo. O PDF inclui os textos atuais e o certificado de participação. O backup JSON transfere apenas favoritos e progresso.
+
+Para validar localmente, execute tests/etapa3_smoke.py com Playwright, Chromium e PyMuPDF, seguindo a configuração de servidor em CONTRIBUTING.md. A sexta ficha da área de professores propõe uma aplicação de 25 minutos e feedback voluntário sem dados pessoais.

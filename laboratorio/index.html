@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de IA e trilhas de estudo | IA Didática</title>
+<meta name="description" content="Explore tokens, temperatura e contexto com o Dida. Escolha uma trilha de estudo em três perguntas, sem cadastro.">
+<link rel="icon" href="/site/assets/simbolo.svg">
+<link rel="stylesheet" href="/site/style.css?v=radar4">
+<link rel="stylesheet" href="/site/lab.css">
+<script defer src="/site/lab.js"></script>
+<link rel="canonical" href="https://iadidatica.app/laboratorio/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IA Didática">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Laboratório de IA e trilhas de estudo | IA Didática">
+<meta property="og:description" content="Explore tokens, temperatura e contexto com o Dida. Escolha uma trilha de estudo em três perguntas, sem cadastro.">
+<meta property="og:url" content="https://iadidatica.app/laboratorio/">
+<meta property="og:image" content="https://iadidatica.app/site/assets/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IA Didática — Aprenda IA na prática">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Laboratório de IA e trilhas de estudo | IA Didática">
+<meta name="twitter:description" content="Explore tokens, temperatura e contexto com o Dida. Escolha uma trilha de estudo em três perguntas, sem cadastro.">
+<meta name="twitter:image" content="https://iadidatica.app/site/assets/compartilhar.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Laboratório de IA e trilhas de estudo", "url": "https://iadidatica.app/laboratorio/", "inLanguage": "pt-BR", "description": "Explore tokens, temperatura e contexto com o Dida. Escolha uma trilha de estudo em três perguntas, sem cadastro."}]}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/site/base.css">
+<script defer src="/site/base.js"></script>
+</head><body>
+<a href="#conteudo" class="jump">Pular para o conteúdo</a>
+<header class="mast"><div class="line">
+<a class="logo" href="/"><img src="/site/assets/simbolo.svg" alt="" width="40" height="30">IA Didática</a>
+<nav class="desktop menu" aria-label="Principal"><a href="/ferramentas/">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav>
+
+<details class="mobile"><summary>Menu</summary><nav class="menu" aria-label="Principal"><a href="/ferramentas/">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav></details>
+</div></header>
+<main id="conteudo" class="wrap lesson lab">
+<h1>Laboratório de IA</h1>
+<div class="dida"><img src="/site/assets/dida.svg" alt="" width="80" height="84"><p>Sou o Dida! Vamos descobrir por que uma resposta convincente pode estar errada? Estes experimentos usam regras simplificadas no seu aparelho.</p></div>
+<div class="pathways"><a href="#tokens">Tokens</a><a href="#sorteio">Próxima palavra</a><a href="#contexto">Contexto</a><a href="#trilha">Por onde começar?</a></div>
+<noscript>Ative o JavaScript para interagir ou use a <a href="/professores/#ficha-lab">ficha impressa</a>.</noscript>
+<section class="mission" id="tokens"><h2>Como a IA divide o texto?</h2>
+<p>Troque “livro” por “livraria”. Nosso vocabulário de exemplo reconhece algumas palavras e pedaços. O resto vira caracteres individuais, inclusive espaços (·). Cada modelo usa seu próprio vocabulário.</p>
+<label>Frase de teste<textarea id="frase" maxlength="120" spellcheck="false">A livraria tem livros</textarea></label>
+<div id="pieces"></div><p id="total" role="status"></p></section>
+<section class="mission" id="sorteio"><h2>Qual palavra vem depois?</h2>
+<p>O aviso diz “A feira será sexta”. A IA começa a escrever “A feira será…”</p>
+<label>Temperatura <output id="temp"></output><input type="range" id="heat" min="1" max="20" value="10"></label>
+<div id="bars"></div><button class="primary" id="draw">Sortear palavra</button><p role="status" id="answer"></p>
+<p>Usei pesos fictícios. Aumentar a temperatura aproxima as chances. Diminuir favorece a opção mais provável, que aqui contradiz o aviso. A temperatura não verifica fatos.</p></section>
+<section class="mission" id="contexto"><h2>O que cabe na conversa?</h2>
+<p>A primeira mensagem pede uma resposta em espanhol. Adicione mensagens até ela sair da janela. Aqui contamos mensagens inteiras. Modelos reais têm limites em tokens e podem resumir o histórico.</p>
+<ol id="history"></ol><p role="status" id="memory"></p><button id="add">Adicionar mensagem</button> <button id="reset">Recomeçar</button></section>
+<section class="mission" id="trilha"><h2>Por onde começar?</h2><p>Escolha três opções para montar sua trilha. As escolhas ficam só nesta página.</p><label>Experiência<select id="level"><option value="0">Nunca usei IA</option><option value="1">Já usei algumas vezes</option><option value="2">Uso com frequência</option></select></label><label>Quero aprender a<select id="goal"><option value="0">Estudar</option><option value="1">Preparar aulas</option><option value="2">Trabalhar</option><option value="3">Criar vídeos</option></select></label><label>Tempo disponível<select id="time"><option value="0">5 minutos</option><option value="1">15 minutos</option><option value="2">30 minutos</option></select></label><button class="primary" id="recommend">Montar minha trilha</button><div id="route" tabindex="-1" hidden><h3>Seu plano de estudo</h3><ol></ol><a href="/desafio/">Continuar no desafio de 7 dias</a></div></section>
+<a href="/professores/#ficha-lab">Levar o laboratório para a sala de aula</a></main>
+<footer class="foot" id="sobre"><div class="line">
+<a href="/">IA Didática</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade e termos</a>
+<a href="/prompts/">Biblioteca de prompts</a><a href="/conferir/">Conferir resposta</a>
+<a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
+<a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
+<button hidden id="install">Instalar aplicativo</button>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
+<p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
+</div></footer></body></html>

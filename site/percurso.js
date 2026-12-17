@@ -25,6 +25,12 @@
         lesson.querySelector('.result').textContent = selected ? lesson.dataset.hint : 'Escolha uma resposta.';
         return;
       }
+      const note = lesson.querySelector('textarea');
+      if (!note.value.trim()) {
+        lesson.querySelector('.result').textContent = 'Resposta correta! Escreva seu registro para concluir.';
+        note.focus();
+        return;
+      }
       done.add(lesson.dataset.lesson);
       try { localStorage.setItem(key, JSON.stringify([...done])); }
       catch { byId('warning').textContent = 'Progresso disponível só nesta aba. Exporte antes de sair.'; }
@@ -32,10 +38,53 @@
     };
   }
   if (lessons.length) {
+    const storageKey = 'ia-portfolio-v1';
+    const keep = byId('keep');
+    const notes = lessons.map(l=>l.querySelector('textarea'));
+    const state = byId('state');
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(saved) && saved.length === notes.length && saved.every(v=>typeof v==='string')) {
+        keep.checked = true;
+        notes.forEach((field,i)=>field.value=saved[i].slice(0,1500));
+      }
+    } catch {}
+    function preview() {
+      const box = byId('portfolio');
+      box.replaceChildren();
+      function append(tag,text) {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        box.append(el);
+      }
+      append('h2','Meu portfólio');
+      notes.forEach((field,i)=>{
+        append('h3',lessons[i].querySelector('h2').textContent);
+        append('p',field.value.trim() || 'Sem registro escrito. Você pode completar este dia acima.');
+      });
+    }
+    function saveNotes() {
+      preview();
+      try {
+        if (keep.checked) localStorage.setItem(storageKey,JSON.stringify(notes.map(n=>n.value)));
+        else localStorage.removeItem(storageKey);
+        state.textContent = keep.checked ? 'Textos salvos neste navegador.' : 'Sem cópia persistente neste navegador.';
+      } catch { state.textContent = 'Não foi possível atualizar o armazenamento. Confira as permissões do navegador.'; }
+    }
+    notes.forEach(n=>n.oninput=()=>keep.checked?saveNotes():preview());
+    keep.onchange=saveNotes;
+    function erase() {
+      notes.forEach(n=>n.value='');
+      keep.checked=false;
+      saveNotes();
+    }
+    byId('erase').onclick=()=>{if(confirm('Apagar os textos sem perder as missões concluídas?')) erase();};
+    preview();
     draw();
     byId('restart').onclick = () => {
-      if (!confirm('Reiniciar as sete missões neste navegador? Exporte seu progresso antes se quiser recuperá-lo.')) return;
+      if (!confirm('Apagar as sete missões e os textos? Salve seu portfólio em PDF antes de reiniciar.')) return;
       try { localStorage.removeItem(key); } catch {}
+      erase();
       done.clear();
       document.querySelectorAll('[data-lesson] input').forEach(input => input.checked = false);
       byId('student').value = '';

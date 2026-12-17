@@ -1,0 +1,15 @@
+.dida{display:flex;align-items:center;gap:14px;background:#e5faf4;padding:16px;border-radius:18px;color:#102143}
+.dida p{margin:0}
+.lab .mission label,.mission label.record{display:block;font-weight:650;margin:14px 0}
+.lab .mission input,.lab select,.lab textarea,.record textarea{display:block;box-sizing:border-box;width:100%;min-height:44px;font:inherit;margin-top:8px;accent-color:#284ad1}
+.lab textarea,.record textarea,.lab select{padding:10px;border:1px solid #607396;border-radius:10px;background:white;color:#102143;font-size:16px}
+#pieces{display:flex;flex-wrap:wrap;gap:4px}
+#pieces span{background:#d8f9eb;color:#102143;padding:6px 9px;border-radius:6px}
+#pieces span:nth-child(even){background:#dfe6ff}
+#bars div{display:grid;grid-template-columns:5em 1fr 4em;gap:6px;align-items:center;font-size:15px;margin:12px 0}
+#bars progress{width:100%;min-width:0;accent-color:#3454d1;margin:0}
+.lab li{margin:10px 0}
+#history li{border-left:4px solid #246854;padding:7px;background:#e5faf4;color:#102143}
+#history .lost{border-left-style:dashed;background:#eee;color:#464646}
+#portfolio p{white-space:pre-wrap}
+@media print{body #diploma > #portfolio{display:block!important;break-before:page}#portfolio h3{break-after:avoid}}

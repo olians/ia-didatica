@@ -248,6 +248,7 @@ def generate():
         'conferir': 'WebApplication',
         'professores': 'LearningResource',
         'desafio': 'LearningResource',
+        'laboratorio': 'LearningResource',
         'sobre': 'AboutPage',
         'privacidade': 'WebPage',
     }

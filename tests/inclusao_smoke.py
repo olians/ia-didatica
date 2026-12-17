@@ -118,6 +118,11 @@ def main():
         page.evaluate("window.print=()=>{window.printed=true}")
         page.locator("#sheetPrint").click()
         page.wait_for_function("window.printed===true")
+        go(page,"/laboratorio/")
+        page.locator("#draw").click()
+        expect(page.locator("#answer")).to_contain_text("feira")
+        go(page,"/desafio/")
+        expect(page.locator(".record textarea")).to_have_count(7)
         go(page,"/conferir/")
         for i,answer in enumerate([0,1,2,1,2]):
             page.locator(f'#practice input[name=q{i}][value="{answer}"]').check()

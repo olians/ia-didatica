@@ -3,6 +3,7 @@
   const clean = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const toolsIndex = [
+    ['Laboratório de IA','/laboratorio/','estudar tokens temperatura contexto trilha diagnóstico por onde começar dida'],
     ["Escudo de Prompt", "/ferramentas/escudo/", "Documentos cpf cnpj telefone email privacidade anonimizar Oculte dados pessoais no navegador antes de copiar um pedido para a IA."],
     ["Modo Socrático", "/ferramentas/socratico/", "Estudar tutor estudar socratico aprender Monte um pedido para estudar com pistas e perguntas, uma etapa por vez."],
     ["Recibo de Transparência", "/ferramentas/recibo/", "Criar declaracao uso etica autoria transparencia pdf Registre como usou IA em um trabalho e o que conferiu por conta própria."],

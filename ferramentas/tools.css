@@ -34,3 +34,10 @@ input,select{font-size:16px;font-weight:400;width:100%}
 output{display:block;border-radius:14px;padding:20px;background:#17284c;color:#9af4d2;font-size:20px;font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:500px){li span{min-width:calc(100% - 80px)}li button{flex:1}.actions button{flex:auto}.actions{gap:5px}button{padding:8px}}
+#cobrir-dados #cover-mode{width:100%;margin-top:4px}
+#cobrir-dados #cover-help{margin:8px 0}
+#cobrir-dados #cover-cancel{margin-bottom:8px}
+#cobrir-dados .cover-coordinates{margin-top:16px;border:1px solid #d9e2f2;border-radius:12px;padding:12px}
+#cobrir-dados .cover-coordinates summary{cursor:pointer;font-weight:650;min-height:44px;padding:8px 0;color:#2043c1}
+#cobrir-dados .cover-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#cobrir-dados #cover-form-status:not(:empty){margin:8px 0;color:#465779}

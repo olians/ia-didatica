@@ -57,6 +57,26 @@
       (header.querySelector('.desktop.menu') || header.querySelector('.home-link')?.parentElement || header).append(saved);
     }
   }
+  function whatsappLink(publicPath) {
+    const a = document.createElement('a');
+    a.className = 'ia-whatsapp';
+    a.href = 'https://wa.me/?text=' + encodeURIComponent('IA Didática — https://iadidatica.app' + publicPath);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'Enviar pelo WhatsApp';
+    a.setAttribute('aria-label', 'Enviar link público pelo WhatsApp (abre em nova aba)');
+    return a;
+  }
+  // Compartilhar somente rotas públicas conhecidas; nunca campos, fotos, notas,
+  // fragmentos, identificadores de atividade ou parâmetros de campanha.
+  if (!currentTool && footer && (['/professores/','/ferramentas/','/prompts/'].includes(path) ||
+      (/^\/prompts\/[a-z0-9-]+\/$/.test(path) &&
+       document.querySelector('link[rel=canonical]')?.href === 'https://iadidatica.app' + path))) {
+    const group = document.createElement('div');
+    group.className = 'ia-share';
+    group.append(whatsappLink(path));
+    (footer.querySelector('.line, .wrap') || footer).prepend(group);
+  }
   if (currentTool && footer) {
     const link = 'https://iadidatica.app' + path;
     function shareControl() {
@@ -83,7 +103,7 @@
           window.iaEvent?.('share_complete');
         } catch { window.prompt('Copie o link da ferramenta',link); }
       };
-      group.append(button,note);
+      group.append(button,whatsappLink(path),note);
       return group;
     }
     const footerShare = shareControl();
@@ -161,7 +181,7 @@
   bar.id='ia-dock'; bar.setAttribute('role','navigation'); bar.setAttribute('aria-label','Atalhos');
   const more = document.createElement('dialog');
   more.id='ia-links'; more.setAttribute('aria-label','Mais opções');
-  more.innerHTML='<form method="dialog"><button>Fechar ×</button></form><a href="/professores/">Professores</a><a href="/estudio/">Estúdio de Reels</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio de 7 dias</a><a href="/noticias/">Radar de IA</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade</a>';
+  more.innerHTML='<form method="dialog"><button>Fechar ×</button></form><a href="/professores/">Professores</a><a href="/estudio/">Estúdio de Reels</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio de 7 dias</a><a href="/noticias/">Radar de IA</a><a href="/sobre/">Sobre</a><a href="/offline/">Usar sem internet</a><a href="/privacidade/">Privacidade</a>';
   more.onclick=e=>{if(e.target.closest('a'))more.close()};
   const items=[
     ['Início','/','M3 10 12 3 21 10V21H15V14H9V21H3Z'],

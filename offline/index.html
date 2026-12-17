@@ -2,14 +2,15 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Você está sem conexão | IA Didática</title>
-<meta name="description" content="Tente uma página já visitada ou volte à biblioteca para consultar os modelos disponíveis.">
+<title>Usar sem internet | IA Didática</title>
+<meta name="description" content="Prepare ferramentas e materiais da IA Didática para usar sem conexão no navegador.">
 <link rel="icon" href="/site/assets/simbolo.svg">
 <link rel="stylesheet" href="/site/style.css?v=radar4">
 <script defer src="/site/copiar.js"></script>
 <meta name="robots" content="noindex"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/site/base.css">
 <script defer src="/site/base.js"></script>
+<script defer src="/site/offline.js"></script>
 </head><body>
 <a href="#conteudo" class="jump">Pular para o conteúdo</a>
 <header class="mast"><div class="line">
@@ -19,7 +20,29 @@
 <details class="mobile"><summary>Menu</summary><nav class="menu" aria-label="Principal"><a href="/ferramentas/">Ferramentas</a><a href="/estudio/">Estúdio</a><a href="/#prompts">Prompts</a><a href="/professores/">Professores</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio</a><a href="/noticias/">Radar</a></nav></details>
 </div></header>
 <main id="conteudo" class="wrap lesson">
-<h1>Você está sem conexão</h1><p>Tente uma página já visitada ou volte à biblioteca para consultar os modelos disponíveis.</p>
+<h1>Usar sem internet</h1>
+<p>Prepare os recursos que precisa enquanto estiver conectado. Após salvar, eles funcionam neste mesmo navegador, sem baixar modelos de IA nem enviar seus documentos.</p>
+<p id="offline-status" role="status">Verificando armazenamento offline…</p>
+<noscript><p>Ative JavaScript para preparar e consultar os pacotes disponíveis.</p></noscript>
+<section class="mission" data-pack="professores">
+<h2>Professores e atividades</h2><p>Guia responsável, fichas para imprimir, seis prompts de planejamento e exercício de conferência.</p>
+<p class="note" data-size></p><p role="status" data-state>Disponibilidade ainda não verificada.</p>
+<button type="button" data-save disabled>Salvar para usar offline</button>
+<div class="pathways"><a href="/professores/">Área de professores</a><a href="/professores/#uso-responsavel">Guia responsável</a><a href="/conferir/#treino">Exercício de conferência</a></div>
+</section>
+<section class="mission" data-pack="documentos">
+<h2>Documentos</h2><p>Cubra informações pessoais em um print, junte fotos em PDF ou prepare uma atividade para impressão.</p>
+<p class="note" data-size></p><p role="status" data-state>Disponibilidade ainda não verificada.</p>
+<button type="button" data-save disabled>Salvar para usar offline</button>
+<div class="pathways"><a href="/ferramentas/cobrir-dados/">Cobrir dados</a><a href="/ferramentas/fotos-em-pdf/">Fotos em PDF</a><a href="/ferramentas/limpa-xerox/">Limpa Xerox</a></div>
+</section>
+<section class="mission" data-pack="corrige">
+<h2>Corrige Fácil · Beta</h2><p>Prepare o gabarito, leia o cartão impresso por foto ou digite as respostas e baixe o CSV. O vídeo tutorial requer internet.</p>
+<p class="note" data-size></p><p role="status" data-state>Disponibilidade ainda não verificada.</p>
+<button type="button" data-save disabled>Salvar para usar offline</button>
+<div class="pathways"><a href="/ferramentas/corrige-facil/">Abrir Corrige Fácil</a></div>
+</section>
+<p>O navegador pode remover os arquivos salvos para liberar espaço. Após atualizações, confira o estado dos pacotes e salve novamente se necessário. As outras páginas visitadas podem funcionar offline, mas não fazem parte destes pacotes. Assistentes externos, vídeos, redes sociais e links externos precisam de conexão.</p>
 <a href="/">Abrir a página inicial →</a>
 </main>
 <footer class="foot" id="sobre"><div class="line">

@@ -98,6 +98,8 @@ function render(){
       if(confirm('Excluir esta cena?')){ project.scenes.splice(i,1); render(); }
     };
     const img=card.querySelector('img');
+    img.loading='lazy';
+    img.decoding='async';
     function preview(){
       img.hidden=!scene.image;
       if(scene.image) img.src=scene.image;
@@ -205,6 +207,8 @@ function storyboard(){
     const frame=node('div',scene.tela||scene.visual||'Sem referência');
     if(scene.image){
       const img=node('img','');
+      img.loading='lazy';
+      img.decoding='async';
       img.src=scene.image;
       img.alt=scene.visual;
       frame.textContent='';frame.append(img);
@@ -314,23 +318,47 @@ byId('file').onchange=async e=>{
     if(confirm('Substituir o rascunho por '+scenes.length+' cenas com tempos fixos?'))replaceProject({title:file.name.replace(/\.csv$/i,''),pace:150,scenes});
   }catch{alert('Use o cabeçalho do CSV do Estúdio e tempos seguidos em mm:ss a partir de 00:00.');}
 };
-byId('pdf').onclick=()=>{
+byId('pdf').onclick=async ()=>{
+  const button=byId('pdf');
+  button.disabled=true;
   show(0);
+  const images=[...document.querySelectorAll('#scenes .thumb img:not([hidden])')];
   const elements=[...document.querySelectorAll('article textarea, article input[data-key], #title, .thumb label, article button')];
   const closed=[...document.querySelectorAll('details:not([open])')];
-  closed.forEach(item=>item.open=true);
-  elements.forEach(item=>{
-    item.hidden=true;
-    if(item.matches('textarea,input')){
-      const text=node('div',item.value||'—');
-      text.className='printtext';
-      item.after(text);
-    }
-  });
-  window.print();
-  closed.forEach(item=>item.open=false);
-  elements.forEach(item=>item.hidden=false);
-  document.querySelectorAll('.printtext').forEach(item=>item.remove());
+  const hiddenBefore=elements.map(item=>item.hidden);
+  try {
+    // Lazy previews save data on mobile, but printing must request all references.
+    const pending=images.map(img=>new Promise(resolve=>{
+      if(img.complete&&img.naturalWidth){resolve(true);return;}
+      img.addEventListener('load',()=>resolve(img.naturalWidth>0),{once:true});
+      img.addEventListener('error',()=>resolve(false),{once:true});
+      img.loading='eager';
+      if(img.complete&&img.naturalWidth)resolve(true);
+    }));
+    let deadline;
+    const loaded=await Promise.race([
+      Promise.all(pending).then(results=>results.every(Boolean)),
+      new Promise(resolve=>{deadline=setTimeout(()=>resolve(false),12000)})
+    ]);
+    clearTimeout(deadline);
+    if(!loaded&&!confirm('Algumas referências não carregaram. Imprimir mesmo assim?'))return;
+    closed.forEach(item=>item.open=true);
+    elements.forEach(item=>{
+      item.hidden=true;
+      if(item.matches('textarea,input')){
+        const text=node('div',item.value||'—');
+        text.className='printtext';
+        item.after(text);
+      }
+    });
+    window.print();
+  } finally {
+    closed.forEach(item=>item.open=false);
+    elements.forEach((item,i)=>item.hidden=hiddenBefore[i]);
+    document.querySelectorAll('.printtext').forEach(item=>item.remove());
+    for(const img of images)img.loading='lazy';
+    button.disabled=false;
+  }
 };
 
 const canvas=select('canvas');

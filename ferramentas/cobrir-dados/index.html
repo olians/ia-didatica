@@ -38,12 +38,29 @@
 <main id="cobrir-dados">
 <h1>Cobrir dados de um print</h1>
 <p>Antes de enviar um print a uma IA ou compartilhar com alguém, cubra nomes, CPF e outros dados pessoais.</p>
-<p>Cubra nomes, números e outras informações de uma captura de tela antes de compartilhar. Baixe a imagem editada em PNG.</p>
+<p>Baixe uma cópia em PNG com tarjas opacas. Revise a imagem inteira antes de enviar.</p>
 <section><label class="pick">Escolher print<input type="file" accept="image/*" id="files"></label>
+<div class="actions"><button type="button" id="cover-example">Testar com exemplo fictício</button></div>
 <div hidden id="editor">
 <div class="actions"><button id="undo">Desfazer</button><button id="reset">Limpar tarjas</button><button class="blue" id="export">Baixar PNG</button></div>
-<p id="info"></p>
-<canvas aria-label="Arraste para cobrir uma área da imagem"></canvas>
+<p id="info" role="status"></p>
+<label for="cover-mode">Como aplicar a tarja</label>
+<select id="cover-mode"><option value="drag">Arrastar sobre a imagem</option><option value="tap">Dois toques ou cliques</option></select>
+<p id="cover-help" class="note">Arraste entre os cantos da área que deseja cobrir.</p>
+<button type="button" id="cover-cancel" hidden>Cancelar seleção</button>
+<canvas aria-label="Imagem para edição" aria-describedby="cover-help cover-coord-help"></canvas>
+<details class="cover-coordinates"><summary>Aplicar tarja com teclado ou coordenadas</summary>
+<p class="note" id="cover-coord-help">Informe a posição a partir da esquerda e do topo, e a largura e altura em porcentagem da imagem (0 a 100). Confira o resultado com a imagem original.</p>
+<form id="cover-form" novalidate>
+<div class="cover-grid">
+<label for="cover-x">Esquerda (%)<input type="number" id="cover-x" min="0" max="99" step="1" value="10" required></label>
+<label for="cover-y">Topo (%)<input type="number" id="cover-y" min="0" max="99" step="1" value="25" required></label>
+<label for="cover-w">Largura (%)<input type="number" id="cover-w" min="1" max="100" step="1" value="80" required></label>
+<label for="cover-h">Altura (%)<input type="number" id="cover-h" min="1" max="100" step="1" value="15" required></label>
+</div>
+<button type="submit">Aplicar tarja</button>
+<p id="cover-form-status" role="status"></p>
+</form></details>
 <p>Confira se as tarjas cobrem todos os dados antes de compartilhar a cópia.</p></div>
 <div role="status" id="status"></div></section>
 <p class="note">Suas imagens ficam no aparelho. Ao sair desta página, a seleção é descartada.</p>

@@ -86,7 +86,7 @@ def layout(path):
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>"""
     text = re.sub(r'<body>.*?</header>', '<body>\n'+header,text,count=1,flags=re.S)
@@ -146,6 +146,20 @@ def generate():
     source = Path('site/atividades.js').read_text(encoding='utf-8')
     activities = json.loads(source.partition('=')[2].strip().removesuffix(';'))
     labels = {a['id']: escape(a['title']) for a in activities}
+    comparisons = json.loads(Path('dados/raio-x.json').read_text())
+    assert set(comparisons) == set(labels)
+    tools = {
+        'aula': ('/ferramentas/corrige-facil/', 'Corrige Fácil'),
+        'quiz': ('/ferramentas/corrige-facil/', 'Corrige Fácil'),
+        'rubrica': ('/ferramentas/corrige-facil/', 'Corrige Fácil'),
+        'saida': ('/ferramentas/corrige-facil/', 'Corrige Fácil'),
+        'cartoes': ('/ferramentas/derrote-o-chefe/', 'Derrote o Chefe'),
+        'rotina': ('/ferramentas/derrote-o-chefe/', 'Derrote o Chefe'),
+        'revisao': ('/ferramentas/derrote-o-chefe/', 'Derrote o Chefe'),
+        'gancho': ('/ferramentas/cobrir-dados/', 'Cobrir dados'),
+        'ata': ('/ferramentas/cobrir-dados/', 'Cobrir dados'),
+        'orcamento': ('/ferramentas/quanto-custa-em-vida/', 'Quanto custa em vida?'),
+    }
     groups = {}
     cards = []
     urls = []
@@ -171,9 +185,20 @@ def generate():
             links.append('<a href="/conferir/">Conferir uma resposta passo a passo</a>')
         if key == 'compras':
             links.append('<a href="/ferramentas/quanto-custa-em-vida/">Converter preço em horas de trabalho</a>')
+        if key in tools:
+            url, label = tools[key]
+            links.append(f'<a href="{url}">{label}</a>')
+        if key in ('reels','planos','narracao','gancho','publicacao'):
+            links.append('<a href="/estudio/#novo">Colar roteiro como cenas no Estúdio</a>')
         links.append('<a href="/prompts/">Todos os prompts por tema</a>')
         examples = iter(activity['examples'])
         example = escape(re.sub(r'\[[^\]]+\]',lambda _:next(examples),activity['template']))
+        rx = comparisons[key]
+        assert len(rx['notas']) == 3
+        annotations = ''.join(f'<li>{escape(note)}</li>' for note in rx['notas'])
+        studio_tip = ''
+        if key in ('reels','planos','narracao','gancho','publicacao'):
+            studio_tip = '<p id="studio-format" class="preview">Formate o roteiro com uma cena por linha: fala | texto na tela. Sem cabeçalho nem numeração.</p><button hidden data-copy="studio-format">Copiar instrução de formato</button><p>Envie essa instrução junto ao pedido, copie a resposta e abra <a href="/estudio/#novo">Novo roteiro no Estúdio</a>. Cole o texto e revise as cenas antes de salvar.</p>'
         cards.append(f'''<article><span class="tag">{category}</span>
 <h3><a href="/prompts/{key}/">{name}</a></h3><p>{why}</p></article>''')
         page = f'''<!doctype html>
@@ -194,6 +219,7 @@ def generate():
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">{name}</span></nav>
 <h1>{heading}</h1>
 <p>{why}</p>
+<button hidden type="button" data-favorite="{key}" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">{template}</p>
@@ -202,7 +228,11 @@ def generate():
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">{example}</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
-<h2>Como conferir</h2><p>{check}</p>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">{escape(rx['pedido'])}</p><h4>Possível resposta</h4><p>{escape(rx['resposta_vaga'])}</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">{example}</p><h4>Possível resposta</h4><p>{escape(rx['resposta_estruturada'])}</p></article></div>
+<ul>{annotations}</ul></section>
+<h2>Como conferir</h2><p>{check}</p>{studio_tip}
 <h2>Continue a conversa</h2><p id="proxima">{follow}</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
 <h2>Próximos passos</h2>

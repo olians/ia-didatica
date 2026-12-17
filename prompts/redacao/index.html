@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Revisar um parágrafo</span></nav>
 <h1>Prompt para revisar um parágrafo de redação</h1>
 <p>Perguntas de revisão ajudam a perceber argumentos vagos.</p>
+<button hidden type="button" data-favorite="redacao" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Analise [parágrafo] quanto a clareza, argumento e exemplo. Faça três perguntas para eu mesmo revisar. Preserve minha autoria e aguarde minha versão.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Analise A leitura ajuda a aprender porque ensina muitas coisas. quanto a clareza, argumento e exemplo. Faça três perguntas para eu mesmo revisar. Preserve minha autoria e aguarde minha versão.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Melhore meu texto.</p><h4>Possível resposta</h4><p>Aqui está uma redação pronta.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Analise A leitura ajuda a aprender porque ensina muitas coisas. quanto a clareza, argumento e exemplo. Faça três perguntas para eu mesmo revisar. Preserve minha autoria e aguarde minha versão.</p><h4>Possível resposta</h4><p>Que exemplo mostra o que a leitura ensina? Qual é sua ideia central? Que frase você reformularia?</p></article></div>
+<ul><li>Perguntas preservam a autoria.</li><li>Aguardar versão incentiva revisão própria.</li><li>Confira se sua intenção permanece.</li></ul></section>
 <h2>Como conferir</h2><p>Veja se o texto final mantém sua intenção e voz.</p>
 <h2>Continue a conversa</h2><p id="proxima">Compare minhas versões e identifique a melhoria mais concreta.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Preparar perguntas de entrevista</span></nav>
 <h1>Prompt para criar perguntas para uma entrevista</h1>
 <p>Uma sequência de perguntas ajuda a construir a narrativa.</p>
+<button hidden type="button" data-favorite="entrevistar" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Crie seis perguntas abertas para entrevistar [perfil e tema]. Comece com uma lembrança concreta, explore o processo e termine com uma dica prática.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Crie seis perguntas abertas para entrevistar artesã que ensina cerâmica. Comece com uma lembrança concreta, explore o processo e termine com uma dica prática.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Faça perguntas à artesã.</p><h4>Possível resposta</h4><p>Por que você é a melhor artesã?</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Crie seis perguntas abertas para entrevistar artesã que ensina cerâmica. Comece com uma lembrança concreta, explore o processo e termine com uma dica prática.</p><h4>Possível resposta</h4><p>Qual foi sua primeira peça? Como você escolhe a argila? Que dica daria a iniciantes?</p></article></div>
+<ul><li>Perguntas abertas evitam pressupostos.</li><li>Sequência cria uma narrativa.</li><li>Confirme os fatos com a entrevistada.</li></ul></section>
 <h2>Como conferir</h2><p>Retire pressupostos e confirme os fatos com a pessoa.</p>
 <h2>Continue a conversa</h2><p id="proxima">Sugira duas perguntas de aprofundamento.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

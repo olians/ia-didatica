@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Treinar com perguntas</span></nav>
 <h1>Prompt para criar um quiz de estudos</h1>
 <p>Uma pergunta por vez dá espaço para você raciocinar antes de ver a resposta.</p>
+<button hidden type="button" data-favorite="quiz" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Seja meu tutor de [tema]. Faça uma pergunta por vez, aguarde minha resposta, explique os acertos e erros e ajuste a dificuldade.</p>
@@ -48,11 +49,15 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Seja meu tutor de fotossíntese. Faça uma pergunta por vez, aguarde minha resposta, explique os acertos e erros e ajuste a dificuldade.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Faça um quiz.</p><h4>Possível resposta</h4><p>Aqui estão dez perguntas e respostas.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Seja meu tutor de fotossíntese. Faça uma pergunta por vez, aguarde minha resposta, explique os acertos e erros e ajuste a dificuldade.</p><h4>Possível resposta</h4><p>Primeira pergunta: qual a função da luz na fotossíntese? Aguardo sua resposta.</p></article></div>
+<ul><li>Uma pergunta por vez evita antecipar o gabarito.</li><li>O tema orienta a dificuldade inicial.</li><li>Confira a explicação no livro.</li></ul></section>
 <h2>Como conferir</h2><p>Confira a explicação no material de estudo e refaça as questões que errou.</p>
 <h2>Continue a conversa</h2><p id="proxima">Faça outra pergunta sobre meu último erro, com um exemplo diferente.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
 <h2>Próximos passos</h2>
-<div class="pathways"><a href="/prompts/estudo/">Entender um assunto</a><a href="/prompts/revisao/">Organizar revisões</a><a href="/prompts/">Todos os prompts por tema</a></div>
+<div class="pathways"><a href="/prompts/estudo/">Entender um assunto</a><a href="/prompts/revisao/">Organizar revisões</a><a href="/ferramentas/corrige-facil/">Corrige Fácil</a><a href="/prompts/">Todos os prompts por tema</a></div>
 </main>
 <footer class="foot" id="sobre"><div class="line">
 <a href="/">IA Didática</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade e termos</a>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

@@ -96,3 +96,12 @@ body header.mast {z-index:3}
 }
 .foot #install:hover {background:#72e4b7}
 .foot #install:focus-visible {outline:3px solid white;outline-offset:3px}
+
+/* Static learning examples: text remains readable without JavaScript. */
+.raio-x {margin-block:28px}
+.raio-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.raio-grid article {padding:16px;border:1px solid var(--line,#dce2eb);border-radius:14px;overflow-wrap:anywhere}
+.raio-grid h3 {margin-top:0}
+.favorite-status {display:block;margin-block:8px}
+#verify select[data-check],#scenario {display:block;width:100%;max-width:100%;font:inherit;min-height:44px;margin:6px 0 12px}
+@media(max-width:600px){.raio-grid{grid-template-columns:1fr}}

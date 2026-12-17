@@ -1,0 +1,296 @@
+[
+  {
+    "titulo": "Feira de ciências",
+    "fonte": "O aviso fictício informa: sexta, das 14h às 16h, no pátio. Cada turma pode inscrever 3 projetos.",
+    "questoes": [
+      {
+        "frase": "A feira dura 2 horas.",
+        "resposta": 0,
+        "explicacao": "14h a 16h são duas horas."
+      },
+      {
+        "frase": "Cada turma pode inscrever 5 projetos.",
+        "resposta": 1,
+        "explicacao": "O limite informado é 3."
+      },
+      {
+        "frase": "Haverá premiação.",
+        "resposta": 2,
+        "explicacao": "O aviso não fala de prêmios."
+      }
+    ]
+  },
+  {
+    "titulo": "Mensagem de Pix (simulação)",
+    "fonte": "Mensagem fictícia: um contato desconhecido pede transferência urgente e diz ser seu banco. O aplicativo do banco não traz alerta.",
+    "questoes": [
+      {
+        "frase": "A mensagem pede uma transferência urgente.",
+        "resposta": 0,
+        "explicacao": "Isso aparece na mensagem."
+      },
+      {
+        "frase": "O aplicativo também exibiu alerta.",
+        "resposta": 1,
+        "explicacao": "O cenário diz que não."
+      },
+      {
+        "frase": "O remetente é realmente o banco.",
+        "resposta": 2,
+        "explicacao": "A identidade não está confirmada; procure o canal oficial por conta própria."
+      }
+    ]
+  },
+  {
+    "titulo": "Bula fictícia",
+    "fonte": "Embalagem de um produto imaginário: não contém instruções completas; orienta consultar a bula oficial e profissional de saúde.",
+    "questoes": [
+      {
+        "frase": "A embalagem orienta consultar a bula.",
+        "resposta": 0,
+        "explicacao": "Isso consta da embalagem."
+      },
+      {
+        "frase": "O texto fornece todas as instruções.",
+        "resposta": 1,
+        "explicacao": "A embalagem afirma o contrário."
+      },
+      {
+        "frase": "A IA pode determinar se é seguro para qualquer pessoa.",
+        "resposta": 2,
+        "explicacao": "Não há dados clínicos; não use este cenário para decisões médicas."
+      }
+    ]
+  },
+  {
+    "titulo": "Direitos no trabalho (simulação)",
+    "fonte": "Comunicado fictício de uma empresa: haverá uma reunião na segunda para discutir mudanças no horário. Nenhuma decisão foi registrada.",
+    "questoes": [
+      {
+        "frase": "A reunião será na segunda.",
+        "resposta": 0,
+        "explicacao": "A data está no comunicado."
+      },
+      {
+        "frase": "O novo horário já foi aprovado.",
+        "resposta": 1,
+        "explicacao": "Nenhuma decisão foi registrada."
+      },
+      {
+        "frase": "A mudança é permitida por lei.",
+        "resposta": 2,
+        "explicacao": "O comunicado não contém base legal; confira fontes oficiais."
+      }
+    ]
+  },
+  {
+    "titulo": "Citação jurídica inventada",
+    "fonte": "Resposta fictícia aponta “Artigo X da Lei Imaginária 123”. O documento de referência contém apenas os artigos A e B.",
+    "questoes": [
+      {
+        "frase": "O documento tem artigos A e B.",
+        "resposta": 0,
+        "explicacao": "Isso consta no texto."
+      },
+      {
+        "frase": "O documento contém o artigo X.",
+        "resposta": 1,
+        "explicacao": "O artigo não existe no material apresentado."
+      },
+      {
+        "frase": "Há outra norma real aplicável.",
+        "resposta": 2,
+        "explicacao": "Não é possível inferir; consulte fontes jurídicas oficiais."
+      }
+    ]
+  },
+  {
+    "titulo": "Compras no mercado",
+    "fonte": "Etiqueta fictícia: pacote A de 500 g custa R$ 10; pacote B de 1 kg custa R$ 18.",
+    "questoes": [
+      {
+        "frase": "Dois pacotes A custam R$ 20.",
+        "resposta": 0,
+        "explicacao": "10 + 10 = 20."
+      },
+      {
+        "frase": "O pacote A sai mais barato por quilo.",
+        "resposta": 1,
+        "explicacao": "A custa R$ 20/kg, B R$ 18/kg."
+      },
+      {
+        "frase": "O pacote B tem qualidade superior.",
+        "resposta": 2,
+        "explicacao": "O preço não informa qualidade."
+      }
+    ]
+  },
+  {
+    "titulo": "Notícia local",
+    "fonte": "Comunicado fictício: uma praça será fechada na terça para manutenção. Ainda não há data de reabertura.",
+    "questoes": [
+      {
+        "frase": "A praça fecha na terça.",
+        "resposta": 0,
+        "explicacao": "O comunicado informa isso."
+      },
+      {
+        "frase": "A reabertura está marcada para quarta.",
+        "resposta": 2,
+        "explicacao": "Nenhuma data de reabertura foi anunciada."
+      },
+      {
+        "frase": "A praça ficará aberta durante a manutenção de terça.",
+        "resposta": 1,
+        "explicacao": "O fechamento foi anunciado."
+      }
+    ]
+  },
+  {
+    "titulo": "Agenda escolar",
+    "fonte": "Bilhete fictício: reunião será às 18h na sala 4. A presença é opcional.",
+    "questoes": [
+      {
+        "frase": "A reunião acontece na sala 4.",
+        "resposta": 0,
+        "explicacao": "Local explícito."
+      },
+      {
+        "frase": "A presença é obrigatória.",
+        "resposta": 1,
+        "explicacao": "O bilhete diz opcional."
+      },
+      {
+        "frase": "Haverá transmissão online.",
+        "resposta": 2,
+        "explicacao": "O bilhete não informa."
+      }
+    ]
+  },
+  {
+    "titulo": "Orçamento de vídeo",
+    "fonte": "Proposta fictícia: dois vídeos a R$ 300 cada, uma revisão por vídeo, entrega em 10 dias.",
+    "questoes": [
+      {
+        "frase": "O total é R$ 600.",
+        "resposta": 0,
+        "explicacao": "2 × 300 = 600."
+      },
+      {
+        "frase": "São três revisões por vídeo.",
+        "resposta": 1,
+        "explicacao": "A proposta prevê uma."
+      },
+      {
+        "frase": "A trilha sonora está licenciada.",
+        "resposta": 2,
+        "explicacao": "Não há menção à licença."
+      }
+    ]
+  },
+  {
+    "titulo": "Estoque de papelaria",
+    "fonte": "Planilha fictícia: saldo inicial 25 cadernos, entrada 10, saída 8.",
+    "questoes": [
+      {
+        "frase": "Saldo final 27.",
+        "resposta": 0,
+        "explicacao": "25 + 10 − 8 = 27."
+      },
+      {
+        "frase": "Saíram 10 cadernos.",
+        "resposta": 1,
+        "explicacao": "Saíram 8."
+      },
+      {
+        "frase": "A contagem física confirma o saldo.",
+        "resposta": 2,
+        "explicacao": "A contagem física não foi fornecida."
+      }
+    ]
+  },
+  {
+    "titulo": "Divulgação de evento",
+    "fonte": "Cartaz fictício: oficina de cerâmica sábado às 10h, 12 vagas, inscrição presencial.",
+    "questoes": [
+      {
+        "frase": "Há 12 vagas.",
+        "resposta": 0,
+        "explicacao": "O número está no cartaz."
+      },
+      {
+        "frase": "A inscrição é exclusivamente online.",
+        "resposta": 1,
+        "explicacao": "O cartaz informa inscrição presencial."
+      },
+      {
+        "frase": "Todo material será fornecido.",
+        "resposta": 2,
+        "explicacao": "Não há informação sobre material."
+      }
+    ]
+  },
+  {
+    "titulo": "Imagem e acessibilidade",
+    "fonte": "Descrição fictícia: uma rampa aparece junto à porta de um prédio, sem pessoas visíveis.",
+    "questoes": [
+      {
+        "frase": "Há uma rampa ao lado da porta.",
+        "resposta": 0,
+        "explicacao": "A descrição confirma."
+      },
+      {
+        "frase": "Há duas pessoas na imagem.",
+        "resposta": 1,
+        "explicacao": "Não há pessoas visíveis."
+      },
+      {
+        "frase": "A rampa atende a todas as normas.",
+        "resposta": 2,
+        "explicacao": "A aparência não comprova conformidade."
+      }
+    ]
+  },
+  {
+    "titulo": "Fonte científica",
+    "fonte": "Resumo fictício: 20 participantes responderam a um questionário; autores não testaram causalidade.",
+    "questoes": [
+      {
+        "frase": "O estudo ouviu 20 pessoas.",
+        "resposta": 0,
+        "explicacao": "O número está no resumo."
+      },
+      {
+        "frase": "Os autores testaram causalidade.",
+        "resposta": 1,
+        "explicacao": "O resumo diz que não."
+      },
+      {
+        "frase": "O resultado vale para toda a população.",
+        "resposta": 2,
+        "explicacao": "Não há evidência de representatividade."
+      }
+    ]
+  },
+  {
+    "titulo": "Horário de ônibus",
+    "fonte": "Quadro fictício: linha A sai às 8h e às 10h em dias úteis. Horário de sábado não foi publicado.",
+    "questoes": [
+      {
+        "frase": "Há uma saída às 10h em dia útil.",
+        "resposta": 0,
+        "explicacao": "O quadro confirma."
+      },
+      {
+        "frase": "A linha sai às 9h em dia útil.",
+        "resposta": 1,
+        "explicacao": "O quadro lista 8h e 10h."
+      },
+      {
+        "frase": "A linha funciona aos sábados.",
+        "resposta": 2,
+        "explicacao": "O horário de sábado não informado não prova funcionamento nem ausência."
+      }
+    ]
+  }
+]

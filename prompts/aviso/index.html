@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Escrever um aviso público</span></nav>
 <h1>Prompt para escrever um comunicado público</h1>
 <p>Um aviso claro permite que a pessoa se programe.</p>
+<button hidden type="button" data-favorite="aviso" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Transforme [informação pública] em um aviso acessível. Comece pelo impacto ao cidadão. Liste o que muda e o que falta confirmar. Não invente datas, endereços ou canais.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Transforme biblioteca fechada na sexta para manutenção em um aviso acessível. Comece pelo impacto ao cidadão. Liste o que muda e o que falta confirmar. Não invente datas, endereços ou canais.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Escreva um aviso.</p><h4>Possível resposta</h4><p>Biblioteca fechada sexta e sábado.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Transforme biblioteca fechada na sexta para manutenção em um aviso acessível. Comece pelo impacto ao cidadão. Liste o que muda e o que falta confirmar. Não invente datas, endereços ou canais.</p><h4>Possível resposta</h4><p>A biblioteca estará fechada na sexta para manutenção. A data de reabertura ainda precisa ser confirmada.</p></article></div>
+<ul><li>Distinguir mudança de incerteza evita inventar datas.</li><li>Começar pelo impacto ajuda o cidadão.</li><li>Compare com o comunicado oficial.</li></ul></section>
 <h2>Como conferir</h2><p>Compare data, local e serviço com o comunicado oficial.</p>
 <h2>Continue a conversa</h2><p id="proxima">Prepare uma versão de rádio de 20 segundos.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

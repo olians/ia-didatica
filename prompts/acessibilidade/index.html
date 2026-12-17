@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Descrever uma imagem pública</span></nav>
 <h1>Prompt para criar texto alternativo para imagens</h1>
 <p>A descrição leva informação visual a quem usa leitor de tela.</p>
+<button hidden type="button" data-favorite="acessibilidade" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Crie texto alternativo conciso para [descrição da imagem]. Priorize o que ajuda a compreender a publicação. Evite inferir identidades ou condições pessoais.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Crie texto alternativo conciso para foto de uma rampa ao lado da entrada principal. Priorize o que ajuda a compreender a publicação. Evite inferir identidades ou condições pessoais.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Descreva a imagem.</p><h4>Possível resposta</h4><p>Pessoa com deficiência chegando.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Crie texto alternativo conciso para foto de uma rampa ao lado da entrada principal. Priorize o que ajuda a compreender a publicação. Evite inferir identidades ou condições pessoais.</p><h4>Possível resposta</h4><p>Rampa ao lado da entrada principal.</p></article></div>
+<ul><li>Não inferir identidades evita suposições.</li><li>Priorizar contexto torna descrição útil.</li><li>Compare com a imagem real.</li></ul></section>
 <h2>Como conferir</h2><p>Compare o texto com a imagem e o contexto da publicação.</p>
 <h2>Continue a conversa</h2><p id="proxima">Reduza a descrição a uma frase.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

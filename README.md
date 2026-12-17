@@ -26,7 +26,7 @@ Em [Usar sem internet](https://iadidatica.app/offline/) é possível preparar tr
 
 O montador combina textos no dispositivo. O site não executa modelos generativos. As ferramentas de imagem e correção processam arquivos no navegador. Os favoritos ficam no armazenamento local. O Corrige Fácil oferece recuperação opcional na aba, modo compartilhado e limpeza explícita; prefira códigos a nomes de alunos. Revise o cartão físico antes de lançar notas. Links compartilhados contêm apenas a rota pública, sem respostas ou arquivos.
 
-A plataforma usa Simple Analytics para métricas de uso, com respeito a DNT/GPC e opção de desativar em [Privacidade e termos](https://iadidatica.app/privacidade/). A ferramenta não envia textos de avaliação, fotos ou respostas para as métricas. Ao abrir redes sociais ou colar um pedido em outro assistente, valem as políticas daquele serviço.
+A plataforma não utiliza analytics nem rastreamento próprio. Os dados de trabalho permanecem no navegador; o provedor de hospedagem recebe solicitações normais de acesso.
 
 ## Desenvolvimento e publicação
 

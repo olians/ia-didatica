@@ -57,10 +57,10 @@
   }
   if (byId('sheetPrint')) byId('sheetPrint').onclick = () => window.print();
   if (byId('verify')) {
-    const checks = [...document.querySelectorAll('#verify input[type="checkbox"]')];
+    const checks = [...document.querySelectorAll('#verify select[data-check]')];
     const refresh = () => {
-      const pending = checks.filter(c => !c.checked).map(c => c.parentElement.textContent.trim());
-      byId('pending').textContent = pending.length ? 'Falta conferir: ' + pending.join(' • ') : 'Etapas revisadas. Registre as fontes e as dúvidas que restaram.';
+      const pending = checks.filter(c => c.value === "pending").map(c => c.parentElement.firstChild.textContent.trim());
+      byId('pending').textContent = pending.length ? 'Falta conferir: ' + pending.join(' • ') : 'Nenhuma etapa pendente. Isso não comprova que a resposta está correta; registre fontes e dúvidas.';
       byId('guide').textContent = 'Ajude-me a revisar a resposta anterior. ' +
         (pending.length ? 'Foque nestes pontos: ' + pending.join(', ') + '. ' : '') +
         'Separe fatos, opiniões e incertezas. Indique o que devo verificar na fonte original. Não invente referências.';

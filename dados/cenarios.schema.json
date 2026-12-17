@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["titulo", "fonte", "questoes"],
+    "additionalProperties": false,
+    "properties": {
+      "titulo": {"type": "string", "minLength": 1},
+      "fonte": {"type": "string", "minLength": 1},
+      "questoes": {
+        "type": "array", "minItems": 3,
+        "items": {
+          "type": "object", "required": ["frase", "resposta", "explicacao"], "additionalProperties": false,
+          "properties": {
+            "frase": {"type": "string", "minLength": 1},
+            "resposta": {"enum": [0, 1, 2]},
+            "explicacao": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    }
+  }
+}

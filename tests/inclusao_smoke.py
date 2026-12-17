@@ -105,7 +105,7 @@ def main():
                 row.locator("[data-save]").click()
             expect(row.locator("[data-state]")).to_have_text("Salvo neste navegador.",timeout=30000)
         # Verify status is based on real cache entries, not a saved boolean.
-        page.evaluate("async()=>{const c=await caches.open('ia-didatica-10');await c.delete('/ferramentas/tools.js')}")
+        page.evaluate("async()=>{for(const k of await caches.keys()){if(k.startsWith('ia-didatica-'))await (await caches.open(k)).delete('/ferramentas/tools.js')}}")
         page.reload()
         docs=page.locator("[data-pack=documentos]")
         expect(docs.locator("[data-state]")).to_contain_text("Ainda não")

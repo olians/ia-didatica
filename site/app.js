@@ -7,6 +7,19 @@ try {
   const ids = JSON.parse(localStorage.getItem('ia-favoritos'));
   if (Array.isArray(ids)) atividades.filter(a => ids.includes(a.id)).forEach(a => saved.add(a.id));
 } catch {}
+function syncFavorites() {
+  try {
+    const ids = JSON.parse(localStorage.getItem('ia-favoritos') || '[]');
+    if (!Array.isArray(ids)) return;
+    const next = atividades.filter(a => ids.includes(a.id)).map(a => a.id);
+    if (next.length === saved.size && next.every(id => saved.has(id))) return;
+    saved.clear();
+    next.forEach(id => saved.add(id));
+    render();
+  } catch {}
+}
+window.addEventListener('storage', e => { if (e.key === 'ia-favoritos' || e.key === null) syncFavorites(); });
+window.addEventListener('pageshow', e => { if (e.persisted) syncFavorites(); });
 const drafts = new Map();
 let onlySaved = false;
 let category = 'Todos';
@@ -107,6 +120,7 @@ function render() {
   });
   $('saved').textContent = '♡ Salvos (' + saved.size + ')';
   $('saved').setAttribute('aria-pressed', onlySaved);
+  $('clearSaved').hidden = !onlySaved || !saved.size;
   for (const button of $('filters').children) button.setAttribute('aria-pressed', button.textContent === category && !(onlySaved && category === 'Todos'));
   $('count').textContent = (onlySaved ? 'Salvos · ' : '') + list.length + (list.length === 1 ? ' atividade' : ' atividades');
   const cards = $('cards');
@@ -185,6 +199,16 @@ $('saved').onclick=()=>{
   const hash=onlySaved?'#prompts':'#salvos';
   history.replaceState(null,'',hash);showSaved(hash==='#salvos');
   window.dispatchEvent(new Event('hashchange'));
+};
+$('clearSaved').onclick = () => {
+  if (!confirm('Remover todos os prompts salvos neste navegador? O progresso do desafio será preservado.')) return;
+  try {
+    localStorage.removeItem('ia-favoritos');
+    saved.clear();
+    render();
+    $('saved').focus();
+    notify('Favoritos removidos.');
+  } catch { notify('Não foi possível remover os favoritos.'); }
 };
 $('search').oninput = () => { limit = pageSize; render(); };
 

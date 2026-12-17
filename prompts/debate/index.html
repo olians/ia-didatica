@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Mediar um debate</span></nav>
 <h1>Prompt para organizar um debate em sala de aula</h1>
 <p>Papéis claros favorecem a participação.</p>
+<button hidden type="button" data-favorite="debate" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Organize um debate de 20 minutos sobre [tema]. Distribua papéis, proponha regras de escuta e perguntas que distingam opinião de evidência. Evite inventar estatísticas.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Organize um debate de 20 minutos sobre uso do celular na escola. Distribua papéis, proponha regras de escuta e perguntas que distingam opinião de evidência. Evite inventar estatísticas.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Faça um debate.</p><h4>Possível resposta</h4><p>Discuta por que celular atrapalha.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Organize um debate de 20 minutos sobre uso do celular na escola. Distribua papéis, proponha regras de escuta e perguntas que distingam opinião de evidência. Evite inventar estatísticas.</p><h4>Possível resposta</h4><p>Em 20 min, equipes apresentam argumentos e fontes sobre benefícios e limites; mediador dá turnos iguais.</p></article></div>
+<ul><li>Pedir neutralidade evita uma conclusão pronta.</li><li>Papéis e tempo estruturam a conversa.</li><li>Confira equilíbrio e fontes.</li></ul></section>
 <h2>Como conferir</h2><p>Revise a neutralidade das perguntas e o tempo de fala.</p>
 <h2>Continue a conversa</h2><p id="proxima">Sugira uma síntese individual em três linhas.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

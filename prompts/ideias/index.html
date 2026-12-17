@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Encontrar ideias de conteúdo</span></nav>
 <h1>Prompt para gerar ideias de conteúdo</h1>
 <p>Definir um público dá um critério para escolher as ideias.</p>
+<button hidden type="button" data-favorite="ideias" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Gere dez ideias de conteúdo sobre [tema] para [público]. Para cada uma, sugira um título, um formato e um diferencial.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Gere dez ideias de conteúdo sobre receitas com sobras para famílias com pouco tempo. Para cada uma, sugira um título, um formato e um diferencial.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Dê ideias de conteúdo.</p><h4>Possível resposta</h4><p>Faça vídeos de receitas.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Gere dez ideias de conteúdo sobre receitas com sobras para famílias com pouco tempo. Para cada uma, sugira um título, um formato e um diferencial.</p><h4>Possível resposta</h4><p>Título: Sobras que viram almoço; formato: vídeo curto; diferencial: aproveitamento de ingredientes já cozidos.</p></article></div>
+<ul><li>Definir público torna a ideia relevante.</li><li>Título, formato e diferencial facilitam comparar.</li><li>Confira viabilidade e conservação dos alimentos.</li></ul></section>
 <h2>Como conferir</h2><p>Descarte ideias repetidas e confira se o diferencial aparece no exemplo.</p>
 <h2>Continue a conversa</h2><p id="proxima">Escolha três ideias que eu consiga gravar na mesma cozinha em uma tarde.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

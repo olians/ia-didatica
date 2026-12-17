@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Descrever um produto</span></nav>
 <h1>Prompt para escrever uma descrição de produto</h1>
 <p>Uma ficha objetiva ajuda quem compara produtos.</p>
+<button hidden type="button" data-favorite="catalogo" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Crie título, três benefícios e descrição de até 60 palavras para [produto e detalhes]. Use só características informadas e liste dúvidas para o vendedor.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Crie título, três benefícios e descrição de até 60 palavras para caderno A5 de 80 folhas pautadas. Use só características informadas e liste dúvidas para o vendedor.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Venda este caderno.</p><h4>Possível resposta</h4><p>Caderno resistente e impermeável.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Crie título, três benefícios e descrição de até 60 palavras para caderno A5 de 80 folhas pautadas. Use só características informadas e liste dúvidas para o vendedor.</p><h4>Possível resposta</h4><p>Caderno A5, 80 folhas pautadas. Para anotações e listas. Confirme material da capa com o vendedor.</p></article></div>
+<ul><li>Usar só características informadas evita inventar.</li><li>Limite de palavras favorece leitura.</li><li>Compare com o produto real.</li></ul></section>
 <h2>Como conferir</h2><p>Compare cada afirmação com o produto real.</p>
 <h2>Continue a conversa</h2><p id="proxima">Faça uma versão para catálogo no WhatsApp.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

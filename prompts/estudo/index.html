@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Entender um assunto</span></nav>
 <h1>Prompt para entender um assunto difícil</h1>
 <p>Uma analogia aproxima o tema de algo familiar. Peça também o ponto em que a comparação deixa de funcionar.</p>
+<button hidden type="button" data-favorite="estudo" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Explique [assunto] para uma pessoa iniciante. Comece com uma analogia do cotidiano, dê dois exemplos e termine com três perguntas para verificar se entendi. Não invente informações.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Explique como funciona o Pix para uma pessoa iniciante. Comece com uma analogia do cotidiano, dê dois exemplos e termine com três perguntas para verificar se entendi. Não invente informações.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Explique Pix.</p><h4>Possível resposta</h4><p>Pix é um sistema de pagamentos.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Explique como funciona o Pix para uma pessoa iniciante. Comece com uma analogia do cotidiano, dê dois exemplos e termine com três perguntas para verificar se entendi. Não invente informações.</p><h4>Possível resposta</h4><p>É como transferir dinheiro entre contas sem usar dinheiro físico. Exemplos: pagar uma compra e dividir uma conta. Pergunta: o que você conferiria antes de enviar?</p></article></div>
+<ul><li>A analogia e os exemplos ajudam a entender.</li><li>As perguntas transformam leitura em prática.</li><li>Confira regras e limites no Banco Central.</li></ul></section>
 <h2>Como conferir</h2><p>Tente explicar com suas palavras e confira os termos em uma fonte de referência.</p>
 <h2>Continue a conversa</h2><p id="proxima">Onde essa analogia pode me confundir?</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

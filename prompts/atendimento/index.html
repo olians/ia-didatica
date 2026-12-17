@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Responder a uma reclamação</span></nav>
 <h1>Prompt para responder a uma reclamação de cliente</h1>
 <p>Uma resposta concreta mostra como continuar o atendimento.</p>
+<button hidden type="button" data-favorite="atendimento" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Escreva duas respostas curtas para [situação]. Reconheça o problema, peça apenas o necessário em canal privado e indique o próximo passo sem prometer compensação.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Escreva duas respostas curtas para pedido entregue com atraso. Reconheça o problema, peça apenas o necessário em canal privado e indique o próximo passo sem prometer compensação.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Responda ao cliente.</p><h4>Possível resposta</h4><p>Vamos devolver seu dinheiro.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Escreva duas respostas curtas para pedido entregue com atraso. Reconheça o problema, peça apenas o necessário em canal privado e indique o próximo passo sem prometer compensação.</p><h4>Possível resposta</h4><p>Sentimos pelo atraso. Envie o número do pedido em mensagem privada para verificarmos o próximo passo.</p></article></div>
+<ul><li>A restrição evita prometer compensação.</li><li>Canal privado reduz exposição de dados.</li><li>Confirme a ação disponível.</li></ul></section>
 <h2>Como conferir</h2><p>Confirme se a solução está ao seu alcance.</p>
 <h2>Continue a conversa</h2><p id="proxima">Faça uma versão com até 300 caracteres.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

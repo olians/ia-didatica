@@ -67,11 +67,12 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
-<dialog><form id="form">
-<h2>Novo roteiro</h2><label>Nome<input name="name" placeholder="Meu Reel"></label>
+<dialog id="new-project" aria-labelledby="new-project-title"><form id="form">
+<p>Traga um roteiro da <a href="/prompts/reels/">biblioteca de prompts</a>: cole uma cena por linha. O texto fica neste aparelho.</p><p id="import-status" role="status"></p>
+<h2 id="new-project-title">Novo roteiro</h2><label>Nome<input name="name" placeholder="Meu Reel" maxlength="120"></label>
 <label>Uma cena por linha. Separe fala e texto na tela com |<textarea name="raw" rows="7" placeholder="O que significa esse símbolo? | Olhe a etiqueta"></textarea></label>
 <p>Ao criar, você substitui o rascunho atual.</p>
 <button type="button" id="cancel">Cancelar</button> <button class="blue">Criar roteiro</button>

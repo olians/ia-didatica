@@ -185,18 +185,22 @@ function replaceProject(data){
   window.scrollTo(0,0);
 }
 byId('sample').onclick=()=>{if(confirm('Substituir o rascunho pelo exemplo?'))replaceProject(example());};
-byId('new').onclick=()=>select('dialog').showModal();
-byId('cancel').onclick=()=>select('dialog').close();
+byId('new').onclick=()=>byId('new-project').showModal();
+byId('cancel').onclick=()=>byId('new-project').close();
 byId('form').onsubmit=event=>{
   event.preventDefault();
   const form=new FormData(event.target);
-  const scenes=form.get('raw').trim().split(/\n+/).map(line=>{
+  const raw = form.get('raw').trim();
+  if (raw.length > 30000 || raw.split(/\n+/).length > 100) { byId('import-status').textContent = 'Limite de 100 cenas e 30 mil caracteres.'; return; }
+  const scenes=raw.split(/\n+/).map(line=>{
     const [fala,...rest]=line.split('|');
     return fromValues([fala.trim(),rest.join('|').trim()]);
   });
+  if(!confirm('Substituir o rascunho atual por '+scenes.length+' cenas? Exporte o CSV antes, se quiser preservá-lo.')) return;
+  byId('import-status').textContent = '';
   replaceProject({title:form.get('name')||'Meu Reel',pace:150,scenes});
   event.target.reset();
-  select('dialog').close();
+  byId('new-project').close();
 };
 
 function storyboard(){
@@ -429,3 +433,9 @@ byId('png').onclick=()=>canvas.toBlob(blob=>download(blob,'png'));
 render();
 show(0);
 draw();
+
+if (location.hash === '#novo') {
+  byId('new-project').showModal();
+  select('textarea[name=raw]').focus();
+  history.replaceState(null, '', location.pathname);
+}

@@ -24,11 +24,11 @@ footer .ia-social a:focus-visible{outline:3px solid #65e6bd;outline-offset:3px}
 @media print{footer .ia-social{display:none}}
 
 .ia-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:100%;margin:12px 0}
-footer .ia-share button,body #ia-metricas{background:#eef2ff;color:#203ea7;border:1px solid #ccd6fc;border-radius:12px;padding:10px 14px;font:650 16px/1.4 system-ui;min-height:44px;cursor:pointer}
+footer .ia-share button{background:#eef2ff;color:#203ea7;border:1px solid #ccd6fc;border-radius:12px;padding:10px 14px;font:650 16px/1.4 system-ui;min-height:44px;cursor:pointer}
 .ia-open,.ia-found:not(:empty){display:block;background:#eef4ff;color:#172957;border-radius:14px;padding:14px;margin:12px 0;font:16px/1.45 system-ui}
 body .ia-found a{display:block;min-height:44px;padding:10px 4px;box-sizing:border-box;color:#203ea7;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .ia-share button:focus-visible,.ia-found a:focus-visible{outline:3px solid #3454d1;outline-offset:3px}
-@media print{.ia-open,.ia-share,#ia-metricas{display:none!important}}
+@media print{.ia-open,.ia-share{display:none!important}}
 @media screen and (max-width:760px){
  body input:not([type=range]):not([type=checkbox]):not([type=radio]),body select,body textarea{font-size:max(16px,1em)}
  body.ia-editing #ia-dock{display:none}

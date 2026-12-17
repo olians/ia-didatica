@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Criar cartões de estudo</span></nav>
 <h1>Prompt para criar flashcards de estudo</h1>
 <p>Perguntas curtas facilitam a revisão.</p>
+<button hidden type="button" data-favorite="cartoes" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Transforme [anotações] em cartões com uma ideia por pergunta e respostas no verso. Marque lacunas sem completar com informações externas.</p>
@@ -48,11 +49,15 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Transforme a fotossíntese utiliza luz, água e gás carbônico em cartões com uma ideia por pergunta e respostas no verso. Marque lacunas sem completar com informações externas.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Faça flashcards.</p><h4>Possível resposta</h4><p>O que é fotossíntese? É o processo completo de produzir glicose.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Transforme a fotossíntese utiliza luz, água e gás carbônico em cartões com uma ideia por pergunta e respostas no verso. Marque lacunas sem completar com informações externas.</p><h4>Possível resposta</h4><p>Frente: quais recursos aparecem nas anotações? Verso: luz, água e gás carbônico. Outros detalhes: lacuna.</p></article></div>
+<ul><li>Uma ideia por cartão facilita revisão.</li><li>Restringir às anotações evita acrescentar conteúdo.</li><li>Confira o livro.</li></ul></section>
 <h2>Como conferir</h2><p>Confira os versos nas anotações e no livro.</p>
 <h2>Continue a conversa</h2><p id="proxima">Misture os cartões e pergunte um de cada vez.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
 <h2>Próximos passos</h2>
-<div class="pathways"><a href="/prompts/revisao/">Organizar revisões</a><a href="/prompts/quiz/">Treinar com perguntas</a><a href="/prompts/">Todos os prompts por tema</a></div>
+<div class="pathways"><a href="/prompts/revisao/">Organizar revisões</a><a href="/prompts/quiz/">Treinar com perguntas</a><a href="/ferramentas/derrote-o-chefe/">Derrote o Chefe</a><a href="/prompts/">Todos os prompts por tema</a></div>
 </main>
 <footer class="foot" id="sobre"><div class="line">
 <a href="/">IA Didática</a><a href="/sobre/">Sobre</a><a href="/privacidade/">Privacidade e termos</a>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

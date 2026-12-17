@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Escrever um e-mail</span></nav>
 <h1>Prompt para escrever um e-mail profissional</h1>
 <p>Dizer qual resposta você espera ajuda a fechar a mensagem com um pedido claro.</p>
+<button hidden type="button" data-favorite="email" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Escreva um e-mail para [destinatário] sobre [assunto]. Objetivo: [objetivo]. Use um tom cordial, direto e profissional. Não invente dados.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Escreva um e-mail para equipe de produção sobre mudança de horário. Objetivo: confirmar se todos podem chegar às 9h. Use um tom cordial, direto e profissional. Não invente dados.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Escreva um e-mail.</p><h4>Possível resposta</h4><p>Olá, ficou confirmado o novo horário.</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Escreva um e-mail para equipe de produção sobre mudança de horário. Objetivo: confirmar se todos podem chegar às 9h. Use um tom cordial, direto e profissional. Não invente dados.</p><h4>Possível resposta</h4><p>Olá, equipe! Vocês conseguem chegar às 9h? Por favor, confirmem a disponibilidade.</p></article></div>
+<ul><li>Destinatário e objetivo evitam compromisso inventado.</li><li>O tom cordial mantém o pedido claro.</li><li>Confirme horário e destinatários.</li></ul></section>
 <h2>Como conferir</h2><p>Confira nomes, horário e se o texto inventou algum compromisso.</p>
 <h2>Continue a conversa</h2><p id="proxima">Reduza a mensagem a quatro linhas e sugira um assunto curto.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

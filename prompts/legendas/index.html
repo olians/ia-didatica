@@ -40,6 +40,7 @@
 <nav aria-label="Caminho"><a href="/">Início</a> › <a href="/prompts/">Prompts</a> › <span aria-current="page">Editar legendas para celular</span></nav>
 <h1>Prompt para formatar legendas de vídeo para celular</h1>
 <p>Quebras naturais ajudam a acompanhar a fala.</p>
+<button hidden type="button" data-favorite="legendas" aria-pressed="false">♡ Salvar prompt</button><span class="favorite-status" role="status"></span>
 <h2>Modelo de prompt</h2>
 <p>Substitua os trechos entre colchetes antes de enviar o pedido à IA.</p>
 <p class="preview" id="modelo">Quebre [transcrição] em legendas de até duas linhas com no máximo 35 caracteres por linha. Preserve as palavras e sinalize trechos ambíguos.</p>
@@ -48,6 +49,10 @@
 <h2>Exemplo preenchido</h2>
 <p class="preview" id="exemplo">Quebre Hoje vamos aprender a criar uma horta em uma varanda pequena. em legendas de até duas linhas com no máximo 35 caracteres por linha. Preserve as palavras e sinalize trechos ambíguos.</p>
 <button hidden data-copy="exemplo">Copiar exemplo</button>
+<section class="raio-x"><h2>Raio-X de Respostas</h2><p>Exemplos didáticos simulados (trechos), não respostas obtidas de um modelo real. Um pedido estruturado ajuda, mas não garante acerto.</p>
+<div class="raio-grid"><article><h3>Pedido vago</h3><p class="preview">Melhore a legenda.</p><h4>Possível resposta</h4><p>Hoje vamos criar uma horta incrível!</p></article>
+<article><h3>Pedido estruturado</h3><p class="preview">Quebre Hoje vamos aprender a criar uma horta em uma varanda pequena. em legendas de até duas linhas com no máximo 35 caracteres por linha. Preserve as palavras e sinalize trechos ambíguos.</p><h4>Possível resposta</h4><p>Hoje vamos aprender a criar / uma horta em uma varanda pequena.</p></article></div>
+<ul><li>Preservar palavras evita mudar o sentido.</li><li>Limite de linhas favorece leitura.</li><li>Compare com áudio e cronometre.</li></ul></section>
 <h2>Como conferir</h2><p>Compare com o áudio e confira a leitura no celular.</p>
 <h2>Continue a conversa</h2><p id="proxima">Marque onde uma pausa melhoraria a leitura.</p>
 <button hidden data-copy="proxima">Copiar próxima pergunta</button>
@@ -60,7 +65,7 @@
 <a href="/feed.xml">RSS</a><a href="https://github.com/olians/ia-didatica">GitHub ↗</a>
 <a href="https://github.com/olians/ia-didatica/issues/new/choose">Sugerir melhoria ↗</a>
 <button hidden id="install">Instalar aplicativo</button>
-<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Métricas de uso por Simple Analytics. Você pode desativá-las em Privacidade.</p>
+<p>Atividades sem cadastro. Favoritos e progresso ficam neste navegador. Sem rastreamento de uso.</p>
 <p>Conteúdo <a href="https://github.com/olians/ia-didatica/blob/main/CONTEUDO.md">CC BY 4.0</a> · Código MIT · Marca e logotipo reservados.</p>
 </div></footer>
 </body></html>

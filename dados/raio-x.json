@@ -1,0 +1,402 @@
+{
+  "estudo": {
+    "pedido": "Explique Pix.",
+    "resposta_vaga": "Pix é um sistema de pagamentos.",
+    "resposta_estruturada": "É como transferir dinheiro entre contas sem usar dinheiro físico. Exemplos: pagar uma compra e dividir uma conta. Pergunta: o que você conferiria antes de enviar?",
+    "notas": [
+      "A analogia e os exemplos ajudam a entender.",
+      "As perguntas transformam leitura em prática.",
+      "Confira regras e limites no Banco Central."
+    ]
+  },
+  "email": {
+    "pedido": "Escreva um e-mail.",
+    "resposta_vaga": "Olá, ficou confirmado o novo horário.",
+    "resposta_estruturada": "Olá, equipe! Vocês conseguem chegar às 9h? Por favor, confirmem a disponibilidade.",
+    "notas": [
+      "Destinatário e objetivo evitam compromisso inventado.",
+      "O tom cordial mantém o pedido claro.",
+      "Confirme horário e destinatários."
+    ]
+  },
+  "reels": {
+    "pedido": "Crie um vídeo.",
+    "resposta_vaga": "Mostre fotos e conte uma história.",
+    "resposta_estruturada": "Gancho: suas fotos saem escuras? Desenvolvimento: mostre como aproveitar a luz da janela. Final: teste na próxima foto.",
+    "notas": [
+      "Público e duração delimitam o roteiro.",
+      "A estrutura vira cenas graváveis.",
+      "Cronometre as falas e confira a dica."
+    ]
+  },
+  "rotina": {
+    "pedido": "Organize minha semana.",
+    "resposta_vaga": "Estude duas horas todos os dias.",
+    "resposta_estruturada": "Em dias úteis, escolha 20 min de inglês e 20 min de caminhada à noite; troque a ordem se necessário.",
+    "notas": [
+      "O tempo disponível limita as tarefas.",
+      "A flexibilidade evita conflitos.",
+      "Confira seus compromissos reais."
+    ]
+  },
+  "quiz": {
+    "pedido": "Faça um quiz.",
+    "resposta_vaga": "Aqui estão dez perguntas e respostas.",
+    "resposta_estruturada": "Primeira pergunta: qual a função da luz na fotossíntese? Aguardo sua resposta.",
+    "notas": [
+      "Uma pergunta por vez evita antecipar o gabarito.",
+      "O tema orienta a dificuldade inicial.",
+      "Confira a explicação no livro."
+    ]
+  },
+  "ideias": {
+    "pedido": "Dê ideias de conteúdo.",
+    "resposta_vaga": "Faça vídeos de receitas.",
+    "resposta_estruturada": "Título: Sobras que viram almoço; formato: vídeo curto; diferencial: aproveitamento de ingredientes já cozidos.",
+    "notas": [
+      "Definir público torna a ideia relevante.",
+      "Título, formato e diferencial facilitam comparar.",
+      "Confira viabilidade e conservação dos alimentos."
+    ]
+  },
+  "resumo": {
+    "pedido": "Resuma isso.",
+    "resposta_vaga": "A oficina será na sexta na sala principal.",
+    "resposta_estruturada": "Fato: sexta-feira. Dúvida: sala ainda não confirmada. Ação: Júlia enviará convites.",
+    "notas": [
+      "Separar fatos de dúvidas impede completar lacunas.",
+      "O limite de pontos favorece clareza.",
+      "Compare cada item com o texto original."
+    ]
+  },
+  "compras": {
+    "pedido": "Qual mochila é melhor?",
+    "resposta_vaga": "Compre a B, cabe qualquer notebook.",
+    "resposta_estruturada": "A custa R$ 120; B, R$ 160. Ambas cabem no orçamento. Confirme as dimensões internas antes de escolher.",
+    "notas": [
+      "Orçamento e necessidade orientam a comparação.",
+      "Sinalizar lacunas evita recomendar às cegas.",
+      "Confira medidas e preços na loja."
+    ]
+  },
+  "prompt": {
+    "pedido": "Melhore meu pedido.",
+    "resposta_vaga": "Estude inglês uma hora por dia.",
+    "resposta_estruturada": "Qual seu nível e objetivo? Sugestão: ajude-me a praticar inglês para [objetivo], durante [tempo].",
+    "notas": [
+      "Pedir identificação de contexto evita presumir nível.",
+      "Campos explícitos tornam o pedido adaptável.",
+      "Confirme que os campos correspondem ao seu objetivo."
+    ]
+  },
+  "verificar": {
+    "pedido": "Isso é verdade?",
+    "resposta_vaga": "Sim, a biblioteca abre domingo.",
+    "resposta_estruturada": "Horário de domingo: fato verificável. Melhor da cidade: opinião. Consulte o horário publicado pela biblioteca.",
+    "notas": [
+      "Separar fato de opinião muda a análise.",
+      "Pedir fontes evita aceitar afirmação sem prova.",
+      "Confira o horário oficial atualizado."
+    ]
+  },
+  "entrevista": {
+    "pedido": "Faça uma entrevista.",
+    "resposta_vaga": "Liste seus pontos fortes e fracos.",
+    "resposta_estruturada": "Para editor júnior: conte como organizou um projeto com prazo curto. Aguardo sua resposta.",
+    "notas": [
+      "Cargo define perguntas relevantes.",
+      "Aguardar resposta permite feedback específico.",
+      "Use experiências reais."
+    ]
+  },
+  "receita": {
+    "pedido": "O que cozinhar?",
+    "resposta_vaga": "Faça arroz com molho de queijo.",
+    "resposta_estruturada": "Arroz com ovos e cenoura, em porções para quatro. Confira rótulos dos demais ingredientes antes de usar.",
+    "notas": [
+      "Informar restrições evita sugestões incompatíveis.",
+      "Quantidade e tempo orientam a escolha.",
+      "Confira rótulos e preparo seguro."
+    ]
+  },
+  "aula": {
+    "pedido": "Monte uma aula.",
+    "resposta_vaga": "Explique frações e dê exercícios.",
+    "resposta_estruturada": "5 min de pergunta inicial; 10 min com papel dividido; 20 min em duplas; 10 min de avaliação.",
+    "notas": [
+      "Turma e duração ajustam a proposta.",
+      "Etapas tornam o plano aplicável.",
+      "Some o tempo e teste o material."
+    ]
+  },
+  "rubrica": {
+    "pedido": "Avalie o trabalho.",
+    "resposta_vaga": "Dê nota pela qualidade.",
+    "resposta_estruturada": "Critério: explicar a evaporação. Níveis: identifica; explica com exemplo; relaciona a outras etapas.",
+    "notas": [
+      "Critério observável reduz julgamento subjetivo.",
+      "Níveis descrevem evidências, não pessoas.",
+      "Compare a aplicação entre avaliadores."
+    ]
+  },
+  "adaptar": {
+    "pedido": "Adapte uma atividade.",
+    "resposta_vaga": "Reduza o texto e retire questões.",
+    "resposta_estruturada": "Leitura guiada por parágrafos; apoio visual dos fatos; produção independente de interpretação.",
+    "notas": [
+      "Preservar objetivo mantém o desafio.",
+      "Três formatos permitem apoio gradual.",
+      "Confira se a habilidade ainda é avaliada."
+    ]
+  },
+  "debate": {
+    "pedido": "Faça um debate.",
+    "resposta_vaga": "Discuta por que celular atrapalha.",
+    "resposta_estruturada": "Em 20 min, equipes apresentam argumentos e fontes sobre benefícios e limites; mediador dá turnos iguais.",
+    "notas": [
+      "Pedir neutralidade evita uma conclusão pronta.",
+      "Papéis e tempo estruturam a conversa.",
+      "Confira equilíbrio e fontes."
+    ]
+  },
+  "experimento": {
+    "pedido": "Crie um experimento.",
+    "resposta_vaga": "Observe a sombra.",
+    "resposta_estruturada": "Registre o comprimento da sombra do mesmo objeto em horários diferentes, no mesmo local, sem olhar para o Sol.",
+    "notas": [
+      "Hipótese e variável constante orientam observação.",
+      "Tabela torna comparação possível.",
+      "Confira segurança e materiais."
+    ]
+  },
+  "saida": {
+    "pedido": "Faça perguntas.",
+    "resposta_vaga": "O que você aprendeu?",
+    "resposta_estruturada": "Lembrança: defina fato. Aplicação: classifique uma frase. Dúvida: escreva o que ainda precisa verificar.",
+    "notas": [
+      "Três tipos avaliam habilidades distintas.",
+      "Gabarito separado permite atividade autônoma.",
+      "Aceite justificativas alternativas válidas."
+    ]
+  },
+  "orcamento": {
+    "pedido": "Faça um orçamento.",
+    "resposta_vaga": "Três vídeos custam R$ 500.",
+    "resposta_estruturada": "Entrega: três vídeos curtos; revisões: [quantidade]; prazo: [a combinar]; valor: [preencher].",
+    "notas": [
+      "Campos em branco evitam valores inventados.",
+      "Entregas e revisões esclarecem escopo.",
+      "Confirme prazos e preço com o cliente."
+    ]
+  },
+  "atendimento": {
+    "pedido": "Responda ao cliente.",
+    "resposta_vaga": "Vamos devolver seu dinheiro.",
+    "resposta_estruturada": "Sentimos pelo atraso. Envie o número do pedido em mensagem privada para verificarmos o próximo passo.",
+    "notas": [
+      "A restrição evita prometer compensação.",
+      "Canal privado reduz exposição de dados.",
+      "Confirme a ação disponível."
+    ]
+  },
+  "catalogo": {
+    "pedido": "Venda este caderno.",
+    "resposta_vaga": "Caderno resistente e impermeável.",
+    "resposta_estruturada": "Caderno A5, 80 folhas pautadas. Para anotações e listas. Confirme material da capa com o vendedor.",
+    "notas": [
+      "Usar só características informadas evita inventar.",
+      "Limite de palavras favorece leitura.",
+      "Compare com o produto real."
+    ]
+  },
+  "estoque": {
+    "pedido": "Faça estoque.",
+    "resposta_vaga": "Anote o que vende.",
+    "resposta_estruturada": "Exemplo fictício: saldo inicial 10, entrada 5, saída 3, saldo final 12.",
+    "notas": [
+      "Movimentações explícitas permitem verificar.",
+      "Exemplo numérico ensina a fórmula.",
+      "Refaça a conta e compare com estoque físico."
+    ]
+  },
+  "campanha": {
+    "pedido": "Faça uma propaganda.",
+    "resposta_vaga": "Pão integral com 50% de desconto!",
+    "resposta_estruturada": "Foto do pão; texto: conheça nosso pão integral; convite: visite a padaria; retorno: perguntas recebidas.",
+    "notas": [
+      "Não inventar ofertas evita promoção inexistente.",
+      "Formato e convite facilitam execução.",
+      "Confirme disponibilidade e direitos de imagem."
+    ]
+  },
+  "aviso": {
+    "pedido": "Escreva um aviso.",
+    "resposta_vaga": "Biblioteca fechada sexta e sábado.",
+    "resposta_estruturada": "A biblioteca estará fechada na sexta para manutenção. A data de reabertura ainda precisa ser confirmada.",
+    "notas": [
+      "Distinguir mudança de incerteza evita inventar datas.",
+      "Começar pelo impacto ajuda o cidadão.",
+      "Compare com o comunicado oficial."
+    ]
+  },
+  "servico": {
+    "pedido": "Explique empréstimo de livros.",
+    "resposta_vaga": "Basta apresentar RG e comprovante de endereço.",
+    "resposta_estruturada": "Leve documento e faça cadastro presencial. Tipo de documento e horário: confirme no canal oficial.",
+    "notas": [
+      "Usar apenas regras fornecidas evita requisitos falsos.",
+      "Etapas e pendências tornam o processo claro.",
+      "Confira as regras atuais."
+    ]
+  },
+  "ata": {
+    "pedido": "Resuma a reunião.",
+    "resposta_vaga": "O grupo revisará o calendário até sexta.",
+    "resposta_estruturada": "Decisão: revisar o calendário. Prazo: indefinido. Evidência: não definiu prazo.",
+    "notas": [
+      "Separar decisão e pendência evita compromissos inventados.",
+      "Citar trecho facilita auditoria.",
+      "Compare com a ata aprovada."
+    ]
+  },
+  "acessibilidade": {
+    "pedido": "Descreva a imagem.",
+    "resposta_vaga": "Pessoa com deficiência chegando.",
+    "resposta_estruturada": "Rampa ao lado da entrada principal.",
+    "notas": [
+      "Não inferir identidades evita suposições.",
+      "Priorizar contexto torna descrição útil.",
+      "Compare com a imagem real."
+    ]
+  },
+  "consulta": {
+    "pedido": "Faça uma pesquisa.",
+    "resposta_vaga": "Você concorda que o horário é ruim?",
+    "resposta_estruturada": "Em quais horários costuma usar a biblioteca? Se não usa, o que dificulta? ",
+    "notas": [
+      "Pergunta neutra reduz indução.",
+      "Incluir não usuários amplia perspectivas.",
+      "Confira se cada questão trata de um assunto."
+    ]
+  },
+  "revisao": {
+    "pedido": "Ajude-me a estudar.",
+    "resposta_vaga": "Leia o livro inteiro diariamente.",
+    "resposta_estruturada": "Distribua os temas de geografia em blocos de 20 min; recorde sem consultar; retome erros e reserve um dia de folga.",
+    "notas": [
+      "Prazo e disciplina delimitam a rotina.",
+      "Recordação ativa distingue leitura de prática.",
+      "Confira se o conteúdo da prova está coberto."
+    ]
+  },
+  "cartoes": {
+    "pedido": "Faça flashcards.",
+    "resposta_vaga": "O que é fotossíntese? É o processo completo de produzir glicose.",
+    "resposta_estruturada": "Frente: quais recursos aparecem nas anotações? Verso: luz, água e gás carbônico. Outros detalhes: lacuna.",
+    "notas": [
+      "Uma ideia por cartão facilita revisão.",
+      "Restringir às anotações evita acrescentar conteúdo.",
+      "Confira o livro."
+    ]
+  },
+  "redacao": {
+    "pedido": "Melhore meu texto.",
+    "resposta_vaga": "Aqui está uma redação pronta.",
+    "resposta_estruturada": "Que exemplo mostra o que a leitura ensina? Qual é sua ideia central? Que frase você reformularia?",
+    "notas": [
+      "Perguntas preservam a autoria.",
+      "Aguardar versão incentiva revisão própria.",
+      "Confira se sua intenção permanece."
+    ]
+  },
+  "matematica": {
+    "pedido": "Resolva 20% de 80.",
+    "resposta_vaga": "A resposta é 16.",
+    "resposta_estruturada": "Pista: 20% equivale a 20 de cada 100. Como você transformaria isso em uma multiplicação?",
+    "notas": [
+      "A tentativa inicial direciona a pista.",
+      "Pedir uma etapa evita entregar tudo.",
+      "Teste seu resultado por outro método."
+    ]
+  },
+  "ingles": {
+    "pedido": "Ensine inglês.",
+    "resposta_vaga": "Memorize esta lista de palavras.",
+    "resposta_estruturada": "Excuse me, where is the bus station? Responda em inglês; vou corrigir uma expressão de cada vez.",
+    "notas": [
+      "O contexto cria vocabulário útil.",
+      "Uma fala por vez dá espaço à prática.",
+      "Confira significado em dicionário."
+    ]
+  },
+  "fontes": {
+    "pedido": "Qual texto está certo?",
+    "resposta_vaga": "O evento começa às 9h.",
+    "resposta_estruturada": "A anuncia início às 9h; B anuncia abertura às 8h. Podem ser etapas diferentes. Confira os comunicados originais.",
+    "notas": [
+      "Comparar palavras evita falsa contradição.",
+      "Não escolher sem evidência mantém a dúvida.",
+      "Confira data e contexto das fontes."
+    ]
+  },
+  "planos": {
+    "pedido": "Liste cenas.",
+    "resposta_vaga": "Filme a feira.",
+    "resposta_estruturada": "Plano geral da entrada; close das mãos de artesãos; registre áudio ambiente; estime duração por plano.",
+    "notas": [
+      "Enquadramento e ação tornam a lista gravável.",
+      "Agrupar por local reduz deslocamentos.",
+      "Confira autorização de imagem."
+    ]
+  },
+  "legendas": {
+    "pedido": "Melhore a legenda.",
+    "resposta_vaga": "Hoje vamos criar uma horta incrível!",
+    "resposta_estruturada": "Hoje vamos aprender a criar / uma horta em uma varanda pequena.",
+    "notas": [
+      "Preservar palavras evita mudar o sentido.",
+      "Limite de linhas favorece leitura.",
+      "Compare com áudio e cronometre."
+    ]
+  },
+  "gancho": {
+    "pedido": "Crie um gancho.",
+    "resposta_vaga": "Nunca mais vaze dados!",
+    "resposta_estruturada": "Fala: vai enviar este print? Imagem: destaque um dado que precisa ser coberto.",
+    "notas": [
+      "Objetivo define gancho relevante.",
+      "Não prometer além do conteúdo evita exagero.",
+      "Cronometre fala e teste a demonstração."
+    ]
+  },
+  "entrevistar": {
+    "pedido": "Faça perguntas à artesã.",
+    "resposta_vaga": "Por que você é a melhor artesã?",
+    "resposta_estruturada": "Qual foi sua primeira peça? Como você escolhe a argila? Que dica daria a iniciantes?",
+    "notas": [
+      "Perguntas abertas evitam pressupostos.",
+      "Sequência cria uma narrativa.",
+      "Confirme os fatos com a entrevistada."
+    ]
+  },
+  "narracao": {
+    "pedido": "Narre sobre o museu.",
+    "resposta_vaga": "Este museu é o mais antigo do país.",
+    "resposta_estruturada": "Venha conhecer o museu do bairro. Explore histórias e objetos da comunidade. [Pausa] Confira horários antes de visitar.",
+    "notas": [
+      "Tempo e ritmo orientam extensão.",
+      "Destacar fatos a confirmar reduz invenções.",
+      "Grave e cronometre a locução."
+    ]
+  },
+  "publicacao": {
+    "pedido": "Faça posts.",
+    "resposta_vaga": "Publique um vídeo viral.",
+    "resposta_estruturada": "Carrossel: luz lateral, posição, teste, comparação. Reels: mostre antes e depois. Legenda: experimente a janela.",
+    "notas": [
+      "Diversos formatos mantêm uma dica central.",
+      "A linguagem muda conforme o canal.",
+      "Compare com o tutorial original."
+    ]
+  }
+}

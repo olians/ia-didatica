@@ -223,50 +223,6 @@
   (footer.querySelector('.line, .wrap') || footer).append(links);
 })();
 
-// Uma única instalação por página. Os eventos não aceitam texto ou metadados.
-(() => {
-  const pref = 'ia-sem-metricas';
-  const toggle = document.getElementById('ia-metricas');
-  const signal = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
-  let off = true;
-  try { off = localStorage.getItem(pref) === '1'; } catch {}
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.textContent = signal ? 'Métricas desativadas pelo navegador' :
-      off ? 'Permitir métricas neste navegador' : 'Desativar métricas neste navegador';
-    toggle.disabled = signal;
-    toggle.onclick = () => {
-      try {
-        if (off) localStorage.removeItem(pref);
-        else localStorage.setItem(pref,'1');
-        location.reload();
-      } catch { toggle.textContent = 'O navegador bloqueou a preferência.'; }
-    };
-  }
-  const canonical = document.querySelector('link[rel=canonical]');
-  if (signal || off || !canonical || location.origin !== 'https://iadidatica.app' ||
-      location.pathname.replace(/index\.html$/, '') !== new URL(canonical.href).pathname) return;
-  const allowed = new Set(['demo_start','tutorial_click','exam_start','correction_saved',
-    'csv_download','pdf_download','image_download','print_requested','prompt_copy',
-    'share_click','share_complete','image_error','pdf_error','sprint_complete','quiz_complete']);
-  window.sa_event = window.sa_event || function(name) {
-    const q = window.sa_event.q || (window.sa_event.q = []);
-    if (q.length < 30) q.push([name]);
-  };
-  window.iaEvent = name => {
-    if (!allowed.has(name)) return;
-    try { window.sa_event(name); } catch {}
-  };
-  if (!document.querySelector('script[src*="scripts.simpleanalyticscdn.com"]')) {
-    const script = document.createElement('script');
-    script.async = true;
-    script.dataset.hostname = 'iadidatica.app';
-    script.dataset.strictUtm = 'true';
-    script.src = 'https://scripts.simpleanalyticscdn.com/latest.js';
-    document.head.append(script);
-  }
-})();
-
 // Também funciona em navegadores sem suporte a :has().
 for (const type of ['focusin','focusout']) {
   document.addEventListener(type, event => {
@@ -274,3 +230,36 @@ for (const type of ['focusin','focusout']) {
       document.body.classList.toggle('ia-editing',type === 'focusin');
   });
 }
+
+// Favorites share the existing ID-only localStorage format with the home library.
+(() => {
+  const button = document.querySelector('[data-favorite]');
+  if (!button) return;
+  const key = 'ia-favoritos';
+  const id = button.dataset.favorite;
+  const status = document.querySelector('.favorite-status');
+  function read() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(key) || '[]');
+      return new Set(Array.isArray(ids) ? ids.filter(x => typeof x === 'string') : []);
+    } catch { return new Set(); }
+  }
+  function draw() {
+    const active = read().has(id);
+    button.textContent = active ? '♥ Salvo — remover' : '♡ Salvar prompt';
+    button.setAttribute('aria-pressed', String(active));
+  }
+  button.hidden = false;
+  draw();
+  button.addEventListener('click', () => {
+    const ids = read();
+    if (ids.has(id)) ids.delete(id); else ids.add(id);
+    try {
+      localStorage.setItem(key, JSON.stringify([...ids]));
+      draw();
+      status.textContent = ids.has(id) ? 'Guardado neste navegador. Acesse Salvos para encontrar.' : 'Prompt removido dos favoritos.';
+    } catch { status.textContent = 'Não foi possível salvar: armazenamento indisponível.'; }
+  });
+  window.addEventListener('storage', event => { if (event.key === key || event.key === null) draw(); });
+  window.addEventListener('pageshow', draw);
+})();

@@ -16,3 +16,7 @@ Em site/atividades.js, copie um objeto existente. Mantenha um id único, minúsc
 - tags inclui sinônimos de busca. Use linguagem simples, exemplos brasileiros e dados fictícios.
 
 Para revisar a experiência, abra a atividade pelo link direto, observe o preenchimento dos campos e compare o texto copiado ao esperado. Considere a navegação com teclado e telas estreitas.
+
+### Exemplos e cenários de verificação
+
+Edite `dados/raio-x.json` (um exemplo por ID de atividade, três notas) ou `dados/cenarios.json` (schema em `dados/cenarios.schema.json`). Use apenas casos fictícios, fontes simuladas e explicações que permitam verificar a resposta. Execute `python gerar.py` e `python gerar_cenarios.py`, depois `python verificar_site.py` e `python tests/etapa1_smoke.py` com o site servido localmente e Playwright/Chromium.

@@ -51,3 +51,11 @@ Relatos de uso por iniciantes e professores, melhorias de acessibilidade e teste
 Código sob [MIT](LICENSE). Materiais sob [CC BY 4.0](CONTEUDO.md). Marca e logotipo reservados.
 
 [Instagram](https://www.instagram.com/didatica.ia/) · [YouTube](https://www.youtube.com/@iadidatica_canal)
+
+### Uso responsável da IA
+
+- [Escudo de Prompt](https://iadidatica.app/ferramentas/escudo/) substitui padrões de dados brasileiros por marcadores temporários. Revise a saída antes de copiar. A detecção é parcial e não garante anonimização.
+- [Modo Socrático](https://iadidatica.app/ferramentas/socratico/) prepara um pedido de tutoria para usar no assistente de sua escolha.
+- [Recibo de Transparência](https://iadidatica.app/ferramentas/recibo/) organiza uma declaração pessoal editável para copiar ou imprimir em PDF.
+
+As três ferramentas processam o conteúdo no navegador. Veja [como contribuir e testar](CONTRIBUTING.md).

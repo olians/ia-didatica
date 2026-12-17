@@ -20,3 +20,16 @@ Para revisar a experiência, abra a atividade pelo link direto, observe o preenc
 ### Exemplos e cenários de verificação
 
 Edite `dados/raio-x.json` (um exemplo por ID de atividade, três notas) ou `dados/cenarios.json` (schema em `dados/cenarios.schema.json`). Use apenas casos fictícios, fontes simuladas e explicações que permitam verificar a resposta. Execute `python gerar.py` e `python gerar_cenarios.py`, depois `python verificar_site.py` e `python tests/etapa1_smoke.py` com o site servido localmente e Playwright/Chromium.
+
+### Ferramentas de uso responsável
+
+O HTML de cada ferramenta fica em ferramentas/{escudo,socratico,recibo}/index.html. O atributo data-mode ativa o comportamento de site/oficina.js. Os estilos compartilhados ficam em site/oficina.css. Mantenha o catálogo, a busca em site/busca.js, os atalhos de site/base.js e o cache de sw.js em sincronia.
+
+1. Use dados fictícios e inclua um caso de teste para cada padrão novo. Teste também repetições, pontuação e possíveis falsos positivos. O Escudo reconhece formatos e não valida identidades.
+2. Nunca envie entradas para APIs, parâmetros de URL, logs ou armazenamento persistente. Preencha saídas com textContent ou value. Mantenha a revisão manual e o botão Limpar.
+3. Rode `python3 gerar.py` e `python3 verificar_site.py`. Sirva a raiz com `python3 -m http.server 8765 --bind 127.0.0.1`. Em outro terminal com Playwright e Chromium, rode `python3 tests/etapa2_smoke.py`. Configure BROWSER_EXECUTABLE se usar um Chromium externo.
+4. No pull request, descreva o problema, os passos para reproduzir e os testes feitos. Confira teclado, foco, zoom e impressão. Não anexe capturas com dados pessoais.
+
+### Contributing in English
+
+Use synthetic examples only. Keep user input on device and out of URLs, logs and persistent storage. Run the generation, validation and browser commands above. Include reproduction steps, keyboard and mobile checks, and privacy considerations in your pull request. Code is MIT, educational content is CC BY 4.0, and branding is reserved.

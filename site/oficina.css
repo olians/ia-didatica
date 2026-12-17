@@ -1,0 +1,13 @@
+.oficina form,.oficina #output{background:var(--paper,#f3f6fb);padding:clamp(14px,4vw,26px);border-radius:18px;margin:20px 0}
+.oficina label{display:block;font-weight:650;margin-bottom:16px}
+.oficina textarea{display:block;box-sizing:border-box;width:100%;padding:12px;margin-top:6px;font:400 16px/1.5 system-ui;resize:vertical;background:white;color:#102143;border:1px solid #687b98;border-radius:10px}
+.oficina summary{cursor:pointer;padding:14px 0;font-weight:700}
+.oficina #notice{scroll-margin-top:100px}
+.oficina #feedback{display:block;margin-top:10px}
+.oficina #restored,.receipt-print{white-space:pre-wrap;overflow-wrap:anywhere}
+.oficina #output h2{margin-top:0}
+.receipt-print{display:none}
+@media print{
+ body.printing-receipt > :not(.receipt-print){display:none!important}
+ .printing-receipt .receipt-print{display:block!important;font:12pt/1.5 sans-serif;color:#111}
+}

@@ -3,6 +3,10 @@
   const clean = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const toolsIndex = [
+    ["Escudo de Prompt", "/ferramentas/escudo/", "Documentos cpf cnpj telefone email privacidade anonimizar Oculte dados pessoais no navegador antes de copiar um pedido para a IA."],
+    ["Modo Socrático", "/ferramentas/socratico/", "Estudar tutor estudar socratico aprender Monte um pedido para estudar com pistas e perguntas, uma etapa por vez."],
+    ["Recibo de Transparência", "/ferramentas/recibo/", "Criar declaracao uso etica autoria transparencia pdf Registre como usou IA em um trabalho e o que conferiu por conta própria."],
+
     ["Gerador de Caça-Palavras", "/ferramentas/caca-palavras/", "criar professor escola pdf caça palavras jogo atividade imprimir gabarito alfabetização crie grades com suas e baixe o separado."],
     ["Diploma em Massa", "/ferramentas/diploma-em-massa/", "criar professor escola pdf diplomas certificados turma formatura alunos premiacao imprimir cole a lista da e gere um diploma por aluno."],
     ["Caligrafia Mágica", "/ferramentas/caligrafia-magica/", "criar professor escola pdf alfabetização escrita pontilhado cursiva bastão nome atividade letras nomes imprimir monte folhas com nomes, pontilhadas e linhas de treino."],

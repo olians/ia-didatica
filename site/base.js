@@ -36,6 +36,10 @@
 (() => {
   const path = location.pathname.replace(/index\.html$/, '');
   const names = {
+    escudo:'Escudo de Prompt',
+    socratico:'Modo Socrático',
+    recibo:'Recibo de Transparência',
+
     'corrige-facil':'Corrige Fácil','limpa-xerox':'Limpa Xerox','fotos-em-pdf':'Fotos em PDF',
     'caligrafia-magica':'Caligrafia Mágica','diploma-em-massa':'Diploma em Massa',
     'caca-palavras':'Caça-Palavras','cobrir-dados':'Cobrir dados','quanto-rende':'Quanto rende?',

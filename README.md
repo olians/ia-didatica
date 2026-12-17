@@ -2,36 +2,48 @@
 
 [**Abrir a plataforma**](https://iadidatica.app/) · [Contribuir](CONTRIBUTING.md) · [Sugerir uma atividade](https://github.com/olians/ia-didatica/issues/new/choose)
 
-Aprenda a escrever pedidos para IA, experimentar variações e conferir as respostas. O site oferece 40 atividades em português brasileiro, em dez categorias, sem cadastro ou chave de API.
+Aprenda a usar inteligência artificial na prática, em português brasileiro. O IA Didática é um projeto educacional open source que oferece **40 prompts em dez categorias e 12 ferramentas gratuitas**, sem cadastro ou chave de API. Foi pensado para iniciantes, professores, estudantes, criadores e quem quer resolver tarefas do dia a dia.
 
-[Buscar ferramentas](https://iadidatica.app/ferramentas/) · [Imprimir atividades para a turma](https://iadidatica.app/professores/) · [Treinar verificação de respostas](https://iadidatica.app/conferir/#treino)
+## Explore e experimente
 
-## Experimente em dois minutos
+- [Biblioteca de prompts](https://iadidatica.app/prompts/): exemplos, instruções e perguntas de revisão.
+- [Área do professor](https://iadidatica.app/professores/): prompts para aulas, fichas e materiais para imprimir.
+- [Corrige Fácil (beta)](https://iadidatica.app/ferramentas/corrige-facil/): configure o gabarito, imprima o cartão próprio, fotografe, revise as marcações e exporte as notas em CSV. O exemplo funciona sem impressão.
+- [Catálogo de ferramentas](https://iadidatica.app/ferramentas/): Corrige Fácil, Limpa Xerox, Caça-Palavras, Diploma em Massa, Caligrafia Mágica, Fotos em PDF, Cobrir dados, Quanto rende?, Derrote o Chefe, Quanto Custa em Vida?, Estúdio de Reels e Conferir respostas da IA.
+- [Desafio de 7 dias](https://iadidatica.app/desafio/) e [Radar de IA](https://iadidatica.app/noticias/): prática guiada e notícias em português.
+
+### Em dois minutos
 
 1. Abra [Criar um roteiro de Reel](https://iadidatica.app/#atividade/reels) e escolha **Usar exemplo**.
 2. Troque o público pelo seu, copie o prompt e cole no assistente de sua preferência.
 3. Leia a orientação de revisão e experimente a pergunta seguinte.
 
-Outros caminhos incluem [melhorar um pedido](https://iadidatica.app/#atividade/prompt), [praticar com perguntas](https://iadidatica.app/#atividade/quiz) e [conferir afirmações](https://iadidatica.app/#atividade/verificar).
+## Privacidade e segurança
 
-## Privacidade
+O montador combina textos no dispositivo. O site não executa modelos generativos. As ferramentas de imagem e correção processam arquivos no navegador. Os favoritos ficam no armazenamento local. O Corrige Fácil oferece recuperação opcional na aba, modo compartilhado e limpeza explícita; prefira códigos a nomes de alunos. Revise o cartão físico antes de lançar notas. Links compartilhados contêm apenas a rota pública, sem respostas ou arquivos.
 
-O montador combina textos no dispositivo. O site não executa modelos de IA. Os favoritos usam armazenamento local e podem ser removidos pelo coração. Links de atividades contêm apenas o identificador. Ao colar um pedido em outro serviço, valem as práticas desse serviço.
+A plataforma usa Simple Analytics para métricas de uso, com respeito a DNT/GPC e opção de desativar em [Privacidade e termos](https://iadidatica.app/privacidade/). A ferramenta não envia textos de avaliação, fotos ou respostas para as métricas. Ao abrir redes sociais ou colar um pedido em outro assistente, valem as políticas daquele serviço.
 
 ## Desenvolvimento e publicação
 
-Execute `python -m http.server 8000` na raiz e abra http://localhost:8000/. Não há instalação de pacotes.
+Site estático em HTML, CSS, JavaScript e Python para geração/verificação. Sem dependências de build.
 
-- O GitHub Pages publica a raiz de main. A página principal está em index.html. Os links antigos em site/ redirecionam para a raiz e preservam o identificador da atividade.
-- Para Cloudflare Pages, publique a raiz do repositório sem comando de build. O arquivo _headers se destina a essa hospedagem.
-- site/atividades.js reúne os materiais. site/app.js controla busca, montagem e favoritos. site/style.css contém o visual.
+```sh
+python3 -m http.server 8000
+# abra http://localhost:8000/
+python3 verificar_site.py
+```
 
-## Próximos passos
+- GitHub Pages publica a raiz de `main`. A home está em `index.html`; `site/index.html` redireciona os links legados. `_headers` é configuração alternativa para hospedagens compatíveis, como Cloudflare Pages; não é aplicada automaticamente pelo GitHub Pages.
+- `site/atividades.js`: dados dos prompts. `site/app.js`: montagem, busca e favoritos. `site/base.js`: navegação, compartilhamento e métricas.
+- `ferramentas/`, `estudio/` e `conferir/`: ferramentas independentes. `gerar.py`: geração das páginas de prompts e atualização de metadados e sitemap.
+- Ao criar uma atividade, acrescente os metadados de tema em `temas.py`, execute `python3 -B gerar.py` e revise o diff antes de publicar. Ao adicionar uma ferramenta, inclua sua rota no catálogo e no sitemap; a geração sincroniza as rotas do catálogo, inclusive as externas ao prefixo `/ferramentas/`.
+- `verificar_site.py` valida rotas do sitemap, os títulos, metadados, imagens sociais e links das ferramentas. Opcional: instale Playwright e Chromium, inicie o servidor na porta 8765 e execute `python3 tests/browser_smoke.py` para conferir navegação, layout e exportação com dados fictícios. Teste também o fluxo real em aparelhos Android/iOS antes de mudanças que envolvam câmera e impressão.
 
-Priorizar relatos de iniciantes sobre campos confusos e uso no celular. Ampliar as atividades com exemplos enviados pela comunidade. Criar guias de ferramentas conforme surgirem dúvidas recorrentes.
+## Contribua
+
+Relatos de uso por iniciantes e professores, melhorias de acessibilidade e testes em celulares são bem-vindos. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e abra uma issue descrevendo o problema e como reproduzi-lo, sem enviar dados pessoais.
 
 Código sob [MIT](LICENSE). Materiais sob [CC BY 4.0](CONTEUDO.md). Marca e logotipo reservados.
 
-## Biblioteca por tema
-
-Ao criar uma atividade em `site/atividades.js`, adicione em `temas.py` o objetivo no infinitivo, uma descrição da tarefa e os IDs de atividades relacionadas. Execute `python -B gerar.py` na raiz e confira o índice em `/prompts/`, os exemplos e o sitemap antes de publicar.
+[Instagram](https://www.instagram.com/didatica.ia/) · [YouTube](https://www.youtube.com/@iadidatica_canal)

@@ -7,6 +7,12 @@
     form.querySelectorAll('button').forEach(button => button.hidden = false);
     form.onsubmit = event => {
       event.preventDefault();
+      const missing = questions.find(question => !question.querySelector(":checked"));
+      if (missing) {
+        score.textContent = "Responda a todas as afirmações antes de conferir.";
+        missing.querySelector("input").focus();
+        return;
+      }
       let total = 0;
       for (const question of questions) {
         const correct = question.querySelector(':checked').value === question.dataset.answer;

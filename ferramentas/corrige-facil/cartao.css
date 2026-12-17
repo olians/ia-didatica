@@ -68,3 +68,8 @@ header .home-link:focus-visible{outline:3px solid #3454d1;outline-offset:3px}
 #sharedMode:checked::before{transform:translateX(20px)}
 #sharedMode:focus-visible{outline:3px solid #3454d1;outline-offset:4px}
 @media(forced-colors:active){#sharedMode{appearance:auto}#sharedMode::before{display:none}}
+
+.jump:not(:focus) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.jump:focus {position:absolute;top:0;left:0;background:white;color:#122145;padding:12px;z-index:40}
+header .ia-saved-link {display:inline-flex;align-items:center}
+@media print {.jump {display:none!important}}

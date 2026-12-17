@@ -293,6 +293,7 @@ $('remember').onchange=persist;
 function report(){
  persist();
  $('results').textContent='';$('csv').disabled=!records.length;
+ $('followResult').hidden=!records.length;
  $('summary').textContent=records.length?records.length+' cartão(ões) • Média '+fmt(records.reduce((s,r)=>s+r.score,0)/records.length):'Nenhum cartão registrado.';
  records.forEach((r,i)=>{
  const tr=$('results').insertRow();

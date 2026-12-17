@@ -242,6 +242,17 @@ def generate():
         url = f'{SITE}/{folder}/'
         if f"<loc>{url}</loc>" not in xml:
             xml = xml.replace('</urlset>', f'  <url><loc>{url}</loc></url>\n</urlset>')
+    # Use the catalog as source of truth, including tools outside /ferramentas/.
+    catalog = Path('ferramentas/index.html').read_text(encoding='utf-8')
+    tool_routes = re.findall(r'<a href="([^"]+)" data-group=', catalog)
+    if not tool_routes or len(set(tool_routes)) != len(tool_routes):
+        raise ValueError('Confira os caminhos das ferramentas')
+    for route in tool_routes:
+        if not route.startswith('/') or not Path(route.lstrip('/') + 'index.html').is_file():
+            raise ValueError(f'Ferramenta sem página: {route}')
+        url = SITE + route
+        if f'<loc>{url}</loc>' not in xml:
+            xml = xml.replace('</urlset>', f'  <url><loc>{url}</loc></url>\n</urlset>')
     save(sitemap, xml.replace('</urlset>', entries+'</urlset>'))
 
 

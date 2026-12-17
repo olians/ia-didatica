@@ -37,3 +37,11 @@ body main .ia-result-share{margin:12px 0;display:flex;flex-wrap:wrap;align-items
 body main .ia-result-share button{width:auto;max-width:100%;min-height:44px;border:1px solid #a6dbcf;background:#e5fbf4;color:#154e47;border-radius:12px;padding:10px 14px;font:650 15px/1.4 system-ui;cursor:pointer}
 body main .ia-result-share button:hover{background:#c6f7e7}
 @media print{body main .ia-result-share{display:none!important}}
+
+/* Follow-up after a successful tool use, without interrupting the workflow. */
+.ia-share[hidden] {display:none!important}
+.ia-follow {font-size:15px;line-height:1.5;margin:16px 0;color:#344566}
+.ia-follow a {color:#213e9c;font-weight:650;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:8px 0;min-height:44px}
+.ia-follow a:focus-visible,.ia-saved-link:focus-visible {outline:3px solid #3454d1;outline-offset:2px}
+header .ia-saved-link {font-size:15px;letter-spacing:normal;min-height:44px;align-items:center}
+@media print {.ia-follow,.ia-saved-link{display:none!important}}

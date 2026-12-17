@@ -47,6 +47,16 @@
   // Compartilhar só o endereço público, sem campos, fragmentos ou campanha.
   const currentTool = Object.keys(names).find(id => url(id) === path);
   const footer = document.querySelector('footer');
+  if (path !== '/') {
+    const header = document.querySelector('header.mast .desktop.menu, header nav[aria-label=Principal], header .home-link')?.closest('nav, header');
+    if (header) {
+      const saved = document.createElement('a');
+      saved.className = 'ia-saved-link';
+      saved.href = '/#salvos';
+      saved.textContent = '♡ Salvos';
+      (header.querySelector('.desktop.menu') || header.querySelector('.home-link')?.parentElement || header).append(saved);
+    }
+  }
   if (currentTool && footer) {
     const link = 'https://iadidatica.app' + path;
     function shareControl() {
@@ -76,7 +86,8 @@
       group.append(button,note);
       return group;
     }
-    (footer.querySelector('.line, .wrap') || footer).prepend(shareControl());
+    const footerShare = shareControl();
+    (footer.querySelector('.line, .wrap') || footer).prepend(footerShare);
 
     // Keep sharing independent of analytics and never pass the generated file.
     const result = shareControl();
@@ -90,6 +101,7 @@
       const refresh = () => {
         if (visible(el)) place(anchor(el));
         else result.remove();
+        if (currentTool === 'corrige-facil') footerShare.hidden = visible(el);
       };
       new MutationObserver(refresh).observe(el,{attributes:true,childList:true,attributeFilter:['hidden','disabled']});
       refresh();

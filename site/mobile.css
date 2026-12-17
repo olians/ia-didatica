@@ -45,3 +45,11 @@ body main .ia-result-share button:hover{background:#c6f7e7}
 .ia-follow a:focus-visible,.ia-saved-link:focus-visible {outline:3px solid #3454d1;outline-offset:2px}
 header .ia-saved-link {font-size:15px;letter-spacing:normal;min-height:44px;align-items:center}
 @media print {.ia-follow,.ia-saved-link{display:none!important}}
+
+body .ia-share .ia-whatsapp,body footer.foot .line .ia-share .ia-whatsapp {
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:10px 13px;border:1px solid #a6dbcf;border-radius:12px;background:#e5fbf4;
+ color:#154e47;font:650 14px/1.4 system-ui;text-decoration:none
+}
+body .ia-share .ia-whatsapp:hover {background:#c6f7e7;text-decoration:underline}
+body .ia-share .ia-whatsapp:focus-visible {outline:3px solid #3454d1;outline-offset:2px}

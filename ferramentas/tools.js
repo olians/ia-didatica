@@ -55,71 +55,167 @@ function cover() {
   const canvas = document.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const boxes = [];
-  let photo;
-  let start;
+  const mode = get('cover-mode');
+  let photo, start, corner, tapPointer, loading = false;
+  const pending = () => !!(start || corner || tapPointer !== undefined);
   function draw(extra) {
+    if (!photo) return;
+    // A imagem exportada contém pixels opacos, não camadas reversíveis.
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(photo, 0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#000';
     for (const rect of extra ? [...boxes, extra] : boxes) ctx.fillRect(...rect);
-    get('info').textContent = 'Tarjas aplicadas • ' + boxes.length;
-    get('undo').disabled = get('reset').disabled = get('export').disabled = !boxes.length || !!start;
+    if (corner) {
+      const radius = Math.max(4, canvas.width * .012);
+      ctx.strokeStyle = '#2449cf';
+      ctx.lineWidth = Math.max(2, radius / 3);
+      ctx.strokeRect(corner.x - radius, corner.y - radius, radius * 2, radius * 2);
+    }
+    const info = 'Tarjas aplicadas • ' + boxes.length;
+    if (get('info').textContent !== info) get('info').textContent = info;
+    get('undo').disabled = get('reset').disabled = get('export').disabled = !boxes.length || pending() || loading;
+    get('cover-cancel').hidden = !pending();
   }
-  get('files').onchange = async event => {
-    const file = event.target.files[0];
-    if (!file) return;
-    event.target.value = '';
-    if (boxes.length && !confirm('Trocar a imagem e descartar as tarjas?')) return;
-    get('files').disabled = true;
+  function instructions() {
+    get('cover-help').textContent = mode.value === 'drag'
+      ? 'Arraste entre os cantos da área que deseja cobrir.'
+      : corner ? 'Agora toque ou clique no canto oposto da área.' : 'Toque ou clique no primeiro canto da área a cobrir; depois marque o canto oposto.';
+  }
+  function clearSelection() {
+    const active = start?.id ?? tapPointer;
+    start = corner = tapPointer = undefined;
+    if (active !== undefined && canvas.hasPointerCapture(active)) canvas.releasePointerCapture(active);
+    instructions();
+  }
+  function cancel() {
+    clearSelection();
+    draw();
+  }
+  function replacePhoto(next) {
+    photo = next;
+    paint(photo, canvas, 4096);
+    boxes.length = 0;
+    clearSelection();
+    get('cover-form-status').textContent = '';
+    get('editor').hidden = false;
+    draw();
+  }
+  async function openImage(load) {
+    if (loading || (boxes.length && !confirm('Trocar a imagem e descartar as tarjas?'))) return;
+    loading = true;
+    get('files').disabled = get('cover-example').disabled = true;
     get('editor').hidden = true;
     statusText('Abrindo imagem…');
     try {
-      photo = await loadPhoto(file);
-      paint(photo, canvas, 4096);
-      boxes.length = 0;
-      start = null;
-      draw();
-      get('editor').hidden = false;
+      replacePhoto(await load());
       statusText('');
     } catch {
+      get('editor').hidden = !photo;
       statusText('Não consegui abrir a imagem. Tente JPG ou PNG.');
-    } finally { get('files').disabled = false; }
+    } finally {
+      loading = false;
+      get('files').disabled = get('cover-example').disabled = false;
+      draw();
+    }
+  }
+  get('files').onchange = event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (file) openImage(() => loadPhoto(file));
   };
+  get('cover-example').onclick = () => openImage(async () => {
+    const example = document.createElement('canvas');
+    example.width = 720;
+    example.height = 480;
+    const c = example.getContext('2d');
+    c.fillStyle = '#eef3ff'; c.fillRect(0,0,720,480);
+    c.fillStyle = '#17264b'; c.fillRect(0,0,720,92);
+    c.fillStyle = '#fff'; c.font = 'bold 30px system-ui'; c.fillText('Exemplo fictício • ficha de estudo',24,55);
+    c.fillStyle = '#fff'; c.fillRect(22,112,676,335);
+    c.fillStyle = '#17264b'; c.font = '23px system-ui';
+    ['Nome: Pessoa de Exemplo','Matrícula: EXEMPLO-000','Contato: exemplo@exemplo.invalid','Atividade: revise as frações.','Orientação: cubra os três primeiros campos.'].forEach((line,i)=>c.fillText(line,42,155+60*i));
+    const image = new Image();
+    image.src = example.toDataURL('image/png');
+    await image.decode();
+    return image;
+  });
   function point(event) {
     const bounds = canvas.getBoundingClientRect();
     return {
-      x: (event.clientX - bounds.left) * canvas.width / bounds.width,
-      y: (event.clientY - bounds.top) * canvas.height / bounds.height,
+      x: Math.max(0, Math.min(canvas.width, (event.clientX - bounds.left) * canvas.width / bounds.width)),
+      y: Math.max(0, Math.min(canvas.height, (event.clientY - bounds.top) * canvas.height / bounds.height)),
       id: event.pointerId
     };
   }
-  function rectangle(event) {
-    const end = point(event);
-    const left = Math.floor(Math.min(start.x, end.x));
-    const top = Math.floor(Math.min(start.y, end.y));
-    return [left, top, Math.ceil(Math.max(start.x, end.x)) - left,
-      Math.ceil(Math.max(start.y, end.y)) - top];
+  function rectangle(first, end) {
+    const left = Math.floor(Math.min(first.x, end.x));
+    const top = Math.floor(Math.min(first.y, end.y));
+    return [left, top, Math.ceil(Math.max(first.x, end.x)) - left,
+      Math.ceil(Math.max(first.y, end.y)) - top];
   }
+  function commit(box) {
+    if (box[2] >= 2 && box[3] >= 2) boxes.push(box);
+    else statusText('Selecione uma área maior para aplicar a tarja.');
+    cancel();
+  }
+  mode.onchange = () => { statusText(''); cancel(); };
+  get('cover-cancel').onclick = cancel;
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && pending()) cancel();
+  });
   canvas.onpointerdown = event => {
-    if (start || event.button !== 0) return;
+    if (!photo || loading || start || tapPointer !== undefined || event.button !== 0) return;
+    statusText('');
     canvas.setPointerCapture(event.pointerId);
-    start = point(event);
+    if (mode.value === 'drag') start = point(event);
+    else tapPointer = event.pointerId;
     draw();
   };
   canvas.onpointermove = event => {
-    if (start?.id === event.pointerId) draw(rectangle(event));
+    if (start?.id === event.pointerId) draw(rectangle(start, point(event)));
   };
   canvas.onpointerup = event => {
-    if (start?.id !== event.pointerId) return;
-    const box = rectangle(event);
-    if (box[2] >= 2 && box[3] >= 2) boxes.push(box);
-    start = null;
-    draw();
+    if (start?.id === event.pointerId) {
+      commit(rectangle(start, point(event)));
+    } else if (tapPointer === event.pointerId) {
+      tapPointer = undefined;
+      const end = point(event);
+      if (corner) commit(rectangle(corner, end));
+      else { corner = end; instructions(); draw(); }
+    }
   };
-  canvas.onlostpointercapture = () => { start = null; draw(); };
+  canvas.onpointercancel = event => {
+    if (start?.id === event.pointerId || tapPointer === event.pointerId) cancel();
+  };
+  canvas.onlostpointercapture = event => {
+    if (start?.id === event.pointerId || tapPointer === event.pointerId) cancel();
+  };
+  get('cover-form').onsubmit = event => {
+    event.preventDefault();
+    if (!photo || loading) return;
+    const fields = ['cover-x','cover-y','cover-w','cover-h'].map(get);
+    const [x,y,w,h] = fields.map(field=>field.valueAsNumber);
+    const invalid = fields.find(field=>!field.validity.valid);
+    if (invalid || x+w>100 || y+h>100) {
+      get('cover-form-status').textContent = 'Use valores inteiros válidos de 0 a 100 e mantenha a tarja dentro da imagem.';
+      (invalid || (x+w>100 ? fields[2] : fields[3])).focus();
+      return;
+    }
+    const box = rectangle({x:x*canvas.width/100,y:y*canvas.height/100},
+      {x:(x+w)*canvas.width/100,y:(y+h)*canvas.height/100});
+    if (box[2]<2 || box[3]<2) {
+      get('cover-form-status').textContent = 'Aumente a largura ou a altura da tarja.';
+      return;
+    }
+    commit(box);
+    get('cover-form-status').textContent = 'Tarja aplicada. Confira o resultado.';
+  };
   get('undo').onclick = () => { boxes.pop(); draw(); };
   get('reset').onclick = () => { boxes.length = 0; draw(); };
   get('export').onclick = async () => {
-    if (start || !boxes.length) return;
+    if (pending() || !boxes.length || loading) return;
+    draw();
     try { download(await encode(canvas, 'image/png'), 'print-protegido.png'); }
     catch { statusText('Falha ao salvar a imagem. Tente um print menor.'); }
   };

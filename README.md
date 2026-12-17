@@ -18,6 +18,10 @@ Aprenda a usar inteligência artificial na prática, em português brasileiro. O
 2. Troque o público pelo seu, copie o prompt e cole no assistente de sua preferência.
 3. Leia a orientação de revisão e experimente a pergunta seguinte.
 
+## Uso com internet limitada
+
+Em [Usar sem internet](https://iadidatica.app/offline/) é possível preparar três pacotes de páginas e arquivos estáticos: professores (fichas, guia, seis prompts e exercício), documentos (Cobrir dados, Fotos em PDF e Limpa Xerox) e Corrige Fácil. O navegador pode remover os arquivos; confira o estado após atualizações. Não são armazenados documentos de usuários pelo Service Worker. Recursos externos exigem internet.
+
 ## Privacidade e segurança
 
 O montador combina textos no dispositivo. O site não executa modelos generativos. As ferramentas de imagem e correção processam arquivos no navegador. Os favoritos ficam no armazenamento local. O Corrige Fácil oferece recuperação opcional na aba, modo compartilhado e limpeza explícita; prefira códigos a nomes de alunos. Revise o cartão físico antes de lançar notas. Links compartilhados contêm apenas a rota pública, sem respostas ou arquivos.
@@ -38,7 +42,7 @@ python3 verificar_site.py
 - `site/atividades.js`: dados dos prompts. `site/app.js`: montagem, busca e favoritos. `site/base.js`: navegação, compartilhamento e métricas.
 - `ferramentas/`, `estudio/` e `conferir/`: ferramentas independentes. `gerar.py`: geração das páginas de prompts e atualização de metadados e sitemap.
 - Ao criar uma atividade, acrescente os metadados de tema em `temas.py`, execute `python3 -B gerar.py` e revise o diff antes de publicar. Ao adicionar uma ferramenta, inclua sua rota no catálogo e no sitemap; a geração sincroniza as rotas do catálogo, inclusive as externas ao prefixo `/ferramentas/`.
-- `verificar_site.py` valida rotas do sitemap, os títulos, metadados, imagens sociais e links das ferramentas. Opcional: instale Playwright e Chromium, inicie o servidor na porta 8765 e execute `python3 tests/browser_smoke.py` para conferir navegação, layout e exportação com dados fictícios. Teste também o fluxo real em aparelhos Android/iOS antes de mudanças que envolvam câmera e impressão.
+- `verificar_site.py` valida rotas do sitemap, os títulos, metadados, imagens sociais e links das ferramentas. Opcional: instale Playwright e Chromium, inicie o servidor na porta 8765 e execute `python3 tests/browser_smoke.py` para conferir navegação, layout e exportação com dados fictícios. Execute também `python3 tests/inclusao_smoke.py` (Playwright e Pillow) para validar tarjas, compartilhamento, impressão do Estúdio e pacotes offline; `python3 tests/mobile_performance.py` simula rede de 1,6 Mb/s e CPU 4× mais lenta em seis páginas. Teste também o fluxo real em aparelhos Android/iOS antes de mudanças que envolvam câmera e impressão.
 
 ## Contribua
 

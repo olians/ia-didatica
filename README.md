@@ -1,5 +1,11 @@
 # IA Didática
 
+**IA Didática is a free, open-source platform for learning AI in Brazilian Portuguese.** Students, teachers, and first-time users can practice writing prompts, test how a classifier learns from examples, and check AI-generated claims against sources. The activities run in the browser without an account, an API key, or analytics.
+
+[**Play Dida (beta)**](https://iadidatica.app/dida/) · [Explore 40 prompts](https://iadidatica.app/prompts/) · [Browse the teaching materials](https://iadidatica.app/professores/)
+
+## Em português
+
 [**Abrir a plataforma**](https://iadidatica.app/) · [Contribuir](CONTRIBUTING.md) · [Sugerir uma atividade](https://github.com/olians/ia-didatica/issues/new/choose)
 
 Aprenda a usar inteligência artificial na prática, em português brasileiro. O IA Didática é um projeto educacional open source que oferece **40 prompts em dez categorias e 17 recursos no catálogo**, sem cadastro ou chave de API. Foi pensado para iniciantes, professores, estudantes, criadores e quem quer resolver tarefas do dia a dia.

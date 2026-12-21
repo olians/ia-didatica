@@ -1,0 +1,51 @@
+"""Run against the repository root served on port 8765."""
+import os
+from playwright.sync_api import sync_playwright
+
+url = os.environ.get('DIDA_URL', 'http://127.0.0.1:8765').rstrip('/')
+with sync_playwright() as playwright:
+    for lite in (False, True):
+        browser = playwright.chromium.launch(
+            executable_path=os.getenv('CHROMIUM'),
+            args=['--disable-webgl'] if lite else ['--enable-unsafe-swiftshader'])
+        page = browser.new_page(viewport={'width': 1280 if lite else 390, 'height': 844},
+                                service_workers='block')
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.set_default_timeout(10000)
+        page.goto(url + '/')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert page.locator('#demo').inner_text().strip()
+        page.click('.play-dida')
+        assert page.url == url + '/dida/'
+        page.click('#play')
+        assert page.evaluate('!!renderer') != lite
+        page.locator('#targets button').first.click()
+        for label in ('Azul', '3 janelas', 'Jardim', 'Construir e conferir', 'Voltar à praça'):
+            page.locator('dialog button', has_text=label).last.click()
+        page.locator('#targets button').nth(1).click()
+        page.locator('dialog button', has_text='Papel').first.click()
+        page.locator('dialog button', has_text='Papel').first.click()
+        assert '✗' in page.inner_text('dialog')
+        page.locator('dialog button', has_text='Lata').click()
+        page.locator('dialog .go').click()
+        page.click('#close')
+        page.locator('#targets button').last.click()
+        page.locator('dialog button', has_text='Não confere').click()
+        assert 'registro' in page.inner_text('#msg')
+        for answer in ('△ Não confere', '✓ Confere'):
+            page.locator('dialog .go').click()
+            page.get_by_role('button', name=answer, exact=True).click()
+        assert 'Festa da Pergunta voltou' in page.inner_text('dialog')
+        page.reload()
+        page.click('#play')
+        assert '3/3' in page.inner_text('#progress')
+        page.click('header button')
+        page.click('main a')
+        page.goto(url + '/ferramentas/')
+        page.fill('#term', 'jogo dida')
+        assert page.locator('#tools a:visible').count() == 1
+        assert page.locator('#tools a:visible').get_attribute('href') == '/dida/'
+        assert not errors, errors
+        print('OK', 'modo leve' if lite else 'WebGL')
+        browser.close()

@@ -4,6 +4,8 @@
 
 ## Aprender e praticar
 
+- [Dida — A Cidade que Aprende](https://iadidatica.app/dida/) (beta) — jogo sobre prompts, classificação de exemplos e verificação de fontes.
+
 - [Página inicial](https://iadidatica.app/): monte seu primeiro pedido em português.
 - [Ferramentas gratuitas](https://iadidatica.app/ferramentas/): encontre utilitários para documentos, vídeo, estudos e cálculos.
 

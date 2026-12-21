@@ -2,7 +2,16 @@
 
 [**Abrir a plataforma**](https://iadidatica.app/) · [Contribuir](CONTRIBUTING.md) · [Sugerir uma atividade](https://github.com/olians/ia-didatica/issues/new/choose)
 
-Aprenda a usar inteligência artificial na prática, em português brasileiro. O IA Didática é um projeto educacional open source que oferece **40 prompts em dez categorias e 12 ferramentas gratuitas**, sem cadastro ou chave de API. Foi pensado para iniciantes, professores, estudantes, criadores e quem quer resolver tarefas do dia a dia.
+Aprenda a usar inteligência artificial na prática, em português brasileiro. O IA Didática é um projeto educacional open source que oferece **40 prompts em dez categorias e 17 recursos no catálogo**, sem cadastro ou chave de API. Foi pensado para iniciantes, professores, estudantes, criadores e quem quer resolver tarefas do dia a dia.
+
+## [Jogue Dida — A Cidade que Aprende](https://iadidatica.app/dida/) · beta
+
+Em três missões, você monta um pedido com cartões, treina um classificador por exemplos e confere um aviso em fontes fictícias. O jogo roda no navegador, com controles de toque e teclado e um modo leve para aparelhos sem WebGL.
+
+**Para experimentar o aprendizado de máquina**, escolha Inventor → Reciclagem. Marque a lata como papel e classifique os outros exemplos corretamente. Observe o resultado para a colher. Troque o rótulo da lata e compare a nova previsão. O classificador usa rigidez e brilho simulados, sem reconhecimento de imagens ou API externa.
+
+- [Código e limites do protótipo](dida/README.md) · [Classificador e missões](dida/game.js) · [Cenário 3D](dida/world.js) · [Teste de regressão](tests/dida_smoke.py)
+- [Atividade para professores](https://iadidatica.app/professores/) · [Relatar um problema](https://github.com/olians/ia-didatica/issues/new/choose)
 
 ## Explore e experimente
 
@@ -39,7 +48,7 @@ python3 verificar_site.py
 ```
 
 - GitHub Pages publica a raiz de `main`. A home está em `index.html`; `site/index.html` redireciona os links legados. `_headers` é configuração alternativa para hospedagens compatíveis, como Cloudflare Pages; não é aplicada automaticamente pelo GitHub Pages.
-- `site/atividades.js`: dados dos prompts. `site/app.js`: montagem, busca e favoritos. `site/base.js`: navegação, compartilhamento e métricas.
+- `site/atividades.js`: dados dos prompts. `site/app.js`: montagem, busca e favoritos. `site/base.js`: navegação e compartilhamento.
 - `ferramentas/`, `estudio/` e `conferir/`: ferramentas independentes. `gerar.py`: geração das páginas de prompts e atualização de metadados e sitemap.
 - Ao criar uma atividade, acrescente os metadados de tema em `temas.py`, execute `python3 -B gerar.py` e revise o diff antes de publicar. Ao adicionar uma ferramenta, inclua sua rota no catálogo e no sitemap; a geração sincroniza as rotas do catálogo, inclusive as externas ao prefixo `/ferramentas/`.
 - `verificar_site.py` valida rotas do sitemap, os títulos, metadados, imagens sociais e links das ferramentas. Opcional: instale Playwright e Chromium, inicie o servidor na porta 8765 e execute `python3 tests/browser_smoke.py` para conferir navegação, layout e exportação com dados fictícios. Execute também `python3 tests/inclusao_smoke.py` (Playwright e Pillow) para validar tarjas, compartilhamento, impressão do Estúdio e pacotes offline; `python3 tests/mobile_performance.py` simula rede de 1,6 Mb/s e CPU 4× mais lenta em seis páginas. Teste também o fluxo real em aparelhos Android/iOS antes de mudanças que envolvam câmera e impressão.
@@ -64,6 +73,6 @@ As três ferramentas processam o conteúdo no navegador. Veja [como contribuir e
 
 O [Laboratório de IA](https://iadidatica.app/laboratorio/) demonstra segmentação com vocabulário limitado, amostragem com pesos fictícios elevados a 1/T e janela de três mensagens. As simulações não reproduzem um modelo comercial. A trilha combina experiência, objetivo e tempo. Prepare o pacote de professores para acessar o laboratório offline. Algumas atividades vinculadas exigem acesso separado.
 
-O [desafio](https://iadidatica.app/desafio/) preserva as conclusões anteriores pelo número do dia. Textos são opcionais para quem já concluiu a missão. O armazenamento persistente dos registros é optativo. O PDF inclui os textos atuais e o certificado de participação. O backup JSON transfere apenas favoritos e progresso.
+O [desafio](https://iadidatica.app/desafio/) preserva as conclusões anteriores pelo número do dia. Textos são opcionais para quem já concluiu a missão. O armazenamento persistente dos registros é optativo. O PDF inclui os textos atuais e o certificado de participação. O backup JSON transfere favoritos e progresso da trilha. O diário do jogo fica separado no navegador.
 
 Para validar localmente, execute tests/etapa3_smoke.py com Playwright, Chromium e PyMuPDF, seguindo a configuração de servidor em CONTRIBUTING.md. A sexta ficha da área de professores propõe uma aplicação de 25 minutos e feedback voluntário sem dados pessoais.

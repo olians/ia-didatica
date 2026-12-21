@@ -34,6 +34,7 @@
 
 // Mobile shortcuts use real links so the browser's Back button still works.
 (() => {
+  if (document.body.hasAttribute('data-game')) return;
   const path = location.pathname.replace(/index\.html$/, '');
   const names = {
     escudo:'Escudo de Prompt',
@@ -185,7 +186,7 @@
   bar.id='ia-dock'; bar.setAttribute('role','navigation'); bar.setAttribute('aria-label','Atalhos');
   const more = document.createElement('dialog');
   more.id='ia-links'; more.setAttribute('aria-label','Mais opções');
-  more.innerHTML='<form method="dialog"><button>Fechar ×</button></form><a href="/professores/">Professores</a><a href="/estudio/">Estúdio de Reels</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio de 7 dias</a><a href="/noticias/">Radar de IA</a><a href="/sobre/">Sobre</a><a href="/offline/">Usar sem internet</a><a href="/privacidade/">Privacidade</a>';
+  more.innerHTML='<form method="dialog"><button>Fechar ×</button></form><a href="/dida/">Jogar com Dida</a><a href="/professores/">Professores</a><a href="/estudio/">Estúdio de Reels</a><a href="/#aprender">Aprender</a><a href="/desafio/">Desafio de 7 dias</a><a href="/noticias/">Radar de IA</a><a href="/sobre/">Sobre</a><a href="/offline/">Usar sem internet</a><a href="/privacidade/">Privacidade</a>';
   more.onclick=e=>{if(e.target.closest('a'))more.close()};
   const items=[
     ['Início','/','M3 10 12 3 21 10V21H15V14H9V21H3Z'],

@@ -34,7 +34,15 @@
 <script defer src="/site/base.js"></script>
 <link rel="stylesheet" href="/site/destaque-corrige.css">
 
-</head>
+<style>
+.play-dida{display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:22px;margin-top:20px;padding:24px 3% 24px 32%;background:linear-gradient(90deg,transparent 11%,#18295311 18%,#182953 32%),url(/dida/praca.webp) left 58% / 57% auto no-repeat,#182953;color:white;text-decoration:none}
+.play-dida:hover,.play-dida:focus-visible{color:white;text-decoration:none;box-shadow:0 0 0 4px #3454d1}
+.play-dida small{color:#83f5d4;font-size:12px;font-weight:800;letter-spacing:1.5px}
+.play-dida strong{display:block;color:white;line-height:1.15;font-size:clamp(21px,2.2vw,30px);letter-spacing:-.035em;margin:4px 0 6px}
+.play-dida span{display:block;color:#eef3ff;line-height:1.4;max-width:46ch;font-size:15px;font-weight:450}
+.play-dida b{display:block;white-space:nowrap;border-radius:32px;background:#65e6bd;color:#14213d;padding:12px 18px}
+@media(max-width:760px){.play-dida{display:block;padding:16px 14px 16px 33%;margin-top:12px;background:linear-gradient(90deg,transparent 19%,#182953 34%),url(/dida/praca.webp) calc(16% - 78px) 57%/420px auto no-repeat,#182953}.play-dida span{font-size:14px}.play-dida b{width:max-content;margin-top:12px;font-size:14px;padding:11px 15px}.play-dida strong{font-size:20px}}
+</style></head>
 <body>
 <a href="#conteudo" class="jump">Pular para o conteúdo</a>
 <header class="mast"><div class="line">
@@ -45,10 +53,11 @@
 </div></header>
 <main id="conteudo">
 <aside class="wrap" id="recent-tools" hidden><b>Usadas recentemente</b><button>Limpar</button><div></div></aside>
-<div class="wrap"><a href="/ferramentas/corrige-facil/" class="cf-destaque">
-<svg aria-hidden="true" viewBox="0 0 44 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="3" width="34" height="42" rx="5"/><path d="M13 13h17M13 22h8M13 31l5 5 13-13"/></svg>
-<span><strong>Corrige Fácil</strong><small>BETA</small><span>Corrija provas por foto e exporte as notas da turma. Sem cadastro.</span></span>
-<b>Testar agora →</b></a></div>
+<div class="wrap">
+<a class="play-dida" href="/dida/">
+<div><small>JOGO 3D · BETA</small><strong>Dida — A Cidade que Aprende</strong>
+<span>Monte um pedido, treine um robô e investigue um aviso em três missões gratuitas.</span></div>
+<b>Jogar agora →</b></a></div>
 <div id="inicio"></div>
 <section class="wrap hero">
 <div><span class="label"><i></i> IA PARA INICIANTES</span>
@@ -69,6 +78,10 @@
 </section>
 <section class="wrap" id="ferramentas" aria-labelledby="quick-title">
 <div class="row"><h2 id="quick-title">Ferramentas rápidas</h2><a href="/ferramentas/">Ver todas as ferramentas →</a></div>
+<div><a href="/ferramentas/corrige-facil/" class="cf-destaque">
+<svg aria-hidden="true" viewBox="0 0 44 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="3" width="34" height="42" rx="5"/><path d="M13 13h17M13 22h8M13 31l5 5 13-13"/></svg>
+<span><strong>Corrige Fácil</strong><small>BETA</small><span>Corrija provas por foto e exporte as notas da turma. Sem cadastro.</span></span>
+<b>Testar agora →</b></a></div>
 <div class="pathways"><a href="/professores/">Modo professor →</a><a href="/desafio/">Desafio de 7 dias →</a><a href="/conferir/">Confira esta resposta →</a></div>
 <div class="quick-tools">
   <a href="/ferramentas/limpa-xerox/">

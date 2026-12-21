@@ -260,7 +260,7 @@ def generate():
         source = file.read_text(encoding='utf-8')
         if '/site/mobile.css' in source and '/site/base.js' in source:
             continue
-        if file != Path('site/index.html') and '<header' in file.read_text(encoding='utf-8'):
+        if file not in (Path('site/index.html'), Path('dida/index.html')) and '<header' in file.read_text(encoding='utf-8'):
             layout(file)
     home = Path('index.html')
     block = '<!-- biblioteca -->\n'+'\n'.join(cards)+'\n<!-- fim biblioteca -->'

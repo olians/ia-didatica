@@ -35,7 +35,7 @@ Em seis missões, você monta um pedido, treina um classificador por exemplos, c
 
 ## Uso com internet limitada
 
-Em [Usar sem internet](https://iadidatica.app/offline/) é possível preparar três pacotes de páginas e arquivos estáticos: professores (fichas, guia, seis prompts e exercício), documentos (Cobrir dados, Fotos em PDF e Limpa Xerox) e Corrige Fácil. O navegador pode remover os arquivos; confira o estado após atualizações. Não são armazenados documentos de usuários pelo Service Worker. Recursos externos exigem internet.
+Em [Usar sem internet](https://iadidatica.app/offline/) é possível preparar quatro pacotes de páginas e arquivos estáticos: DIDA (jogo completo), professores (fichas, guia, seis prompts e exercício), documentos (Cobrir dados, Fotos em PDF e Limpa Xerox) e Corrige Fácil. O navegador pode remover os arquivos; confira o estado após atualizações. Não são armazenados documentos de usuários pelo Service Worker. Recursos externos exigem internet.
 
 ## Privacidade e segurança
 

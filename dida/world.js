@@ -106,6 +106,19 @@ function build(){
   if(i===4){box(0,.7,.3,.46,.42,.18,blue,npc);box(0,.7,.42,.23,.1,.08,white,npc)}
   if(i===5){box(.36,.65,.35,.36,.5,.08,white,npc);box(.36,.73,.41,.24,.065,.04,navy,npc)}
  })
+ // Lanternas e varais de bandeirinhas ao redor das árvores.
+ for(let i=0;i<12;i++){
+  const a=(i+.5)*Math.PI/6,post=group(Math.cos(a)*7.7,0,Math.sin(a)*7.7)
+  post.rotation.y=-a
+  drum(0,1.25,0,.06,2.5,navy,post,8)
+  drum(0,2.65,0,.21,.44,gold,post,8)
+  drum(0,2.96,0,.32,.22,navy,post,8,.06)
+  const garland=group(0,0,0,post);festival.push(garland)
+  for(let j=0;j<5;j++){
+   const b=(j+1)*Math.PI/36
+   drum(7.7*(Math.cos(b)-1),2.44-.3*Math.sin(6*b),7.7*Math.sin(b),.025,.44,[mint,pink,gold][j%3],garland,4,.23)
+  }
+ }
  hero=group(0,0,4.4)
  hero.rotation.x=-.32;const face=arch(hero,1.04)
  for(let i of [-1,1])ball(i*.33,1.29,.295,.087,navy,face)
@@ -188,7 +201,7 @@ function frame(t){
  shadow.visible=p.y<1
  hero.rotation.z=goal&&!reducedMotion?.08*Math.sin(t*.014):0
  const allDone=won().length===missions.length
- festival.forEach(p=>{p.visible=allDone})
+ festival.forEach((p,i)=>{p.visible=allDone||i<2*won().length})
  crystals.forEach((c,i)=>{c.visible=allDone;c.position.y=2.8+(reducedMotion?0:Math.sin(t*.002+i)*1.4);c.rotation.y=reducedMotion?0:t*.003})
  npcs.forEach((npc,i)=>{npc.rotation.y=reducedMotion?0:Math.sin(t*.0014+i)*.18})
  const headerHeight=document.querySelector('#game header').offsetHeight

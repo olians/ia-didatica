@@ -39,6 +39,7 @@ function say(text){
 }
 function voice(){talk=!talk;$('sound').textContent=talk?'Voz ligada':'Voz desligada';$('sound').setAttribute('aria-pressed',talk);if(talk)say($('guide').textContent);else window.speechSynthesis?.cancel()}
 function home(){
+ soundtrack.stop();
  starting++;game.hidden=true;$('menu').hidden=false;goal=null;clearKeys();
  window.speechSynthesis?.cancel();selectMode(mode);$('play').disabled=false;$('loading').textContent='';$('play').focus();
 }
@@ -66,7 +67,7 @@ async function start(lite=false){
  $('world').hidden=!active3D;
  if(!labels.length)missions.forEach((mission,i)=>{
   const b=document.createElement('button');
-  b.onclick=()=>visit(i);labels.push(b);$('targets').append(b);
+  b.dataset.icon=badges[i][0];b.onclick=()=>visit(i);labels.push(b);$('targets').append(b);
  });
  if(!active3D)labels.forEach(b=>{b.style.left='';b.style.top=''});
  else resize();
@@ -110,7 +111,7 @@ function setMotion(value){reducedMotion=value;document.body.classList.toggle('re
 setMotion(reducedMotion);
 function journal(){
  show('Diário de descobertas', '<div class="journal-progress"><strong>'+won().length+' de '+missions.length+' descobertas</strong><progress max="'+missions.length+'" value="'+won().length+'" aria-label="Missões concluídas"></progress></div>'+
- ['Praça Central','Bairro do Amanhã'].map((name,d)=>'<h3 class="district-title">'+name+'</h3>'+missions.slice(d*3,d*3+3).map((m,j)=>{
+ collection()+['Praça Central','Bairro do Amanhã'].map((name,d)=>'<h3 class="district-title">'+name+'</h3>'+missions.slice(d*3,d*3+3).map((m,j)=>{
   const i=d*3+j;
   return '<div class="note journal-entry"><b>'+(done(i)?'✓ ':'')+m.name+'</b><small>'+m.npc+' · '+m.role+'</small><p>'+(done(i)?m.lesson:canVisit(i)?'Ainda por descobrir':'Bloqueada na campanha')+'</p>'+(done(i)?'<a class="practice-link" href="'+m.practice[1]+'">'+m.practice[0]+' →</a>':'')+(canVisit(i)?btn(done(i)?'Revisitar':'Jogar missão','journalVisit('+i+')'):'')+'</div>'
  }).join('')).join('')+
@@ -125,14 +126,14 @@ function persist(){try{didaProgress.write(localStorage,save)}catch{local=false}}
 function travelAfterMission(){panel.close();selectDistrict(1)}
 function finish(){
  const wasDone=done(current),wasFirst=actOne();
- if(!wasDone)won().push(missions[current].id);
+ if(!wasDone){won().push(missions[current].id);soundtrack.award()}
  persist();refresh();
  const m=missions[current],all=won().length===missions.length,unlocked=!wasFirst&&actOne()&&!all;
  const title=wasDone?'Missão revisitada!':all?'A Festa da Pergunta voltou!':unlocked?'Bairro do Amanhã desbloqueado!':'Missão cumprida!';
- show(title,'<div class="scene victory">🎉 <img src="dida.webp" alt="Dida"> ✨</div><p>'+m.reward+'</p><div class="note"><b>O que aprendemos</b>'+m.lesson+'</div>'+
+ show(title,'<div class="scene victory">🎉 <img src="dida.webp" alt="Dida"> ✨</div><p>'+m.reward+'</p>'+(wasDone?'':'<p class="trophy">'+badges[current].join(' ')+' · Medalha conquistada!</p>')+'<div class="note"><b>O que aprendemos</b>'+m.lesson+'</div>'+
  (unlocked?'<p>Você recuperou as três primeiras habilidades da cidade. Novas descobertas esperando por você!</p>'+go('Viajar ao Bairro do Amanhã','travelAfterMission()'):'')+
  (all&&!wasDone?'<p>Você reuniu as seis descobertas! Celebre com os moradores e continue aprendendo no mapa de competências.</p>':'')+
- go('Voltar à praça','panel.close()')+'<a class="practice-link" href="'+m.practice[1]+'">'+m.practice[0]+' →</a>','Diário • '+won().length+' de '+missions.length);
+ go(district?'Voltar ao bairro':'Voltar à praça','panel.close()')+'<a class="practice-link" href="'+m.practice[1]+'">'+m.practice[0]+' →</a>','Diário • '+won().length+' de '+missions.length);
 }
 let picks,train,opened,caseNo;
 function launch(i){

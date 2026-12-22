@@ -99,7 +99,7 @@ def main():
         print("Estúdio: imagens disponíveis na impressão e botão restaurado OK", flush=True)
         go(page, "/offline/")
         expect(page.locator("#offline-status")).to_contain_text("Escolha os recursos", timeout=15000)
-        for pack in ("professores","documentos","corrige"):
+        for pack in ("professores","documentos","corrige","dida"):
             row = page.locator("[data-pack="+pack+"]")
             if "Salvo neste navegador." not in row.locator("[data-state]").inner_text():
                 row.locator("[data-save]").click()
@@ -113,6 +113,19 @@ def main():
         expect(docs.locator("[data-state]")).to_have_text("Salvo neste navegador.",timeout=30000)
         context.set_offline(True)
         expect(page.locator("#offline-status")).to_contain_text("Sem conexão")
+        go(page,"/dida/")
+        page.click("#lite")
+        expect(page.locator("#targets button:visible")).to_have_count(3)
+        page.click("#music")
+        expect(page.locator("#music")).to_have_attribute("aria-pressed","true")
+        page.click("#music")
+        expect(page.locator("#music")).to_have_attribute("aria-pressed","false")
+        page.click("#progress")
+        expect(page.locator(".medal")).to_have_count(6)
+        page.reload()
+        page.click("#play")
+        expect(page.locator("#game")).to_be_visible()
+        assert page.evaluate("!!window.THREE")
         go(page,"/professores/")
         expect(page.locator("#uso-responsavel")).to_be_visible()
         page.evaluate("window.print=()=>{window.printed=true}")
@@ -156,7 +169,7 @@ def main():
         page.locator("#save").click()
         assert len(export(page,"#csv"))>30
         assert not errors, errors
-        print("Três pacotes salvos, estado após exclusão real do cache, fichas/prompts/quiz, PNG/PDF/CSV offline OK", flush=True)
+        print("Quatro pacotes salvos, estado após exclusão real do cache, fichas/prompts/quiz, PNG/PDF/CSV offline OK", flush=True)
         context.close()
         browser.close()
 

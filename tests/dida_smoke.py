@@ -58,6 +58,10 @@ with sync_playwright() as playwright:
         page.click('#play')
         page.locator('#game').wait_for(state='visible')
         assert '6/6' in page.inner_text('#progress')
+        page.click('#progress')
+        assert page.locator('.medal.earned').count()==6
+        assert 'Mestre da Festa' in page.inner_text('dialog')
+        page.click('#close')
         page.click('header button')
         page.click('main a')
         page.goto(url + '/ferramentas/')

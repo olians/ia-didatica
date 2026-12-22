@@ -1,4 +1,4 @@
-const cacheName = 'ia-didatica-15';
+const cacheName = 'ia-didatica-16';
 const siteVersion = 'radar4';
 const activitiesVersion = '40';
 const courseVersion = '2';
@@ -20,6 +20,7 @@ const secondary = [
 // Only static, same-origin URLs can be prepared on request. No user files or form data.
 const commonPack = [...essentials, '/manifest.webmanifest'];
 const packs = {
+  dida: {kb: 1200, paths: ['/dida/','/dida/festa.css','/dida/festa.js','/dida/game.js','/dida/missions.js','/dida/world.js','/dida/three.min.js','/dida/praca.webp','/dida/dida.webp','/site/dida-progress.js']},
   professores: {kb: 230, paths: ['/laboratorio/', '/site/lab.js', '/site/lab.css', '/site/dida-progress.js', '/site/competencias.js', '/desafio/', '/professores/', '/conferir/', '/site/destaque-corrige.css',
     '/site/pratica.js', `/site/percurso.js?v=${courseVersion}`,
     '/prompts/aula/', '/prompts/rubrica/', '/prompts/adaptar/', '/prompts/debate/', '/prompts/experimento/', '/prompts/saida/']},

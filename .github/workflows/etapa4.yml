@@ -1,7 +1,7 @@
 name: Etapa 4 e DIDA
 on:
   push:
-    branches: [feature/etapa4-dida-02, feature/dida-03]
+    branches: [feature/etapa4-dida-02, feature/dida-03, feature/dida-04]
   pull_request:
     branches: [main]
   workflow_dispatch:

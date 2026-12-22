@@ -2,7 +2,13 @@
 
 Sirva a raiz do projeto por HTTP e abra /dida/. Os recursos são locais. Use toque, clique ou as setas e WASD. Os botões dos prédios também aceitam Tab e Enter. O diário grava apenas IDs das missões concluídas por modo em `dida-v2`, migrando os três IDs de `dida-v1` sem apagar a versão anterior. A leitura opcional depende de voz pt-BR instalada. Sem WebGL a seleção de missões continua disponível em modo leve.
 
-## Protótipo 0.3 (branch de desenvolvimento)
+## Beta 0.4
+
+Abra /offline/#dida e aguarde a confirmação antes de desconectar. O pacote inclui o motor 3D e o modo leve. Links externos à campanha precisam de acesso separado. Os navegadores podem remover o cache.
+
+O diário exibe seis medalhas e um troféu por modo a partir das conclusões existentes. A música original Luzes da praça é opcional, sintetizada localmente por Web Audio e para ao sair ou ocultar a página. Cada missão acende parte da decoração.
+
+## Campanha 0.3
 
 A campanha possui dois bairros com seis moradores e seis descobertas por dificuldade. Complete as três missões da Praça Central para liberar o Bairro do Amanhã. A escolha **Prática livre**, ou links pedagógicos diretos para o segundo bairro, oferece acesso sem pré-requisitos (não conclui nenhuma missão automaticamente). O diário distingue as regiões, permite revisitar missões e mantém as conquistas separadas em Explorador, Inventor e Arquiteto.
 

@@ -1,0 +1,24 @@
+.medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.medal{border:1px dashed #899cbf;border-radius:16px;text-align:center;padding:12px 5px;font-size:14px;overflow-wrap:anywhere}
+.medal span{display:grid;place-items:center;margin:0 auto 8px;width:44px;height:44px;border-radius:50%;background:#e4ebfb;font-size:24px}
+.medal small{margin-top:5px;font-size:12px}
+.medal.earned{background:#e0faf0;border:1px solid #6bbba6;color:#153e38}
+.earned span{background:#fff4cc;box-shadow:0 0 0 3px #efbc56}
+.trophy{background:#172c58;color:#fff1ba;font-weight:bold;border-radius:16px;padding:14px;text-align:center}
+#game header{justify-content:center;gap:6px}
+#game header>button{border-radius:22px;font-size:14px;padding:9px 13px}
+#game.lite #targets button{display:flex;align-items:center;text-align:left;gap:10px;border-radius:16px;padding:12px 16px;box-shadow:0 5px 0 #10214344}
+#game.lite #targets button:before{content:attr(data-icon);font-size:24px}
+#game.lite #targets button.done{border-color:#153e38}
+#menu main{min-width:0}
+#menu .offline-link{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:540px){
+ #game header{padding:6px;gap:4px}
+ #game header>button{font-size:12px;padding:7px;min-height:40px}
+ #modes button{font-size:13px;min-width:0}
+}
+@media(max-height:480px){
+ #game.lite #targets{padding:0 8px;top:125px;bottom:4px;overflow:auto;justify-content:safe center}
+ #game.lite #targets button{padding:4px 12px;flex-shrink:0}
+ #game header>button{min-height:34px;padding:4px 8px}
+}

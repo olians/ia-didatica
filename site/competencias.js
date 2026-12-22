@@ -5,7 +5,7 @@ const competencyQuestions = [
       why:'Objetivo, público e formato tornam o pedido mais preciso.', practice:'/prompts/reels/', label:'Montar um roteiro', game:'/dida/#pedido'},
     {id:'modelo', title:'Entender como a IA gera texto', question:'Uma IA escreveu uma resposta com muita certeza. O que isso garante?',
       choices:['Nada sobre a veracidade por si só.','Que ela consultou uma fonte oficial.','Que o resultado é sempre correto.'], correct:0,
-      why:'Produzir texto provável não significa verificar os fatos.', practice:'#sorteio', label:'Experimentar a temperatura'},
+      why:'Produzir texto provável não significa verificar os fatos.', practice:'#sorteio', label:'Experimentar a temperatura', game:'/dida/#contexto'},
     {id:'dados', title:'Aprender com exemplos', question:'Um robô aprendeu a reconhecer frutas apenas com maçãs verdes. Qual é um próximo bom passo?',
       choices:['Testar somente as maçãs que ele já viu.','Concluir que ele reconhece todas as frutas.','Adicionar exemplos variados e testar com outros objetos.'], correct:2,
       why:'Variar o treino e testar com exemplos novos ajuda a perceber limites.', practice:'/dida/#reciclagem', label:'Treinar um classificador', game:'/dida/#reciclagem'},
@@ -14,10 +14,10 @@ const competencyQuestions = [
       why:'Falta de prova não é contradição; procure evidências antes de decidir.', practice:'/conferir/', label:'Treinar checagem', game:'/dida/#fontes'},
     {id:'privacidade', title:'Proteger dados pessoais', question:'Para pedir ajuda com uma prova corrigida, qual material é mais adequado para enviar a um serviço de IA?',
       choices:['Uma foto com nomes e notas de toda a turma.','Uma lista com telefones e endereços.','Um exemplo fictício sem identificação de alunos.'], correct:2,
-      why:'Use dados fictícios ou remova informações identificáveis; revise antes de compartilhar.', practice:'/ferramentas/escudo/', label:'Experimentar o Escudo'},
+      why:'Use dados fictícios ou remova informações identificáveis; revise antes de compartilhar.', practice:'/ferramentas/escudo/', label:'Experimentar o Escudo', game:'/dida/#privacidade'},
     {id:'autoria', title:'Usar IA com responsabilidade', question:'A IA ajudou você a organizar um trabalho escolar. Qual é a melhor atitude?',
       choices:['Revisar, assumir responsabilidade e informar o uso conforme as regras da atividade.','Entregar sem ler, pois a IA fez tudo.','Inventar fontes para parecer mais confiável.'], correct:0,
-      why:'A pessoa continua responsável pela verificação e pelo uso transparente da IA.', practice:'/ferramentas/recibo/', label:'Preparar uma declaração de uso'}
+      why:'A pessoa continua responsável pela verificação e pelo uso transparente da IA.', practice:'/ferramentas/recibo/', label:'Preparar uma declaração de uso', game:'/dida/#autoria'}
   ];
 function evaluateCompetencies(answers) {
   return competencyQuestions.map(q=>({q,correct:answers.get(q.id)===String(q.correct)}))
@@ -69,11 +69,10 @@ function evaluateCompetencies(answers) {
   const refresh=()=>{
     let completed=[0,0,0];
     try {
-      const save=JSON.parse(localStorage.getItem('dida-v1')||'null');
-      if(Array.isArray(save)&&save.length===3) completed=save.map(list=>Array.isArray(list)?new Set(list.filter(id=>Number.isInteger(id)&&id>=0&&id<3)).size:0);
+      completed=didaProgress.read(localStorage).map(list=>list.length);
     } catch {}
-    progress.textContent='Diário local do DIDA: '+['Explorador','Inventor','Arquiteto'].map((name,i)=>name+' '+completed[i]+'/3').join(' · ')+'. Missões concluídas não comprovam domínio de uma competência.';
+    progress.textContent='Diário local do DIDA: '+['Explorador','Inventor','Arquiteto'].map((name,i)=>name+' '+completed[i]+'/'+didaProgress.ids.length).join(' · ')+'. Missões concluídas não comprovam domínio de uma competência.';
   };
   refresh(); window.addEventListener('pageshow',refresh);
-  window.addEventListener('storage',event=>{if(event.key==='dida-v1'||event.key===null) refresh();});
+  window.addEventListener('storage',event=>{if(['dida-v1','dida-v2',null].includes(event.key)) refresh();});
 })();

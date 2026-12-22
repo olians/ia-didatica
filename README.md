@@ -12,7 +12,7 @@ Aprenda a usar inteligência artificial na prática, em português brasileiro. O
 
 ## [Jogue Dida — A Cidade que Aprende](https://iadidatica.app/dida/) · beta
 
-Em três missões, você monta um pedido com cartões, treina um classificador por exemplos e confere um aviso em fontes fictícias. O jogo roda no navegador, com controles de toque e teclado e um modo leve para aparelhos sem WebGL.
+Em seis missões, você monta um pedido, treina um classificador por exemplos, confere fontes fictícias, organiza instruções na janela de contexto, seleciona dados pertinentes e revisa um jornal. As três primeiras missões liberam o Bairro do Amanhã; a prática livre abre qualquer atividade. O jogo roda no navegador, com controles de toque e teclado e um modo leve para aparelhos sem WebGL.
 
 **Para experimentar o aprendizado de máquina**, escolha Inventor → Reciclagem. Marque a lata como papel e classifique os outros exemplos corretamente. Observe o resultado para a colher. Troque o rótulo da lata e compare a nova previsão. O classificador usa rigidez e brilho simulados, sem reconhecimento de imagens ou API externa.
 
@@ -79,6 +79,6 @@ As três ferramentas processam o conteúdo no navegador. Veja [como contribuir e
 
 O [Laboratório de IA](https://iadidatica.app/laboratorio/) demonstra segmentação com vocabulário limitado, amostragem com pesos fictícios elevados a 1/T e janela de três mensagens. As simulações não reproduzem um modelo comercial. A trilha combina experiência, objetivo e tempo. O [mapa de competências](https://iadidatica.app/laboratorio/#competencias) conecta seis habilidades a atividades existentes, com avaliação inicial de seis perguntas em memória e recomendações locais; a pontuação não é certificação. Prepare o pacote de professores para acessar o laboratório offline. Algumas atividades vinculadas exigem acesso separado.
 
-O [desafio](https://iadidatica.app/desafio/) preserva as conclusões anteriores pelo número do dia. Textos são opcionais para quem já concluiu a missão. O armazenamento persistente dos registros é optativo. O PDF inclui os textos atuais e o certificado de participação. O backup JSON transfere favoritos e progresso da trilha. O diário do jogo fica separado no navegador.
+O [desafio](https://iadidatica.app/desafio/) preserva as conclusões anteriores pelo número do dia. Textos são opcionais para quem já concluiu a missão. O armazenamento persistente dos registros é optativo. O PDF inclui os textos atuais e o certificado de participação. O backup JSON transfere favoritos e progresso da trilha. O diário do jogo fica separado no navegador. O formato v2 guarda apenas IDs das seis missões por dificuldade; importa o diário v1 sem sobrescrevê-lo.
 
 Para validar localmente, execute tests/etapa3_smoke.py com Playwright, Chromium e PyMuPDF, seguindo a configuração de servidor em CONTRIBUTING.md. A sexta ficha da área de professores propõe uma aplicação de 25 minutos e feedback voluntário sem dados pessoais.

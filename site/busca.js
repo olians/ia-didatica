@@ -3,7 +3,7 @@
   const clean = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const toolsIndex = [
-    ['Dida — A Cidade que Aprende','/dida/','estudar jogo 3d missões crianças professor prompts robô reciclagem fontes aprendizado de máquina'],
+    ['Dida — A Cidade que Aprende','/dida/','estudar jogo 3d missões crianças professor prompts robô reciclagem fontes aprendizado de máquina contexto privacidade autoria'],
     ['Laboratório de IA','/laboratorio/','estudar tokens temperatura contexto trilha diagnóstico avaliação competencias mapa aprender por onde começar dida'],
     ["Escudo de Prompt", "/ferramentas/escudo/", "Documentos cpf cnpj telefone email privacidade anonimizar Oculte dados pessoais no navegador antes de copiar um pedido para a IA."],
     ["Modo Socrático", "/ferramentas/socratico/", "Estudar tutor estudar socratico aprender Monte um pedido para estudar com pistas e perguntas, uma etapa por vez."],

@@ -1,5 +1,5 @@
 let T,scene,cam;const world=document.querySelector('#world')
-const spots=[[-5,1],[0,-5],[5,1]],keys={},rewards=[],labels=[],crystals=[],festival=[],npcs=[]
+const spots=[[-5,1],[0,-5],[5,1]],keys={},rewards=[],labels=[],crystals=[],festival=[],npcs=[],districtLayers=[]
 let altitude=0,shadow,renderer,goal,hero,previous=0,heading=0,contextLost=false
 const navy=0x183775,blue=0x3454d1,mint=0x52edca,white=0xffffff,pink=0xff8898,gold=0xffbb44
 function group(x,y,z,parent=scene){const o=new T.Group();parent.add(o);o.position.set(x,y,z);return o}
@@ -60,8 +60,10 @@ function build(){
  for(let r of [2.25,3.9,7.28])mesh(T.TorusGeometry,[r,.06,5,64],blue,0,.035,0).rotation.x=Math.PI/2
  drum(0,.14,0,1.77,.27,blue);drum(0,.33,0,1.59,.16,white);drum(0,.45,0,1.38,.12,0x48cfee)
  arch(group(0,.58,0),1.29)
- spots.forEach(([x,z],i)=>{
-  const p=group(x,0,z),c=[blue,0x11a5ae,0xb05e52][i]
+ for(let d=0;d<2;d++)districtLayers.push(group(0,0,0))
+ missions.forEach((mission,i)=>{
+  const [x,z]=spots[i%3],layer=districtLayers[Math.floor(i/3)]
+  const p=group(x,0,z,layer),c=[blue,0x11a5ae,0xb05e52,0x815bd6,0x167e83,0xe29942][i]
   p.rotation.y=-x*.083
   drum(0,.12,0,2,.22,0xb4cce8,p)
   box(0,1,0,2.54,1.65,2,white,p)
@@ -73,17 +75,36 @@ function build(){
    box(1.28*j,1,0,.06,.68,1.55,navy,p)
   }
   if(i===1){ball(0,1.9,0,1,0x52dadd,p);drum(0,1.97,0,1.16,.14,navy,p)}
-  else {drum(0,2.32,0,1.98,.9,c,p,4,.18).rotation.y=Math.PI/4}
+  else if(i===3){ // Estação da memória: arco, relógio e pequenos vagões.
+   drum(0,2.05,0,1.65,.4,c,p,8)
+   const clock=drum(0,2.6,.8,.42,.16,white,p,24);clock.rotation.x=Math.PI/2
+   box(0,2.6,.91,.025,.35,.035,navy,p);box(.1,2.7,.91,.22,.035,.035,navy,p)
+   for(let k=0;k<3;k++){const train=group(-1.16+k*.75,.22,1.69,p);box(0,.23,0,.67,.46,.4,c,train);for(const side of [-1,1])ball(.2*side,0,.12,.12,navy,train)}
+  }else if(i===4){ // Guardião: escudo na fachada e antenas de segurança.
+   drum(0,2.15,0,1.72,.65,c,p,6,.65)
+   const shield=group(0,2.03,1.12,p);box(0,.24,0,.9,.48,.18,mint,shield)
+   const point=box(0,-.04,0,.62,.62,.18,mint,shield);point.rotation.z=Math.PI/4
+   box(0,.2,.13,.15,.52,.12,navy,shield);box(0,.2,.13,.45,.15,.12,navy,shield)
+  }else if(i===5){ // Jornal: telhado de imprensa e caderno aberto.
+   box(0,2.17,0,2.88,.25,2.34,c,p)
+   for(let k of [-1,1]){
+    const page=box(k*.46,2.55,.2,.9,.14,1.15,white,p);page.rotation.z=k*.18
+    for(let line=0;line<3;line++)box(k*.46,2.65,-.13+line*.25,.53,.035,.045,navy,p)
+   }
+  }else {drum(0,2.32,0,1.98,.9,c,p,4,.18).rotation.y=Math.PI/4}
   const reward=group(0,0,0,p);rewards.push(reward)
   for(let j of [-1,1]){ball(j*1.26,.4,1.23,.44,0x45b872,reward);ball(j*1.26,.78,1.23,.22,gold,reward)}
   box(0,3.15,0,.065,.94,.065,navy,reward);box(.37,3.4,0,.72,.44,.08,mint,reward)
   // Moradores próprios, cada um com silhueta e cor de missão.
   const npc=group(-1.4,.3,1.76,p);npcs.push(npc)
   drum(0,.55,0,.34,.7,c,npc,8)
-  const head=i===0?box(0,1.12,0,.68,.6,.58,gold,npc):ball(0,1.13,0,.4,i===1?mint:white,npc)
+  const head=i===0||i===4?box(0,1.12,0,.68,.6,.58,i===0?gold:mint,npc):ball(0,1.13,0,.4,i===1?mint:white,npc)
   for(let side of [-1,1])ball(side*.13,1.14,.31,.06,navy,npc)
   if(i===2){box(0,1.64,0,.5,.12,.44,blue,npc);box(0,1.57,0,.76,.07,.55,blue,npc)}
   if(i===1){box(.34,.62,.17,.26,.44,.28,white,npc);ball(0,1.53,0,.12,gold,npc)}
+  if(i===3){box(0,1.53,0,.7,.12,.6,c,npc);box(0,1.46,.3,.88,.1,.4,navy,npc)}
+  if(i===4){box(0,.7,.3,.46,.42,.18,blue,npc);box(0,.7,.42,.23,.1,.08,white,npc)}
+  if(i===5){box(.36,.65,.35,.36,.5,.08,white,npc);box(.36,.73,.41,.24,.065,.04,navy,npc)}
  })
  hero=group(0,0,4.4)
  hero.rotation.x=-.32;const face=arch(hero,1.04)
@@ -93,7 +114,7 @@ function build(){
   const a=i*2.4
   crystals.push(ball(2.1*Math.sin(a),0,2.1*Math.cos(a),.095,[gold,mint,pink][i%3]))
  }
- // A festa é desbloqueada ao completar as três missões. Fitas e luminárias não dependem só de cor.
+ // A festa é desbloqueada ao completar as seis missões. Fitas e luminárias não dependem só de cor.
  for(let i=0;i<12;i++){
   const a=i*Math.PI/6,p=group(Math.cos(a)*3.65,0,Math.sin(a)*3.65)
   drum(0,1.8,0,.065,3.6,navy,p,8)
@@ -102,6 +123,12 @@ function build(){
   p.rotation.y=-a; pennant.rotation.z=.21;festival.push(p)
  }
  resize();requestAnimationFrame(frame);return true
+}
+function setDistrictScene(i){
+ if(!scene||!hero)return;
+ districtLayers.forEach((layer,d)=>{layer.visible=d===i})
+ scene.background.set(i===0?0xade2fa:0xd8d3ff);
+ hero.position.set(0,.5,4.4);altitude=0;goal=null;
 }
 function resize(){
  if(!renderer)return
@@ -119,20 +146,20 @@ function walk(x,z,mission){
  let k=Math.max(1,Math.hypot(x,z)/7.4)
  goal={x:x/k,z:z/k,mission}
 }
-function visit(i){if(!active3D)return launch(i);walk(spots[i][0],spots[i][1]+1.9,i)}
+function visit(i){if(!canVisit(i))return;if(!active3D)return launch(i);walk(spots[i%3][0],spots[i%3][1]+1.9,i)}
 world.onpointerdown=e=>{
  if(!active3D||panel.open)return;
  const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam)
  const v=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3())
  if(!v)return;
  const i=spots.findIndex(([x,z])=>Math.abs(v.x-x)<1.55&&v.z>z-3.1&&v.z<z+1.3)
- if(i>=0)visit(i);else walk(v.x,v.z)
+ if(i>=0)visit(i+district*3);else walk(v.x,v.z)
 }
 onkeydown=e=>{
  if(panel.open||game.hidden||!active3D)return
  if(e.key.startsWith('Arrow'))e.preventDefault()
  keys[e.key.toLowerCase()]=true
- if(e.key===' '&&hero&&e.target.tagName!=='BUTTON')spots.forEach(([x,z],i)=>{if(Math.hypot(x-hero.position.x,z-hero.position.z)<2.6)launch(i)})
+ if(e.key===' '&&hero&&e.target.tagName!=='BUTTON')spots.forEach(([x,z],i)=>{if(Math.hypot(x-hero.position.x,z-hero.position.z)<2.6)launch(i+district*3)})
 }
 onkeyup=e=>delete keys[e.key.toLowerCase()]
 function clearKeys(){Object.keys(keys).forEach(k=>delete keys[k])}
@@ -160,16 +187,18 @@ function frame(t){
  altitude+=((roof||Math.hypot(p.x,p.z)<2.2?3.1:0)-altitude)*Math.min(1,dt*12);p.y+=altitude
  shadow.visible=p.y<1
  hero.rotation.z=goal&&!reducedMotion?.08*Math.sin(t*.014):0
- const allDone=won().length===3
+ const allDone=won().length===missions.length
  festival.forEach(p=>{p.visible=allDone})
  crystals.forEach((c,i)=>{c.visible=allDone;c.position.y=2.8+(reducedMotion?0:Math.sin(t*.002+i)*1.4);c.rotation.y=reducedMotion?0:t*.003})
  npcs.forEach((npc,i)=>{npc.rotation.y=reducedMotion?0:Math.sin(t*.0014+i)*.18})
  labels.forEach((l,i)=>{
-  const [x,z]=spots[i],pt=project(x,3,z)
+  rewards[i].visible=done(i);
+  if(l.hidden)return;
+  const [x,z]=spots[i%3],pt=project(x,3,z)
   const half=l.offsetWidth/2+5
   l.style.left=Math.max(half,Math.min(innerWidth-half,pt[0]))+'px';
   l.style.top=Math.max(document.querySelector('#game header').offsetHeight+l.offsetHeight+3,pt[1])+'px';
-  rewards[i].visible=won().includes(i)
+  rewards[i].visible=done(i)
  })
  renderer.render(scene,cam)
 }

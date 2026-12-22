@@ -1,11 +1,11 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dida — A Cidade que Aprende | IA Didática</title>
-<meta name="description" content="Jogue três missões gratuitas em português. Aprenda a fazer pedidos, treine um robô com exemplos e confira fontes na praça do Dida.">
+<meta name="description" content="Jogue seis missões gratuitas do Dida. Aprenda prompts, classificação, fontes, contexto, privacidade e autoria em dois bairros exploráveis.">
 <link rel="canonical" href="https://iadidatica.app/dida/">
 <link rel="icon" href="dida.webp">
 <meta property="og:title" content="Dida — A Cidade que Aprende">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iadidatica.app/dida/">
-<meta property="og:description" content="Treine um robô e investigue pistas em três missões sobre inteligência artificial.">
+<meta property="og:description" content="Explore dois bairros e conquiste seis habilidades para usar IA com responsabilidade.">
 <meta property="og:image" content="https://iadidatica.app/dida/praca.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://iadidatica.app/dida/praca.webp">
@@ -36,8 +36,30 @@ dialog h2:focus{outline:none}dialog .note button{margin:3px}
 @media(max-width:460px){#game header{gap:5px;justify-content:center}#game header button{min-height:44px}main .menu-actions button{font-size:13px}}
 @media(max-height:550px){#game.lite #targets{padding:48px 12px;gap:6px}#game.lite #targets button{min-height:40px}}
 
+
+/* DIDA 0.3 — dois bairros e desafios de construção por cartões */
+.free-mode{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px;font-weight:700;margin:8px 0;color:#f1f5ff}.free-mode input{width:22px;height:22px;accent-color:#65e6bd}
+.district-nav{flex:0 0 100%;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 8px 0;pointer-events:none}
+.district-nav button{font-size:13px;min-height:42px;border-radius:12px;padding:8px 12px;pointer-events:auto}
+.district-nav button:disabled{color:#43506b;background:#eef0f4;cursor:default;box-shadow:none}
+#district-note{flex:0 0 100%;text-align:center;margin:0;font-weight:700;color:#142044;font-size:12px;text-shadow:0 1px 1px #fff}
+#game.future.lite{background:linear-gradient(135deg,#dcd8ffdd,#b1e8e5cc),url(praca.webp) center/cover}
+#game.future.celebration.lite{background:linear-gradient(#fff0cbaa,#dcfcedbb),url(praca.webp) center/cover}
+.choice-grid{display:grid;grid-template-columns:1fr;gap:9px;margin:10px 0}
+.choice-card{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:48px;border:1px solid #bacce5;box-shadow:none;padding:10px 12px;white-space:normal}
+.choice-card[aria-pressed=true]{border-color:#233fb0;background:#3454d1;color:white}
+.choice-indicator{display:inline-grid;place-items:center;flex:0 0 24px;height:24px;border:1px solid currentColor;border-radius:8px;font-weight:850}
+.mini-preview{background:#e5f5f1;border:1px solid #90c2b5;border-radius:14px;padding:12px;margin:12px 0;min-width:0}
+#mission-preview{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;min-height:28px}
+.preview-chip{font-size:13px;font-weight:650;color:#153e38;background:#fff;border:1px solid #a3c7bf;border-radius:8px;padding:5px 8px;max-width:100%;overflow-wrap:anywhere}
+#selected-count{font-size:13px;font-weight:800;color:#304c9b}
+.editorial-controls{border:1px solid #b5c4db;border-radius:12px;padding:8px 12px}.editorial-controls input{flex:0 0 22px}
+.journal-progress{background:#e1eafa;padding:12px;border-radius:12px}.journal-progress progress{display:block;max-width:100%;width:100%;height:12px;accent-color:#3454d1;margin:8px 0}
+.district-title{font-size:16px;margin:20px 0 6px}.journal-entry small{color:#46587a}.journal-entry p{margin:5px 0}
+@media(max-width:460px){#menu{padding:16px}main{max-width:100%}main p{margin:8px 0}main h2{font-size:27px;margin:0 0 8px}main h1{font-size:clamp(62px,18vw,108px);margin:8px 0 4px}.district-nav{gap:4px;padding:0}.district-nav button{min-height:40px;font-size:12px;padding:7px 9px}#district-note{font-size:11px}#game.lite #targets{padding-top:150px;padding-bottom:80px;gap:12px}}
+@media(max-height:550px){#game.lite #targets{padding-top:95px;padding-bottom:6px;gap:6px}#game.lite #targets button{min-height:37px}#district-note{font-size:10px}.district-nav button{min-height:34px;padding:4px 9px}}
 </style><body data-game>
-<section id="game" hidden><canvas id="world" aria-label="Praça Central 3D"></canvas><div id="targets"></div><header><button onclick="home()">‹ Menu</button><button id="progress" onclick="journal()"></button><button id="sound" aria-pressed="false" onclick="voice()">Voz desligada</button><button onclick="tutorial()" aria-label="Como jogar">?</button></header><div id="hint"><img src="dida.webp" alt="Dida"><div><span id="mission-count"></span><div id="guide"></div></div></div></section>
-<section id="menu"><main><a href="/">‹ IA Didática</a><small>Beta 0.2 · Aventura educacional</small><h1>D<i>I</i>DA</h1><h2>A Cidade que Aprende</h2><p>A cidade esqueceu como fazer perguntas. Ajude o Dida a trazer a festa de volta!</p><div id="modes" role="group" aria-label="Modo de aprendizagem"></div><div id="desc"></div><p id="mode-summary"></p><p id="recommended"></p><button class="mint" id="play" onclick="start()">▶ Entrar na praça</button><div class="menu-actions"><button id="lite" onclick="start(true)">Modo leve</button><button onclick="tutorial()">Como jogar</button></div><p id="loading" role="status"></p></main></section>
+<section id="game" hidden><canvas id="world" aria-label="Praça Central 3D"></canvas><div id="targets"></div><header><button onclick="home()">‹ Menu</button><button id="progress" onclick="journal()"></button><button id="sound" aria-pressed="false" onclick="voice()">Voz desligada</button><button onclick="tutorial()" aria-label="Como jogar">?</button><nav class="district-nav" id="district-tabs" aria-label="Mapa de bairros"><button id="district-0" aria-pressed="true" onclick="selectDistrict(0)">Praça Central</button><button id="district-1" aria-pressed="false" onclick="selectDistrict(1)">🔒 Bairro do Amanhã</button><p id="district-note" role="status"></p></nav></header><div id="hint"><img src="dida.webp" alt="Dida"><div><span id="mission-count"></span><div id="guide"></div></div></div></section>
+<section id="menu"><main><a href="/">‹ IA Didática</a><small>Beta 0.3 · Aventura educacional</small><h1>D<i>I</i>DA</h1><h2>A Cidade que Aprende</h2><p>Explore dois bairros, ajude os seis moradores e traga a Festa da Pergunta de volta!</p><div id="modes" role="group" aria-label="Modo de aprendizagem"></div><div id="desc"></div><p id="mode-summary"></p><label class="free-mode"><input type="checkbox" id="free-mode"> Prática livre (todas as missões)</label><p id="recommended"></p><button class="mint" id="play" onclick="start()">▶ Entrar na praça</button><div class="menu-actions"><button id="lite" onclick="start(true)">Modo leve</button><button onclick="tutorial()">Como jogar</button></div><p id="loading" role="status"></p></main></section>
 <dialog id="panel" aria-labelledby="mission-title"><button id="close" aria-label="Voltar à praça" onclick="panel.close()">✕</button><article id="body"></article></dialog>
-<script src="missions.js"></script><script src="world.js"></script><script src="game.js"></script><noscript>Ative JavaScript para jogar ou <a href="/">volte à página inicial</a>.</noscript></body></html>
+<script src="/site/dida-progress.js"></script><script src="missions.js"></script><script src="world.js"></script><script src="game.js"></script><noscript>Ative JavaScript para jogar ou <a href="/">volte à página inicial</a>.</noscript></body></html>

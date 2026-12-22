@@ -1,7 +1,7 @@
 name: Etapa 4 e DIDA
 on:
   push:
-    branches: [feature/etapa4-dida-02]
+    branches: [feature/etapa4-dida-02, feature/dida-03]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -18,6 +18,7 @@ jobs:
           python3 verificar_site.py
           node tests/etapa4_unit.cjs
           node --check dida/game.js
+          node --check site/dida-progress.js
           node --check dida/world.js
           node --check site/competencias.js
       - name: Preparar Chromium

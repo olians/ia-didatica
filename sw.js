@@ -1,4 +1,4 @@
-const cacheName = 'ia-didatica-14';
+const cacheName = 'ia-didatica-15';
 const siteVersion = 'radar4';
 const activitiesVersion = '40';
 const courseVersion = '2';
@@ -8,7 +8,7 @@ const essentials = [
   `/site/app.js?v=${siteVersion}`, '/site/assets/simbolo.svg'
 ];
 const secondary = [
-  '/laboratorio/', '/site/lab.js', '/site/lab.css', '/site/competencias.js',
+  '/laboratorio/', '/site/lab.js', '/site/lab.css', '/site/dida-progress.js', '/site/competencias.js',
   '/site/oficina.css', '/site/oficina.js', '/ferramentas/escudo/', '/ferramentas/socratico/', '/ferramentas/recibo/',
   '/site/destaque-corrige.css', '/ferramentas/corrige-facil/',
   '/ferramentas/corrige-facil/cartao.css', '/ferramentas/corrige-facil/leitor.js?v=5',
@@ -20,7 +20,7 @@ const secondary = [
 // Only static, same-origin URLs can be prepared on request. No user files or form data.
 const commonPack = [...essentials, '/manifest.webmanifest'];
 const packs = {
-  professores: {kb: 230, paths: ['/laboratorio/', '/site/lab.js', '/site/lab.css', '/site/competencias.js', '/desafio/', '/professores/', '/conferir/', '/site/destaque-corrige.css',
+  professores: {kb: 230, paths: ['/laboratorio/', '/site/lab.js', '/site/lab.css', '/site/dida-progress.js', '/site/competencias.js', '/desafio/', '/professores/', '/conferir/', '/site/destaque-corrige.css',
     '/site/pratica.js', `/site/percurso.js?v=${courseVersion}`,
     '/prompts/aula/', '/prompts/rubrica/', '/prompts/adaptar/', '/prompts/debate/', '/prompts/experimento/', '/prompts/saida/']},
   documentos: {kb: 230, paths: ['/ferramentas/cobrir-dados/', '/ferramentas/fotos-em-pdf/', '/ferramentas/limpa-xerox/',

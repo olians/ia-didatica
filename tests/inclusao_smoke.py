@@ -119,6 +119,12 @@ def main():
         page.locator("#sheetPrint").click()
         page.wait_for_function("window.printed===true")
         go(page,"/laboratorio/")
+        page.locator("#diagnostico summary").click()
+        expect(page.locator("#diagnostico-perguntas fieldset")).to_have_count(6)
+        for group in page.locator("#diagnostico-perguntas fieldset").all():
+            group.locator("input").last.check()
+        page.locator("#diagnostico-form button").click()
+        expect(page.locator("#diagnostico-total")).to_contain_text("0 de 6")
         page.locator("#draw").click()
         expect(page.locator("#answer")).to_contain_text("feira")
         go(page,"/desafio/")

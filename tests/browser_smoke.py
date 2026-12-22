@@ -102,11 +102,12 @@ def main():
         page = context.new_page()
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         open_page(page, "/ferramentas/")
-        expect(page.locator("#tools > a")).to_have_count(16)
+        expect(page.locator("#tools > a")).to_have_count(17)
+        expect(page.locator('#tools a[href="/dida/"]')).to_be_visible()
         for route in ("diploma-em-massa", "limpa-xerox"):
             expect(page.locator(f'#tools a[href="/ferramentas/{route}/"] svg')).to_be_visible()
         page.locator("#term").fill("PDF")
-        assert page.locator("#tools > a:visible").count() < 16
+        assert page.locator("#tools > a:visible").count() < 17
         open_page(page, "/professores/")
         expect(page.get_by_role("link", name="Siga @didatica.ia no Instagram")).to_be_visible()
         test_corrige(page)

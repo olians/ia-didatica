@@ -35,6 +35,7 @@ with sync_playwright() as pw:
     p.get_by_role('button', name='Inventor', exact=True).click()
     p.locator('#lite').click()
     expect(p.locator('#game')).to_be_visible()
+    expect(p.locator('#district-1')).to_be_disabled()
     expect(p.locator('#mission-title')).to_have_text('Treine o robô')
     assert not any(url.endswith('/three.min.js') for url in requests)
     for mat in ('Papel', 'Papel', 'Papel', 'Metal'):
@@ -73,8 +74,11 @@ with sync_playwright() as pw:
         for answer in ('△ Não confere','✓ Confere','⬡ Sem prova','△ Não confere')[:2+mode]:
             p.locator('dialog .go').first.click()
             p.get_by_role('button', name=answer, exact=True).click()
-        expect(p.locator('#mission-title')).to_have_text('Bairro do Amanhã desbloqueado!')
-        p.get_by_role('button',name='Viajar ao Bairro do Amanhã').click()
+        # A migration may unlock the second district before the third mission in this loop.
+        # Replaying an already-completed mission must not re-award it.
+        p.locator('#close').click()
+        expect(p.locator('#district-1')).to_be_enabled()
+        p.locator('#district-1').click()
         expect(p.locator('#district-1')).to_have_attribute('aria-pressed','true')
         expect(p.locator('#progress')).to_contain_text('3/6')
         # Context: incorrect cards consume spaces; correct set unlocks mission.

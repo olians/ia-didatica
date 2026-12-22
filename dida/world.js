@@ -191,13 +191,14 @@ function frame(t){
  festival.forEach(p=>{p.visible=allDone})
  crystals.forEach((c,i)=>{c.visible=allDone;c.position.y=2.8+(reducedMotion?0:Math.sin(t*.002+i)*1.4);c.rotation.y=reducedMotion?0:t*.003})
  npcs.forEach((npc,i)=>{npc.rotation.y=reducedMotion?0:Math.sin(t*.0014+i)*.18})
+ const headerHeight=document.querySelector('#game header').offsetHeight
  labels.forEach((l,i)=>{
   rewards[i].visible=done(i);
   if(l.hidden)return;
   const [x,z]=spots[i%3],pt=project(x,3,z)
   const half=l.offsetWidth/2+5
   l.style.left=Math.max(half,Math.min(innerWidth-half,pt[0]))+'px';
-  l.style.top=Math.max(document.querySelector('#game header').offsetHeight+l.offsetHeight+3,pt[1])+'px';
+  l.style.top=Math.max(headerHeight+l.offsetHeight+3,pt[1])+'px';
   rewards[i].visible=done(i)
  })
  renderer.render(scene,cam)

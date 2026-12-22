@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),panel=$('panel'),game=$('game'),area=$('body');
-const names=missions.map(m=>m.name),levels=['Explorador','Inventor','Arquiteto'];
+const names=missions.map(m=>m.name),mapNames=['Casa de leitura','Reciclagem','O mistério','Memória','Escudo','Jornal'],levels=['Explorador','Inventor','Arquiteto'];
 let mode=0,save=didaProgress.empty(),talk=false,current=0,local=true,active3D=false,loadPromise,starting=0,returnFocus,district=0,freePractice=false;
 let reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pendingMission=missions.findIndex(m=>'#'+m.id===location.hash);
@@ -78,7 +78,7 @@ function refresh(){
  const completed=won().length, unlocked=actOne()||freePractice;
  labels.forEach((l,i)=>{
   const finished=done(i);l.hidden=districtOf(i)!==district;
-  l.textContent=(finished?'✓ ':(district===0?i+1:i-2)+' · ')+names[i];
+  l.textContent=(finished?'✓ ':(district===0?i+1:i-2)+' · ')+(active3D?mapNames[i]:names[i]);
   l.classList.toggle('done',finished);l.setAttribute('aria-label',names[i]+(finished?', missão concluída':', missão disponível'));
  });
  $('progress').textContent='Diário '+completed+'/'+missions.length;

@@ -19,7 +19,8 @@ with sync_playwright() as playwright:
         page.click('.play-dida')
         assert page.url == url + '/dida/'
         page.click('#play')
-        assert page.evaluate('!!renderer') != lite
+        page.locator('#game').wait_for(state='visible')
+        assert page.evaluate('active3D') != lite
         page.locator('#targets button').first.click()
         for label in ('Azul', '3 janelas', 'Jardim', 'Construir e conferir', 'Voltar à praça'):
             page.locator('dialog button', has_text=label).last.click()
@@ -39,6 +40,7 @@ with sync_playwright() as playwright:
         assert 'Festa da Pergunta voltou' in page.inner_text('dialog')
         page.reload()
         page.click('#play')
+        page.locator('#game').wait_for(state='visible')
         assert '3/3' in page.inner_text('#progress')
         page.click('header button')
         page.click('main a')

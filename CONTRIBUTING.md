@@ -8,7 +8,7 @@ Crie uma branch feature/ com um nome curto e envie um pull request para main. Ex
 
 ## Testar o jogo
 
-Com Playwright e Chromium instalados, sirva o projeto na porta 8765 e execute `python3 tests/dida_smoke.py`. Ao relatar um erro, informe o modo, a missão, o navegador, o que você tentou e o resultado esperado. Evite imagens ou nomes de alunos. As regras das missões ficam em `dida/game.js` e a cena em `dida/world.js`.
+Com Playwright e Chromium instalados, sirva o projeto na porta 8765 e execute `python3 tests/dida_smoke.py`. Ao relatar um erro, informe o modo, a missão, o navegador, o que você tentou e o resultado esperado. Evite imagens ou nomes de alunos. As regras de classificação e os dados das missões ficam em `dida/missions.js`, a interação em `dida/game.js` e a cena em `dida/world.js`. Rode também `node tests/etapa4_unit.cjs` e `python3 tests/etapa4_smoke.py` para avaliar o mapa, os atalhos e a compatibilidade com o diário local.
 
 ## Nova atividade
 

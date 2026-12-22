@@ -13,3 +13,20 @@
 #history .lost{border-left-style:dashed;background:#eee;color:#464646}
 #portfolio p{white-space:pre-wrap}
 @media print{body #diploma > #portfolio{display:block!important;break-before:page}#portfolio h3{break-after:avoid}}
+
+/* Etapa 4 · mapa pedagógico */
+.competencia-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.competencia-card{min-width:0;padding:16px;border:1px solid #becde3;border-radius:14px;background:#f6f9ff;color:#18243d}
+.competencia-card h3,.competencia-card h4{font-size:1rem;margin:0 0 8px;color:#142143}
+.competencia-card p{margin:0 0 10px;font-size:.9rem}
+.competencia-card a{font-weight:700;overflow-wrap:anywhere;color:#2149a7}
+.competencia-card .game-link{display:block;margin-top:8px}
+.competencia-card .boa-resposta{color:#075d42;font-weight:750}
+.competencia-card .revisar{color:#8a4200;font-weight:750}
+#diagnostico>summary{cursor:pointer;font-weight:750;padding:12px 0}
+.competencia-pergunta{min-width:0;border:1px solid #becde3;border-radius:12px;padding:12px;margin:16px 0;color:inherit}
+.competencia-pergunta legend{font-weight:750;padding:0 5px;max-width:100%}
+.lab .competencia-pergunta label{display:flex;align-items:center;gap:12px;font-weight:500;margin:0;padding:8px 0;cursor:pointer;min-height:44px}
+.lab .competencia-pergunta input[type=radio]{display:inline-block;flex:0 0 20px;width:20px;min-height:20px;height:20px;margin:0}
+#diagnostico-resultado{margin-top:20px}
+@media(max-width:600px){.competencia-grid{grid-template-columns:1fr}}

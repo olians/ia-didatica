@@ -1,0 +1,40 @@
+name: Etapa 4 e DIDA
+on:
+  push:
+    branches: [feature/etapa4-dida-02]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificações estáticas
+        run: |
+          python3 verificar_site.py
+          node tests/etapa4_unit.cjs
+          node --check dida/game.js
+          node --check dida/world.js
+          node --check site/competencias.js
+      - name: Preparar Chromium
+        run: |
+          python3 -m pip install playwright pillow pymupdf
+          python3 -m playwright install --with-deps chromium
+      - name: Testes de navegador
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/ia-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/ > /dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/etapa4_smoke.py
+          python3 tests/dida_smoke.py
+          python3 tests/etapa3_smoke.py
+          python3 tests/browser_smoke.py
+          python3 tests/inclusao_smoke.py

@@ -1,6 +1,6 @@
-const T=THREE,world=document.querySelector('canvas'),scene=new T.Scene(),cam=new T.OrthographicCamera(-10,10,10,-10,.1,100)
-const spots=[[-5,1],[0,-5],[5,1]],keys={},rewards=[],labels=[],crystals=[]
-let altitude=0,shadow,renderer,goal,hero,angle=0,previous=0
+let T,scene,cam;const world=document.querySelector('#world')
+const spots=[[-5,1],[0,-5],[5,1]],keys={},rewards=[],labels=[],crystals=[],festival=[],npcs=[]
+let altitude=0,shadow,renderer,goal,hero,previous=0,heading=0,contextLost=false
 const navy=0x183775,blue=0x3454d1,mint=0x52edca,white=0xffffff,pink=0xff8898,gold=0xffbb44
 function group(x,y,z,parent=scene){const o=new T.Group();parent.add(o);o.position.set(x,y,z);return o}
 const mats=new Map(),geos=new Map()
@@ -26,8 +26,12 @@ function arch(p,s){
  return g
 }
 function build(){
- try{renderer=new T.WebGLRenderer({canvas:world,antialias:true})}catch(e){world.hidden=true;return}
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
+ if(contextLost)return false
+ T=window.THREE;
+ if(!T)return false
+ scene=new T.Scene();cam=new T.OrthographicCamera(-10,10,10,-10,.1,100)
+ try{renderer=new T.WebGLRenderer({canvas:world,antialias:true})}catch(e){renderer=null;return false}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.25:1.5))
  scene.background=new T.Color(0xade2fa)
  scene.add(new T.HemisphereLight(0xfffffa,0xc4d9ff,1.95))
  const light=new T.DirectionalLight(0xfff4dd,2.1);light.position.set(-6,12,6);scene.add(light)
@@ -73,6 +77,13 @@ function build(){
   const reward=group(0,0,0,p);rewards.push(reward)
   for(let j of [-1,1]){ball(j*1.26,.4,1.23,.44,0x45b872,reward);ball(j*1.26,.78,1.23,.22,gold,reward)}
   box(0,3.15,0,.065,.94,.065,navy,reward);box(.37,3.4,0,.72,.44,.08,mint,reward)
+  // Moradores próprios, cada um com silhueta e cor de missão.
+  const npc=group(-1.4,.3,1.76,p);npcs.push(npc)
+  drum(0,.55,0,.34,.7,c,npc,8)
+  const head=i===0?box(0,1.12,0,.68,.6,.58,gold,npc):ball(0,1.13,0,.4,i===1?mint:white,npc)
+  for(let side of [-1,1])ball(side*.13,1.14,.31,.06,navy,npc)
+  if(i===2){box(0,1.64,0,.5,.12,.44,blue,npc);box(0,1.57,0,.76,.07,.55,blue,npc)}
+  if(i===1){box(.34,.62,.17,.26,.44,.28,white,npc);ball(0,1.53,0,.12,gold,npc)}
  })
  hero=group(0,0,4.4)
  hero.rotation.x=-.32;const face=arch(hero,1.04)
@@ -82,14 +93,22 @@ function build(){
   const a=i*2.4
   crystals.push(ball(2.1*Math.sin(a),0,2.1*Math.cos(a),.095,[gold,mint,pink][i%3]))
  }
- resize();requestAnimationFrame(frame)
+ // A festa é desbloqueada ao completar as três missões. Fitas e luminárias não dependem só de cor.
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6,p=group(Math.cos(a)*3.65,0,Math.sin(a)*3.65)
+  drum(0,1.8,0,.065,3.6,navy,p,8)
+  ball(0,3.66,0,.23,i%2?gold:mint,p)
+  const pennant=box(0,3.13,0,.65,.42,.068,i%2?pink:blue,p)
+  p.rotation.y=-a; pennant.rotation.z=.21;festival.push(p)
+ }
+ resize();requestAnimationFrame(frame);return true
 }
 function resize(){
  if(!renderer)return
  const ratio=innerWidth/innerHeight,w=Math.max(16.8,18.5*ratio)
  cam.left=-w/2;cam.right=w/2;cam.top=w/ratio/2;cam.bottom=-cam.top
  cam.position.set(0,19,19);cam.lookAt(0,.6,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()
- renderer.setSize(innerWidth,innerHeight)
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.25:1.5));renderer.setSize(innerWidth,innerHeight)
 }
 window.addEventListener('resize',resize)
 function project(x,y,z){
@@ -100,24 +119,32 @@ function walk(x,z,mission){
  let k=Math.max(1,Math.hypot(x,z)/7.4)
  goal={x:x/k,z:z/k,mission}
 }
-function visit(i){if(!renderer)return launch(i);walk(spots[i][0],spots[i][1]+1.9,i)}
+function visit(i){if(!active3D)return launch(i);walk(spots[i][0],spots[i][1]+1.9,i)}
 world.onpointerdown=e=>{
+ if(!active3D||panel.open)return;
  const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam)
  const v=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3())
+ if(!v)return;
  const i=spots.findIndex(([x,z])=>Math.abs(v.x-x)<1.55&&v.z>z-3.1&&v.z<z+1.3)
  if(i>=0)visit(i);else walk(v.x,v.z)
 }
 onkeydown=e=>{
- if(panel.open||game.hidden)return
+ if(panel.open||game.hidden||!active3D)return
  if(e.key.startsWith('Arrow'))e.preventDefault()
  keys[e.key.toLowerCase()]=true
  if(e.key===' '&&hero&&e.target.tagName!=='BUTTON')spots.forEach(([x,z],i)=>{if(Math.hypot(x-hero.position.x,z-hero.position.z)<2.6)launch(i)})
 }
 onkeyup=e=>delete keys[e.key.toLowerCase()]
-onblur=()=>Object.keys(keys).forEach(k=>delete keys[k])
+function clearKeys(){Object.keys(keys).forEach(k=>delete keys[k])}
+onblur=clearKeys
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearKeys()})
+world.addEventListener('webglcontextlost',event=>{
+ event.preventDefault();contextLost=true;active3D=false;renderer=null;goal=null;world.hidden=true;
+ game.classList.add('lite');labels.forEach(b=>{b.style.left='';b.style.top=''});refresh();
+})
 function frame(t){
  requestAnimationFrame(frame)
- if(game.hidden||panel.open||t-previous<30)return
+ if(!active3D||!renderer||document.hidden||game.hidden||panel.open||t-previous<30)return
  const dt=Math.min(.06,(t-previous)/1000);previous=t
  const p=hero.position
  const dx=Number(!!(keys.d||keys.arrowright))-Number(!!(keys.a||keys.arrowleft)),dz=Number(!!(keys.s||keys.arrowdown))-Number(!!(keys.w||keys.arrowup))
@@ -127,16 +154,22 @@ function frame(t){
  
   const a=goal.x-p.x,b=goal.z-p.z,d=Math.hypot(a,b)
   if(d<.12){const i=goal.mission;goal=null;if(i!=null)launch(i)}
-  else{const f=Math.min(1,dt*7/d);p.x+=a*f;p.z+=b*f;hero.rotation.y=a/d*.65}
+  else{const f=Math.min(1,dt*6.3/d);p.x+=a*f;p.z+=b*f;heading=Math.atan2(a,b);hero.rotation.y+=Math.atan2(Math.sin(heading-hero.rotation.y),Math.cos(heading-hero.rotation.y))*Math.min(1,dt*9)}
  }
- shadow.position.x=p.x;shadow.position.z=p.z;p.y=.50+.1*Math.sin(t*.004);const roof=spots.some(([x,z])=>Math.abs(p.x-x)<1.95&&Math.abs(p.z-z)<1.65)
+ shadow.position.x=p.x;shadow.position.z=p.z;p.y=.50+(reducedMotion?0:.1*Math.sin(t*.004));const roof=spots.some(([x,z])=>Math.abs(p.x-x)<1.95&&Math.abs(p.z-z)<1.65)
  altitude+=((roof||Math.hypot(p.x,p.z)<2.2?3.1:0)-altitude)*Math.min(1,dt*12);p.y+=altitude
  shadow.visible=p.y<1
- hero.rotation.z=goal?.08*Math.sin(t*.014):0
- crystals.forEach((c,i)=>{c.visible=won().length===3;c.position.y=2.8+Math.sin(t*.002+i)*1.4;c.rotation.y=t*.003})
+ hero.rotation.z=goal&&!reducedMotion?.08*Math.sin(t*.014):0
+ const allDone=won().length===3
+ festival.forEach(p=>{p.visible=allDone})
+ crystals.forEach((c,i)=>{c.visible=allDone;c.position.y=2.8+(reducedMotion?0:Math.sin(t*.002+i)*1.4);c.rotation.y=reducedMotion?0:t*.003})
+ npcs.forEach((npc,i)=>{npc.rotation.y=reducedMotion?0:Math.sin(t*.0014+i)*.18})
  labels.forEach((l,i)=>{
   const [x,z]=spots[i],pt=project(x,3,z)
-  l.style.left=pt[0]+'px';l.style.top=Math.max(innerHeight<550?82:116,pt[1])+'px';rewards[i].visible=won().includes(i)
+  const half=l.offsetWidth/2+5
+  l.style.left=Math.max(half,Math.min(innerWidth-half,pt[0]))+'px';
+  l.style.top=Math.max(document.querySelector('#game header').offsetHeight+l.offsetHeight+3,pt[1])+'px';
+  rewards[i].visible=won().includes(i)
  })
  renderer.render(scene,cam)
 }

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/site/style.css?v=radar4">
 <link rel="stylesheet" href="/site/lab.css">
 <script defer src="/site/lab.js"></script>
+<script defer src="/site/competencias.js"></script>
 <link rel="canonical" href="https://iadidatica.app/laboratorio/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="IA Didática">
@@ -38,8 +39,27 @@
 <main id="conteudo" class="wrap lesson lab">
 <h1>Laboratório de IA</h1>
 <div class="dida"><img src="/site/assets/dida.svg" alt="" width="80" height="84"><p>Sou o Dida! Vamos descobrir por que uma resposta convincente pode estar errada? Estes experimentos usam regras simplificadas no seu aparelho.</p></div>
-<div class="pathways"><a href="#tokens">Tokens</a><a href="#sorteio">Próxima palavra</a><a href="#contexto">Contexto</a><a href="#trilha">Por onde começar?</a></div>
+<div class="pathways"><a href="#tokens">Tokens</a><a href="#sorteio">Próxima palavra</a><a href="#contexto">Contexto</a><a href="#trilha">Por onde começar?</a><a href="#competencias">Mapa de competências</a></div>
 <noscript>Ative o JavaScript para interagir ou use a <a href="/professores/#ficha-lab">ficha impressa</a>.</noscript>
+<section class="mission" id="competencias" aria-labelledby="competencias-titulo">
+<h2 id="competencias-titulo">Mapa de competências de IA</h2>
+<p>Descubra o que praticar primeiro. Seis situações rápidas cobrem habilidades para usar IA com autonomia. Você pode estudar na ordem que quiser.</p>
+<div class="competencia-grid" aria-label="Seis competências">
+<article class="competencia-card"><h3>1. Comunicar um pedido</h3><p>Definir objetivo, contexto e formato.</p><a href="/prompts/">Explorar prompts</a> · <a href="/dida/#pedido">Jogar</a></article>
+<article class="competencia-card"><h3>2. Entender modelos</h3><p>Reconhecer limites de geração de texto.</p><a href="#tokens">Experimentar no laboratório</a></article>
+<article class="competencia-card"><h3>3. Aprender com dados</h3><p>Comparar treino, teste e exemplos.</p><a href="/dida/#reciclagem">Jogar Reciclagem</a></article>
+<article class="competencia-card"><h3>4. Verificar informações</h3><p>Diferenciar fato, contradição e falta de prova.</p><a href="/conferir/">Conferir resposta</a> · <a href="/dida/#fontes">Jogar</a></article>
+<article class="competencia-card"><h3>5. Proteger dados</h3><p>Evitar enviar informações identificáveis.</p><a href="/ferramentas/escudo/">Escudo de Prompt</a></article>
+<article class="competencia-card"><h3>6. Agir com responsabilidade</h3><p>Revisar e declarar o uso de IA.</p><a href="/ferramentas/recibo/">Recibo de Transparência</a></article>
+</div>
+<p class="note" id="dida-progresso">O diário do DIDA fica no navegador. <a href="/dida/">Abrir o jogo</a>.</p>
+<details id="diagnostico"><summary>Fazer avaliação inicial (6 perguntas)</summary>
+<p>Avaliação de prática, não um teste padronizado. Não solicitamos nomes; as respostas não são salvas nem enviadas.</p>
+<form id="diagnostico-form" hidden><div id="diagnostico-perguntas"></div><button class="primary" type="submit">Ver minhas recomendações</button></form>
+<noscript>A avaliação interativa precisa de JavaScript. Use os seis cartões acima para iniciar seus estudos.</noscript>
+<section id="diagnostico-resultado" hidden><h3 tabindex="-1">Seu plano de prática</h3><p id="diagnostico-total" role="status"></p><div class="competencia-grid" id="diagnostico-recomendacoes"></div><button id="diagnostico-refazer" type="button">Refazer avaliação</button></section>
+</details>
+</section>
 <section class="mission" id="tokens"><h2>Como a IA divide o texto?</h2>
 <p>Troque “livro” por “livraria”. Nosso vocabulário de exemplo reconhece algumas palavras e pedaços. O resto vira caracteres individuais, inclusive espaços (·). Cada modelo usa seu próprio vocabulário.</p>
 <label>Frase de teste<textarea id="frase" maxlength="120" spellcheck="false">A livraria tem livros</textarea></label>
